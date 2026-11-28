@@ -4,10 +4,10 @@ import { useT } from "@/components/LanguageProvider";
 import Logo from "@/components/Logo";
 
 const SAMPLE_REPORTS = [
-  { href: "/samples/us-steel-kosice.pdf", name: "U. S. Steel Košice, s.r.o.", ico: "36199222", score: 42 },
-  { href: "/samples/mondi-scp.pdf", name: "Mondi SCP, a.s.", ico: "31637051", score: 68 },
-  { href: "/samples/volvo-group-slovakia.pdf", name: "Volvo Group Slovakia, s.r.o.", ico: "35729066", score: 81 },
-  { href: "/samples/arcelormittal-gonvarri.pdf", name: "ArcelorMittal Gonvarri SSC Slovakia, s.r.o.", ico: "35857749", score: 75 },
+  { href: "/samples/us-steel-kosice.pdf", name: "U. S. Steel Košice, s.r.o.", ico: "36199222", score: 41 },
+  { href: "/samples/mondi-scp.pdf", name: "Mondi SCP, a.s.", ico: "31637051", score: 83 },
+  { href: "/samples/volvo-group-slovakia.pdf", name: "Volvo Group Slovakia, s.r.o.", ico: "35729066", score: 66 },
+  { href: "/samples/arcelormittal-gonvarri.pdf", name: "ArcelorMittal Gonvarri SSC Slovakia, s.r.o.", ico: "35857749", score: 45 },
 ];
 
 function getScoreColor(score: number): string {
