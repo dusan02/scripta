@@ -144,6 +144,7 @@ export class PaddleAdapter implements PaymentProviderAdapter {
         let planId = customData.planId;
 
         let originalChargeAmount = 0;
+        let transientLookupFailure = false;
         if (transactionId) {
           try {
             getPaddle();
@@ -169,13 +170,24 @@ export class PaddleAdapter implements PaymentProviderAdapter {
               originalChargeAmount = parseFloat(
                 txnData?.details?.totals?.total || txnData?.totals?.total || "0"
               );
+            } else if (txnRes.status >= 500 || txnRes.status === 429) {
+              transientLookupFailure = true;
+              console.error(`[PADDLE] adjustment.updated: Paddle API returned ${txnRes.status} for transaction ${transactionId}`);
             }
           } catch (fetchErr) {
+            transientLookupFailure = true;
             console.error("[PADDLE] adjustment.updated: failed to fetch transaction:", fetchErr);
           }
         }
 
         if (!userId && !guestCheckoutId) {
+          if (transientLookupFailure) {
+            const err = new Error(
+              `[PADDLE] adjustment.updated: temporary error fetching transaction ${transactionId} — retry required`
+            );
+            err.name = "PaddleTransientApiError";
+            throw err;
+          }
           console.error("[PADDLE] adjustment.updated: missing userId/guestId — not in adjustment custom_data and transaction fetch failed");
           break;
         }

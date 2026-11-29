@@ -10,6 +10,7 @@ import {
   extractWebhookClientIp,
   fetchPaddleIpsWithFallback,
   isAllowedPaddleIp,
+  isRetryableWebhookError,
   isWebhookSignatureError,
   PADDLE_IP_FETCH_TIMEOUT_MS,
   type PaddleIpsCache,
@@ -81,6 +82,9 @@ export async function POST(req: NextRequest) {
     console.error("[webhook] handleWebhook error:", message);
     if (isWebhookSignatureError(err)) {
       return NextResponse.json({ error: "Invalid signature" }, { status: 403 });
+    }
+    if (isRetryableWebhookError(err)) {
+      return NextResponse.json({ error: "Temporary upstream error — retry" }, { status: 500 });
     }
     return NextResponse.json({ error: "Invalid signature or payload" }, { status: 400 });
   }

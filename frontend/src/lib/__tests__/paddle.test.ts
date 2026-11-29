@@ -501,7 +501,7 @@ describe("PaddleAdapter", () => {
       assert.equal(results[0].planName, "payg1", "plan must come from price_id, not custom_data.planId");
     });
 
-    it("returns empty when API fetch fails and no customData", async () => {
+    it("returns empty when API fetch returns 404 and no customData", async () => {
       mockEvent = {
         eventType: "adjustment.updated",
         eventId: "evt_adj_api_02",
@@ -520,7 +520,28 @@ describe("PaddleAdapter", () => {
       assert.equal(results.length, 0);
     });
 
-    it("returns empty when fetch throws network error", async () => {
+    it("throws PaddleTransientApiError on 5xx API response so webhook retries", async () => {
+      mockEvent = {
+        eventType: "adjustment.updated",
+        eventId: "evt_adj_api_502",
+        data: {
+          id: "adj_api_502",
+          action: "chargeback",
+          status: "approved",
+          transactionId: "txn_api_502",
+          totals: { total: "14.00" },
+        },
+      };
+
+      mockFetchResponse = { ok: false, status: 502, body: { error: "Bad Gateway" } };
+
+      await assert.rejects(
+        () => adapter.handleWebhook("body", "ts=123;h1=abc"),
+        (err: Error) => err.name === "PaddleTransientApiError"
+      );
+    });
+
+    it("throws PaddleTransientApiError when fetch throws network error so webhook retries", async () => {
       mockEvent = {
         eventType: "adjustment.updated",
         eventId: "evt_adj_api_03",
@@ -535,8 +556,10 @@ describe("PaddleAdapter", () => {
 
       mockFetchShouldThrow = true;
 
-      const results = await adapter.handleWebhook("body", "ts=123;h1=abc");
-      assert.equal(results.length, 0);
+      await assert.rejects(
+        () => adapter.handleWebhook("body", "ts=123;h1=abc"),
+        (err: Error) => err.name === "PaddleTransientApiError"
+      );
     });
 
     it("uses customData from adjustment when present (no API fetch needed)", async () => {

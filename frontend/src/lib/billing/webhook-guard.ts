@@ -85,6 +85,15 @@ export function isWebhookSignatureError(err: unknown): boolean {
   );
 }
 
+/**
+ * Distinguish transient upstream/network errors during webhook processing (HTTP 500,
+ * prompting the provider to retry) from malformed payloads (HTTP 400).
+ */
+export function isRetryableWebhookError(err: unknown): boolean {
+  if (!(err instanceof Error)) return false;
+  return err.name === "PaddleTransientApiError";
+}
+
 export const PADDLE_IP_TTL_MS = 10 * 60 * 1000;
 export const PADDLE_IP_FETCH_TIMEOUT_MS = 2500;
 

@@ -30,15 +30,17 @@ declare global {
   }
 }
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const router = useRouter();
   const params = useSearchParams();
   const t = useT();
   const [status, setStatus] = useState<"loading" | "error">("loading");
   const [errorMsg, setErrorMsg] = useState("");
+  const isGuestParam = params.get("guest") === "1";
 
   useEffect(() => {
     const planId = params.get("planId");
+    const isGuest = params.get("guest") === "1";
 
     if (!planId) {
       setStatus("error");
@@ -53,17 +55,20 @@ export default function CheckoutPage() {
       return;
     }
 
-    // Fetch checkout context from httpOnly cookie (set by /api/billing/checkout)
+    // Fetch checkout context from httpOnly cookie (set by /api/billing/checkout or /api/billing/guest-checkout)
     const initCheckout = async () => {
       try {
-        const ctxRes = await fetch("/api/billing/checkout-context");
+        const ctxUrl = isGuest
+          ? "/api/billing/checkout-context?guest=1"
+          : "/api/billing/checkout-context";
+        const ctxRes = await fetch(ctxUrl);
         if (!ctxRes.ok) {
           setStatus("error");
           setErrorMsg(t("checkout.error"));
           return;
         }
         const ctx = await ctxRes.json();
-        const { priceId, userId, guestId, email, paddleCustomerId } = ctx;
+        const { priceId, userId, guestId, email, paddleCustomerId, credits } = ctx;
 
         if (!priceId || (!userId && !guestId)) {
           setStatus("error");
@@ -74,11 +79,12 @@ export default function CheckoutPage() {
         // Load Paddle.js if not already loaded
         const loadPaddle = (): Promise<void> => {
           if (window.Paddle) return Promise.resolve();
-          return new Promise((resolve) => {
+          return new Promise((resolve, reject) => {
             const script = document.createElement("script");
             script.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
             script.async = true;
             script.onload = () => resolve();
+            script.onerror = () => reject(new Error("Failed to load Paddle.js"));
             document.head.appendChild(script);
           });
         };
@@ -101,7 +107,7 @@ export default function CheckoutPage() {
           eventCallback: (data: any) => {
             if (data?.event === "checkout.completed") {
               const txnId = data?.data?.transaction_id || data?.data?.id;
-              trackCheckoutComplete(planId || "", 0);
+              trackCheckoutComplete(planId || "", Number(credits) || 0);
               // Guest checkouts have no session — skip the (auth-required)
               // confirm call; the webhook is the source of truth anyway.
               if (guestId) {
@@ -128,12 +134,13 @@ export default function CheckoutPage() {
           },
         });
 
+        const successPath = guestId ? "/objednat/hotovo" : "/credits?success=1";
         window.Paddle.Checkout.open({
           items: [{ priceId, quantity: 1 }],
           customer: email ? { email } : undefined,
           customData: guestId ? { guestId, planId } : { userId, planId },
           settings: {
-            successUrl: `${window.location.origin}/credits?success=1`,
+            successUrl: `${window.location.origin}${successPath}`,
             displayMode: "overlay",
             theme: "light",
           },
@@ -155,7 +162,7 @@ export default function CheckoutPage() {
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "60vh", gap: "1rem" }}>
         <p style={{ color: "var(--danger)", fontSize: "1.1rem" }}>{errorMsg}</p>
         <button
-          onClick={() => router.replace("/credits")}
+          onClick={() => router.replace(isGuestParam ? "/objednat" : "/credits")}
           style={{ padding: "0.6rem 1.5rem", background: "var(--accent)", color: "var(--accent-button-text)", border: "none", borderRadius: "8px", cursor: "pointer" }}
         >
           {t("checkout.back")}
@@ -172,5 +179,17 @@ export default function CheckoutPage() {
       </div>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "60vh" }} />
+      }
+    >
+      <CheckoutContent />
+    </Suspense>
   );
 }

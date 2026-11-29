@@ -34,6 +34,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({
         priceId: plan.priceId,
         planId: gc.planId,
+        credits: plan.credits,
         guestId: gc.id,
         email: gc.email,
       });
@@ -75,6 +76,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({
       priceId: plan.priceId,
       planId: ctx.planId,
+      credits: plan.credits,
       userId: ctx.userId,
       email: ctx.email,
       paddleCustomerId,

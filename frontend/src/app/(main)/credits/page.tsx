@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { LOCALE_MAP } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
@@ -44,6 +44,7 @@ export default function CreditsPage() {
   const [error, setError] = useState<string | null>(null);
   const [portalLoading, setPortalLoading] = useState(false);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const autoCheckoutPlanRef = useRef<string | null>(null);
 
   const handleCheckout = useCallback(async (planId: string) => {
     setCheckoutLoading(true);
@@ -102,14 +103,23 @@ export default function CreditsPage() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const planParam = params.get("plan");
     if (params.get("success") === "1") {
       toast.success(t("pricing.platbaUspesna"));
       router.replace("/credits");
     } else if (params.get("canceled") === "1") {
       toast.error(t("pricing.platbaZrusena"));
       router.replace("/credits");
+    } else if (
+      planParam &&
+      PRICING_PLANS.some((p) => p.id === planParam && !p.isSubscription) &&
+      autoCheckoutPlanRef.current !== planParam
+    ) {
+      autoCheckoutPlanRef.current = planParam;
+      router.replace("/credits");
+      handleCheckout(planParam);
     }
-  }, [router, t]);
+  }, [handleCheckout, router, t]);
 
   useEffect(() => {
     fetchCredits();

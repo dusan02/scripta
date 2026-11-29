@@ -16,7 +16,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: result.url });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Failed to create portal session";
-    const status = message.includes("No active subscription") ? 404 : 500;
+    const status = message.includes("No active subscription")
+      ? 404
+      : message.includes("not yet implemented")
+        ? 501
+        : 500;
     return NextResponse.json({ error: message }, { status });
   }
 }

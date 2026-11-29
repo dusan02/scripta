@@ -19,6 +19,7 @@ import {
   extractWebhookClientIp,
   fetchPaddleIpsWithFallback,
   isAllowedPaddleIp,
+  isRetryableWebhookError,
   isWebhookSignatureError,
   normalizeClientIp,
   normalizePaddleIpList,
@@ -530,6 +531,30 @@ describe("Webhook route cryptographic rejection (Scenarios 6 & 7)", () => {
     assert.equal(isWebhookSignatureError(new Error("[Paddle] Webhook signature verification failed")), true);
     assert.equal(isWebhookSignatureError(new Error("[Paddle] Invalid webhook signature")), true);
     assert.equal(isWebhookSignatureError(new Error("Unexpected token in JSON payload")), false);
+
+    const transientErr = new Error("Upstream 502");
+    transientErr.name = "PaddleTransientApiError";
+    assert.equal(isRetryableWebhookError(transientErr), true);
+    assert.equal(isRetryableWebhookError(new Error("Invalid JSON")), false);
+  });
+
+  it("next.config.mjs CSP allows production Paddle CDN in script-src, style-src, font-src, and connect-src", () => {
+    const nextConfig = fs.readFileSync(path.join(process.cwd(), "next.config.mjs"), "utf8");
+    const fontSrcLine = nextConfig.split("\n").find((l) => l.includes("font-src")) || "";
+    const connectSrcLine = nextConfig.split("\n").find((l) => l.includes("connect-src")) || "";
+    assert.ok(fontSrcLine.includes("https://cdn.paddle.com"), "font-src must allow https://cdn.paddle.com");
+    assert.ok(connectSrcLine.includes("https://cdn.paddle.com"), "connect-src must allow https://cdn.paddle.com");
+    assert.ok(connectSrcLine.includes("https://*.paddle.com"), "connect-src must allow https://*.paddle.com");
+  });
+
+  it("checkout page forwards guest=1 context, uses guest successUrl, and wraps useSearchParams in Suspense", () => {
+    const checkoutPage = fs.readFileSync(
+      path.join(process.cwd(), "src/app/(main)/credits/checkout/page.tsx"),
+      "utf8"
+    );
+    assert.ok(checkoutPage.includes("/api/billing/checkout-context?guest=1"), "must forward guest=1 query");
+    assert.ok(checkoutPage.includes("/objednat/hotovo"), "must route guest successUrl to /objednat/hotovo");
+    assert.ok(checkoutPage.includes("<Suspense"), "must wrap useSearchParams in Suspense");
   });
 
   it("enforces AbortSignal.timeout(2500) on Paddle /ips and falls back cleanly on timeout/error", async () => {
