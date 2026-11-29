@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { PADDLE_PRICE_MAP } from "@/lib/billing/paddle";
+import { prisma } from "@/lib/prisma";
 import { rateLimitByKey, rateLimitResponse } from "@/lib/rateLimit";
 import { confirmSchema } from "@/lib/api-schemas";
 
@@ -53,9 +54,26 @@ export async function POST(req: NextRequest) {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!res.ok) {
+      // Fallback when granular Paddle API key lacks transaction.read permission (401/403):
+      // check whether the signed webhook already recorded the TOPUP transaction in DB.
+      if (res.status === 401 || res.status === 403) {
+        const existingTx = await prisma.walletTransaction.findUnique({
+          where: { providerReference: transactionId },
+          select: { amount: true, type: true, wallet: { select: { userId: true } } },
+        });
+        if (existingTx?.type === "TOPUP") {
+          if (existingTx.wallet.userId !== session.user.id) {
+            return NextResponse.json({ error: "Transaction does not belong to user" }, { status: 403 });
+          }
+          return NextResponse.json({ ok: true, credits: Number(existingTx.amount), verified: true });
+        }
+        console.warn(`[confirm] Paddle API returned ${res.status} (missing transaction.read scope); webhook pending for ${transactionId}`);
+        return NextResponse.json({ ok: true, verified: false, pendingWebhook: true }, { status: 202 });
+      }
       console.error("[confirm] Paddle API error:", res.status, await res.text());
       return NextResponse.json({ error: "Failed to verify transaction" }, { status: 502 });
     }

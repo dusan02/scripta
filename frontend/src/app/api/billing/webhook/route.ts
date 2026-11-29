@@ -222,8 +222,32 @@ export async function POST(req: NextRequest) {
               event.userId = guestRefundState.userId;
             }
           }
+          // DB fallback when Paddle API key lacks transaction.read scope (403):
+          // resolve userId from GuestCheckout.transactionId or original TOPUP WalletTransaction.
+          if (!event.userId && event.originalProviderReference) {
+            if (!guestRefundState) {
+              const gcByTxn = await prisma.guestCheckout.findFirst({
+                where: { transactionId: event.originalProviderReference },
+                select: { id: true, status: true, userId: true, reportRequestId: true },
+              });
+              if (gcByTxn) {
+                event.guestCheckoutId = event.guestCheckoutId || gcByTxn.id;
+                guestRefundState = gcByTxn;
+                if (gcByTxn.userId) event.userId = gcByTxn.userId;
+              }
+            }
+            if (!event.userId) {
+              const topupTx = await prisma.walletTransaction.findUnique({
+                where: { providerReference: event.originalProviderReference },
+                select: { type: true, wallet: { select: { userId: true } } },
+              });
+              if (topupTx?.type === "TOPUP" && topupTx.wallet?.userId) {
+                event.userId = topupTx.wallet.userId;
+              }
+            }
+          }
           if (!event.userId) {
-            console.warn(`[webhook] charge.refunded: no user resolvable (guestCheckout=${event.guestCheckoutId})`);
+            console.warn(`[webhook] charge.refunded: no user resolvable (guestCheckout=${event.guestCheckoutId}, ref=${event.originalProviderReference})`);
             break;
           }
           // Revoke credits that were granted for the refunded payment.

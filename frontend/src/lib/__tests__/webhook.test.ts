@@ -540,18 +540,25 @@ describe("Webhook route cryptographic rejection (Scenarios 6 & 7)", () => {
 
   it("next.config.mjs CSP allows production Paddle CDN in script-src, style-src, font-src, and connect-src", () => {
     const nextConfig = fs.readFileSync(path.join(process.cwd(), "next.config.mjs"), "utf8");
+    const scriptSrcLine = nextConfig.split("\n").find((l) => l.includes("script-src")) || "";
+    const styleSrcLine = nextConfig.split("\n").find((l) => l.includes("style-src")) || "";
     const fontSrcLine = nextConfig.split("\n").find((l) => l.includes("font-src")) || "";
     const connectSrcLine = nextConfig.split("\n").find((l) => l.includes("connect-src")) || "";
+    assert.ok(scriptSrcLine.includes("https://*.paddle.com"), "script-src must allow https://*.paddle.com");
+    assert.ok(styleSrcLine.includes("https://*.paddle.com"), "style-src must allow https://*.paddle.com");
     assert.ok(fontSrcLine.includes("https://cdn.paddle.com"), "font-src must allow https://cdn.paddle.com");
     assert.ok(connectSrcLine.includes("https://cdn.paddle.com"), "connect-src must allow https://cdn.paddle.com");
     assert.ok(connectSrcLine.includes("https://*.paddle.com"), "connect-src must allow https://*.paddle.com");
   });
 
-  it("checkout page forwards guest=1 context, uses guest successUrl, and wraps useSearchParams in Suspense", () => {
+  it("checkout page handles Paddle.js v2 data.name events, Paddle.Initialized/Update, guest=1, and Suspense", () => {
     const checkoutPage = fs.readFileSync(
       path.join(process.cwd(), "src/app/(main)/credits/checkout/page.tsx"),
       "utf8"
     );
+    assert.ok(checkoutPage.includes("data?.name || data?.event"), "must read Paddle.js v2 data.name lifecycle events");
+    assert.ok(checkoutPage.includes("window.Paddle.Initialized"), "must guard repeated initialization in SPA");
+    assert.ok(checkoutPage.includes("window.Paddle.Update("), "must use Paddle.Update on subsequent navigations");
     assert.ok(checkoutPage.includes("/api/billing/checkout-context?guest=1"), "must forward guest=1 query");
     assert.ok(checkoutPage.includes("/objednat/hotovo"), "must route guest successUrl to /objednat/hotovo");
     assert.ok(checkoutPage.includes("<Suspense"), "must wrap useSearchParams in Suspense");

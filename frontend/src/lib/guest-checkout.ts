@@ -308,13 +308,22 @@ export async function buildGuestEmails(opts: {
     });
     const setPasswordUrl = `${NEXTAUTH_URL}/reset-password?token=${token}`;
 
+    const statusParagraphText = reportOk
+      ? `Report sa práve generuje — po dokončení vám príde e-mail s odkazom (zvyčajne do 15 minút).`
+      : `Platba prebehla úspešne a kredit sme pripísali na váš účet. Automatické spustenie reportu sa momentálne nepodarilo zaradiť do fronty — po nastavení hesla si report môžete kedykoľvek spustiť priamo v aplikácii (náš tím bol zároveň upozornený).`;
+    const statusParagraphHtml = reportOk
+      ? `váš Business Risk Report pre <strong>${escapeHtml(companyLabel)}</strong> sa práve generuje. Po dokončení vám príde e-mail s odkazom (zvyčajne do 15 minút).`
+      : `platba za Business Risk Report pre <strong>${escapeHtml(companyLabel)}</strong> prebehla úspešne a kredit sme pripísali na váš účet. Automatické spustenie reportu sa momentálne nepodarilo zaradiť do fronty — po nastavení hesla si report môžete spustiť v aplikácii.`;
+
     emails.push({
       to: email,
-      subject: `Ďakujeme za objednávku — report ${companyLabel} sa pripravuje`,
+      subject: reportOk
+        ? `Ďakujeme za objednávku — report ${companyLabel} sa pripravuje`
+        : `Platba prijatá — kredit pre ${companyLabel} je pripravený na vašom účte`,
       text:
         `Dobrý deň,\n\n` +
         `ďakujeme za objednávku Business Risk Reportu pre ${companyLabel}.\n\n` +
-        `Report sa práve generuje — po dokončení vám príde e-mail s odkazom (zvyčajne do 15 minút).\n\n` +
+        `${statusParagraphText}\n\n` +
         `Vytvorili sme vám účet na Verifa.sk. Pre prihlásenie si najprv nastavte heslo:\n${setPasswordUrl}\n\n` +
         `Odkaz platí 24 hodín.\n\n` +
         `S pozdravom,\nTím Verifa.sk`,
@@ -322,8 +331,7 @@ export async function buildGuestEmails(opts: {
         <h2>Ďakujeme za objednávku</h2>
         <p>Dobrý deň,</p>
         <p>
-          váš Business Risk Report pre <strong>${escapeHtml(companyLabel)}</strong> sa práve generuje.
-          Po dokončení vám príde e-mail s odkazom (zvyčajne do 15 minút).
+          ${statusParagraphHtml}
         </p>
         <p>
           Vytvorili sme vám účet na <strong>Verifa.sk</strong>. Pre prihlásenie si najprv nastavte heslo:
@@ -334,21 +342,29 @@ export async function buildGuestEmails(opts: {
     });
   } else {
     const loginUrl = `${NEXTAUTH_URL}/login`;
+    const statusParagraphText = reportOk
+      ? `Report sa práve generuje — po dokončení vám príde e-mail s odkazom.`
+      : `Platba prebehla úspešne a kredit sme pripísali na váš účet. Automatické spustenie reportu sa momentálne nepodarilo zaradiť do fronty — po prihlásení si report môžete kedykoľvek spustiť priamo v aplikácii.`;
+    const statusParagraphHtml = reportOk
+      ? `váš Business Risk Report pre <strong>${escapeHtml(companyLabel)}</strong> sa práve generuje. Po dokončení vám príde e-mail s odkazom.`
+      : `platba za Business Risk Report pre <strong>${escapeHtml(companyLabel)}</strong> prebehla úspešne a kredit sme pripísali na váš účet. Po prihlásení si report môžete spustiť priamo v aplikácii.`;
+
     emails.push({
       to: email,
-      subject: `Objednávka prijatá — report ${companyLabel} sa pripravuje`,
+      subject: reportOk
+        ? `Objednávka prijatá — report ${companyLabel} sa pripravuje`
+        : `Platba prijatá — kredit pre ${companyLabel} bol pripísaný na účet`,
       text:
         `Dobrý deň,\n\n` +
         `prijali sme vašu objednávku Business Risk Reportu pre ${companyLabel}.\n\n` +
-        `Report sa práve generuje — po dokončení vám príde e-mail s odkazom.\n\n` +
+        `${statusParagraphText}\n\n` +
         `Objednávku sme priradili k vášmu existujúcemu účtu. Prihlásenie: ${loginUrl}\n\n` +
         `S pozdravom,\nTím Verifa.sk`,
       html: emailShell(`
         <h2>Objednávka prijatá</h2>
         <p>Dobrý deň,</p>
         <p>
-          váš Business Risk Report pre <strong>${escapeHtml(companyLabel)}</strong> sa práve generuje.
-          Po dokončení vám príde e-mail s odkazom.
+          ${statusParagraphHtml}
         </p>
         <p>Objednávku sme priradili k vášmu existujúcemu účtu.</p>
         <p>${emailButton(loginUrl, "Prihlásiť sa")}</p>

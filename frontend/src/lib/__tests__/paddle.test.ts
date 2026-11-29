@@ -121,6 +121,11 @@ describe("PaddleAdapter", () => {
       assert.equal(PLAN_CREDITS_MAP["payg50"], 50);
     });
 
+    it("maps both addon5 and addon planName to 5 credits", () => {
+      assert.equal(PLAN_CREDITS_MAP["addon5"], 5);
+      assert.equal(PLAN_CREDITS_MAP["addon"], 5);
+    });
+
     it("returns undefined for unknown plan", () => {
       assert.equal(PLAN_CREDITS_MAP["unknown"], undefined);
     });
@@ -518,6 +523,30 @@ describe("PaddleAdapter", () => {
 
       const results = await adapter.handleWebhook("body", "ts=123;h1=abc");
       assert.equal(results.length, 0);
+    });
+
+    it("emits charge.refunded with credits=-1 when API returns 403 (restricted API key scope) so webhook route resolves via DB", async () => {
+      mockEvent = {
+        eventType: "adjustment.updated",
+        eventId: "evt_adj_api_403",
+        data: {
+          id: "adj_api_403",
+          action: "refund",
+          status: "approved",
+          transactionId: "txn_api_403",
+          totals: { total: "1400" },
+        },
+      };
+
+      mockFetchResponse = { ok: false, status: 403, body: { error: { code: "forbidden" } } };
+
+      const results = await adapter.handleWebhook("body", "ts=123;h1=abc");
+      assert.equal(results.length, 1);
+      assert.equal(results[0].type, "charge.refunded");
+      assert.equal(results[0].userId, undefined);
+      assert.equal(results[0].credits, -1);
+      assert.equal(results[0].providerReference, "adj_api_403");
+      assert.equal(results[0].originalProviderReference, "txn_api_403");
     });
 
     it("throws PaddleTransientApiError on 5xx API response so webhook retries", async () => {

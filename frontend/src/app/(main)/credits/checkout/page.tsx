@@ -8,9 +8,15 @@ import { trackCheckoutComplete, trackCheckoutStarted } from "@/lib/analytics";
 declare global {
   interface Window {
     Paddle?: {
+      Initialized?: boolean;
       Environment: { set: (env: string) => void };
       Initialize: (opts: {
         token: string;
+        pwCustomer?: { id: string };
+        eventCallback?: (data: any) => void;
+      }) => void;
+      Update: (opts: {
+        pwCustomer?: { id: string };
         eventCallback?: (data: any) => void;
       }) => void;
       Checkout: {
@@ -55,6 +61,8 @@ function CheckoutContent() {
       return;
     }
 
+    let cancelled = false;
+
     // Fetch checkout context from httpOnly cookie (set by /api/billing/checkout or /api/billing/guest-checkout)
     const initCheckout = async () => {
       try {
@@ -62,6 +70,7 @@ function CheckoutContent() {
           ? "/api/billing/checkout-context?guest=1"
           : "/api/billing/checkout-context";
         const ctxRes = await fetch(ctxUrl);
+        if (cancelled) return;
         if (!ctxRes.ok) {
           setStatus("error");
           setErrorMsg(t("checkout.error"));
@@ -90,6 +99,7 @@ function CheckoutContent() {
         };
 
         await loadPaddle();
+        if (cancelled) return;
 
         if (!window.Paddle) {
           setStatus("error");
@@ -97,42 +107,60 @@ function CheckoutContent() {
           return;
         }
 
-        if (process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT === "sandbox") {
+        if (!window.Paddle.Initialized && process.env.NEXT_PUBLIC_PADDLE_ENVIRONMENT === "sandbox") {
           window.Paddle.Environment.set("sandbox");
         }
 
-        window.Paddle.Initialize({
-          token,
-          ...(paddleCustomerId ? { pwCustomer: { id: paddleCustomerId } } : {}),
-          eventCallback: (data: any) => {
-            if (data?.event === "checkout.completed") {
-              const txnId = data?.data?.transaction_id || data?.data?.id;
-              trackCheckoutComplete(planId || "", Number(credits) || 0);
-              // Guest checkouts have no session — skip the (auth-required)
-              // confirm call; the webhook is the source of truth anyway.
-              if (guestId) {
-                router.replace("/objednat/hotovo");
-                return;
-              }
-              if (txnId) {
-                fetch("/api/billing/confirm", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ transactionId: txnId }),
-                }).catch((err) => {
-                  console.error("[checkout] confirm failed:", err);
-                }).finally(() => {
-                  router.replace("/credits?success=1");
-                });
-              } else {
+        // Paddle.js v2 emits lifecycle events under `data.name` (keep `data.event` fallback).
+        const handlePaddleEvent = (data: any) => {
+          const eventName = data?.name || data?.event;
+          if (eventName === "checkout.completed") {
+            const txnId = data?.data?.transaction_id || data?.data?.id;
+            trackCheckoutComplete(planId || "", Number(credits) || 0);
+            // Guest checkouts have no session — skip the (auth-required)
+            // confirm call; the webhook is the source of truth anyway.
+            if (guestId) {
+              router.replace("/objednat/hotovo");
+              return;
+            }
+            if (txnId) {
+              fetch("/api/billing/confirm", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ transactionId: txnId }),
+              }).catch((err) => {
+                console.error("[checkout] confirm failed:", err);
+              }).finally(() => {
                 router.replace("/credits?success=1");
-              }
+              });
+            } else {
+              router.replace("/credits?success=1");
             }
-            if (data?.event === "checkout.closed") {
-              router.replace(guestId ? "/objednat" : "/credits");
-            }
-          },
-        });
+          }
+          if (eventName === "checkout.closed") {
+            router.replace(guestId ? "/objednat" : "/credits");
+          }
+          if (eventName === "checkout.error") {
+            console.error("[checkout] Paddle checkout error:", data);
+            setStatus("error");
+            setErrorMsg(t("checkout.error"));
+          }
+        };
+
+        // Paddle.Initialize() may only be called once per page load; subsequent
+        // SPA navigations must use Paddle.Update() to refresh eventCallback/pwCustomer.
+        if (window.Paddle.Initialized) {
+          window.Paddle.Update({
+            ...(paddleCustomerId ? { pwCustomer: { id: paddleCustomerId } } : {}),
+            eventCallback: handlePaddleEvent,
+          });
+        } else {
+          window.Paddle.Initialize({
+            token,
+            ...(paddleCustomerId ? { pwCustomer: { id: paddleCustomerId } } : {}),
+            eventCallback: handlePaddleEvent,
+          });
+        }
 
         const successPath = guestId ? "/objednat/hotovo" : "/credits?success=1";
         window.Paddle.Checkout.open({
@@ -148,6 +176,7 @@ function CheckoutContent() {
 
         trackCheckoutStarted(planId);
       } catch (err) {
+        if (cancelled) return;
         console.error("[checkout] Failed to initialize:", err);
         setStatus("error");
         setErrorMsg(t("checkout.error"));
@@ -155,6 +184,9 @@ function CheckoutContent() {
     };
 
     initCheckout();
+    return () => {
+      cancelled = true;
+    };
   }, [params, router, t]);
 
   if (status === "error") {

@@ -10,6 +10,7 @@ export const PLAN_CREDITS_MAP: Record<string, number> = {
   firma: 20,
   korporat: 40,
   addon5: 5,
+  addon: 5,
 };
 
 export const PADDLE_PRICE_MAP: Record<string, { priceId: string; credits: number; planName: string }> = {
@@ -145,6 +146,7 @@ export class PaddleAdapter implements PaymentProviderAdapter {
 
         let originalChargeAmount = 0;
         let transientLookupFailure = false;
+        let forbiddenLookup = false;
         if (transactionId) {
           try {
             getPaddle();
@@ -173,6 +175,11 @@ export class PaddleAdapter implements PaymentProviderAdapter {
             } else if (txnRes.status >= 500 || txnRes.status === 429) {
               transientLookupFailure = true;
               console.error(`[PADDLE] adjustment.updated: Paddle API returned ${txnRes.status} for transaction ${transactionId}`);
+            } else if (txnRes.status === 401 || txnRes.status === 403) {
+              // Granular API key lacks transaction.read scope — allow webhook
+              // route to resolve userId + credits from local WalletTransaction / GuestCheckout.
+              forbiddenLookup = true;
+              console.warn(`[PADDLE] adjustment.updated: Paddle API returned ${txnRes.status} for transaction ${transactionId} — falling back to DB lookup`);
             }
           } catch (fetchErr) {
             transientLookupFailure = true;
@@ -188,8 +195,10 @@ export class PaddleAdapter implements PaymentProviderAdapter {
             err.name = "PaddleTransientApiError";
             throw err;
           }
-          console.error("[PADDLE] adjustment.updated: missing userId/guestId — not in adjustment custom_data and transaction fetch failed");
-          break;
+          if (!forbiddenLookup) {
+            console.error("[PADDLE] adjustment.updated: missing userId/guestId — not in adjustment custom_data and transaction fetch failed");
+            break;
+          }
         }
 
         const totals = adj.totals || {};
