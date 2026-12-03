@@ -3,11 +3,12 @@ import { prisma } from "@/lib/prisma";
 import { buildCompanyUrl } from "@/lib/slug";
 import { translate, type Lang } from "@/lib/i18n";
 
-type CrossFirmLink = {
+export type CrossFirmLink = {
   ico: string;
   name: string | null;
   role: string;
   personName: string;
+  legalStatus?: string | null;
 };
 
 // Common Slovak names to skip — too many false positives
@@ -94,7 +95,7 @@ export async function getCrossFirmPersons(
       role: true,
       cleanName: true,
       city: true,
-      company: { select: { name: true } },
+      company: { select: { name: true, legalStatus: true } },
     },
     take: 25,
   });
@@ -114,6 +115,7 @@ export async function getCrossFirmPersons(
         name: op.company.name,
         role: op.role,
         personName: person.cleanName,
+        legalStatus: op.company.legalStatus ?? null,
       });
       addedForPerson++;
       if (addedForPerson >= 3 || results.length >= 5) break;

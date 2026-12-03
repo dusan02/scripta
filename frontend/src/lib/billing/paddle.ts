@@ -5,6 +5,10 @@ export const PLAN_CREDITS_MAP: Record<string, number> = {
   payg1: 1,
   payg10: 10,
   payg50: 50,
+  // International one-time plans (EN/DE cross-border)
+  intl1: 1,
+  intl_expert1: 1,
+  intl6: 6,
   // Subscription plans (for future use — not yet active in Paddle)
   freelance: 5,
   firma: 20,
@@ -17,6 +21,11 @@ export const PADDLE_PRICE_MAP: Record<string, { priceId: string; credits: number
   payg1:  { priceId: process.env.PADDLE_PRICE_1  || "", credits: 1,  planName: "payg1" },
   payg10: { priceId: process.env.PADDLE_PRICE_10 || "", credits: 10, planName: "payg10" },
   payg50: { priceId: process.env.PADDLE_PRICE_50 || "", credits: 50, planName: "payg50" },
+  // International one-time plans — fail closed when env vars are unset so
+  // international buyers are never silently charged €14 or misattributed to payg1.
+  intl1:        { priceId: process.env.PADDLE_PRICE_INTL_1        || "", credits: 1, planName: "intl1" },
+  intl_expert1: { priceId: process.env.PADDLE_PRICE_INTL_EXPERT_1 || "", credits: 1, planName: "intl_expert1" },
+  intl6:        { priceId: process.env.PADDLE_PRICE_INTL_6        || "", credits: 6, planName: "intl6" },
   // Subscription plans (env vars must be set when activated)
   freelance: { priceId: process.env.PADDLE_PRICE_FREELANCE || "", credits: 5,  planName: "freelance" },
   firma:     { priceId: process.env.PADDLE_PRICE_FIRMA     || "", credits: 20, planName: "firma" },

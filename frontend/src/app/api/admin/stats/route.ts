@@ -113,6 +113,94 @@ export async function GET(req: NextRequest) {
       count,
     }));
 
+    // ── Experiment funnel (Track A + Track B) ─────────────
+    const EXPERIMENT_EVENTS = [
+      "live_check_click",
+      "live_check_completed",
+      "report_cta_click",
+      "quick_check_390_click",
+      "quick_check_390_waitlist",
+      "quick_check_390_upsell_14_click",
+      "intl_landing_view",
+      "intl_cta_click",
+      "intl_checkout_started",
+    ] as const;
+
+    const [experimentRows, waitlistRows] = await Promise.all([
+      prisma.analyticsEvent.findMany({
+        where: {
+          event: { in: [...EXPERIMENT_EVENTS] },
+          createdAt: { gte: thirtyDaysAgo },
+        },
+        select: { event: true, ipHash: true, createdAt: true },
+      }),
+      prisma.analyticsEvent.findMany({
+        where: { event: "quick_check_390_waitlist" },
+        orderBy: { createdAt: "desc" },
+        take: 50,
+        select: { id: true, companyIco: true, props: true, createdAt: true },
+      }),
+    ]);
+
+    const initBuckets = () => {
+      const totals: Record<string, number> = {};
+      const ips: Record<string, Set<string>> = {};
+      for (const ev of EXPERIMENT_EVENTS) {
+        totals[ev] = 0;
+        ips[ev] = new Set<string>();
+      }
+      return { totals, ips };
+    };
+
+    const bucket7d = initBuckets();
+    const bucket30d = initBuckets();
+    const sevenDaysMs = sevenDaysAgo.getTime();
+
+    for (const row of experimentRows) {
+      bucket30d.totals[row.event] = (bucket30d.totals[row.event] || 0) + 1;
+      if (row.ipHash) {
+        bucket30d.ips[row.event]?.add(row.ipHash);
+      }
+      if (row.createdAt.getTime() >= sevenDaysMs) {
+        bucket7d.totals[row.event] = (bucket7d.totals[row.event] || 0) + 1;
+        if (row.ipHash) {
+          bucket7d.ips[row.event]?.add(row.ipHash);
+        }
+      }
+    }
+
+    const toMetrics = (b: ReturnType<typeof initBuckets>) => {
+      const out: Record<string, { total: number; uniqueIps: number }> = {};
+      for (const ev of EXPERIMENT_EVENTS) {
+        out[ev] = {
+          total: b.totals[ev] || 0,
+          uniqueIps: b.ips[ev]?.size || 0,
+        };
+      }
+      return out;
+    };
+
+    const waitlistRecent = waitlistRows.map((row) => {
+      const p =
+        row.props && typeof row.props === "object" && !Array.isArray(row.props)
+          ? (row.props as Record<string, unknown>)
+          : null;
+      const email = typeof p?.email === "string" ? p.email : "";
+      const hasDebt =
+        typeof p?.hasDebt === "boolean"
+          ? p.hasDebt
+          : typeof p?.has_debt === "boolean"
+            ? p.has_debt
+            : null;
+      return {
+        id: row.id,
+        email,
+        companyIco: row.companyIco ?? null,
+        hasDebt,
+        createdAt: row.createdAt.toISOString(),
+      };
+    });
+
     return NextResponse.json({
       overview: {
         totalUsers,
@@ -128,6 +216,11 @@ export async function GET(req: NextRequest) {
       sourceBreakdown,
       targetTypeBreakdown,
       hourlyDistribution,
+      experiments: {
+        last7d: toMetrics(bucket7d),
+        last30d: toMetrics(bucket30d),
+        waitlistRecent,
+      },
     });
   } catch (error) {
     console.error("GET /api/admin/stats error", error);

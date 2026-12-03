@@ -37,6 +37,7 @@ import { CompanyEvents } from "@/components/company-events";
 import { FirmaPageTracker } from "@/components/firma-page-tracker";
 import { buildLiveCheckSummary } from "@/lib/liveRegistryCheck";
 import { LiveRegistryCheck } from "@/components/live-registry-check";
+import { computeDirectorRiskSummary } from "@/lib/director-risk";
 
 // ─── Shared firma page — rendered by static route groups ───
 // app/(pub)/firma/[ico-slug]        → lang "sk"
@@ -239,6 +240,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
   // ── Cross-firm persons — reuse preloaded companyPersons to eliminate N+1 queries ──
   const crossFirmLinks = await getCrossFirmPersons(company.ico, company.companyPersons);
   const crossFirmIcos = crossFirmLinks.map(f => f.ico);
+  const directorRisk = computeDirectorRiskSummary(crossFirmLinks);
 
   // ── Financial Summary — 1-2 sentence narrative (i18n'd in lib/financial-summary.ts) ──
   const financialSummary = generateFinancialSummary(name, latest, prev, lang);
@@ -360,7 +362,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
           </div>
 
           {stmts.length > 0 && (
-            <InlineReportCTA ico={company.ico} name={name} />
+            <InlineReportCTA ico={company.ico} name={name} lang={lang} />
           )}
         </div>
 
@@ -433,6 +435,8 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
           ico={company.ico}
           companyName={name}
           initialSummary={liveCheckSummary}
+          directorRisk={directorRisk}
+          lang={lang}
         />
 
         {/* ── RISK SIGNALS (H2) — moved up from #11 to #6 ── */}
@@ -595,7 +599,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
 
         {/* ── REPORT CTA (H2) — primary CTA after financial sections ── */}
         <div className="no-print">
-          <ReportCTA ico={company.ico} name={name} />
+          <ReportCTA ico={company.ico} name={name} lang={lang} />
         </div>
 
         {/* ── FAQ (H2) — SEO long-tail content ── */}

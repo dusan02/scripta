@@ -13,9 +13,17 @@ const ALLOWED_EVENTS = new Set([
   "live_check_started",
   "live_check_limit_hit",
   "live_check_completed",
+  "report_cta_click",
+  "quick_check_390_click",
+  "quick_check_390_waitlist",
+  "quick_check_390_upsell_14_click",
+  "intl_landing_view",
+  "intl_cta_click",
+  "intl_checkout_started",
 ]);
 
 const MAX_PROPS_BYTES = 2048;
+const BASIC_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
@@ -25,7 +33,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid body" }, { status: 400 });
   }
 
-  const { event, ico, ...props } = body ?? {};
+  const { event, ico, ...rawProps } = body ?? {};
+  const props: Record<string, unknown> = { ...rawProps };
   if (typeof event !== "string" || !ALLOWED_EVENTS.has(event)) {
     return NextResponse.json({ error: "Unknown event" }, { status: 400 });
   }
@@ -33,10 +42,36 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Props too large" }, { status: 400 });
   }
 
+  if (event === "quick_check_390_waitlist") {
+    const rawEmail = props.email;
+    if (typeof rawEmail !== "string") {
+      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+    }
+    const normalizedEmail = rawEmail.toLowerCase().trim();
+    if (
+      !normalizedEmail ||
+      normalizedEmail.length > 254 ||
+      !BASIC_EMAIL_RE.test(normalizedEmail)
+    ) {
+      return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+    }
+    props.email = normalizedEmail;
+  }
+
   const ip =
     req.headers.get("x-real-ip")?.trim() ||
     req.headers.get("x-forwarded-for")?.split(",").pop()?.trim() ||
     "unknown";
+
+  if (event === "quick_check_390_waitlist") {
+    const rlWaitlist = await rateLimitByKey(`analytics:waitlist:${ip}`, {
+      windowMs: 10 * 60_000,
+      maxRequests: 10,
+    });
+    if (!rlWaitlist.allowed) {
+      return NextResponse.json({ error: "Rate limited" }, { status: 429 });
+    }
+  }
 
   // Bot-spam ochrana — analytics su nenáročné, stačí mäkký limit
   const rl = await rateLimitByKey(`analytics:${ip}`, {

@@ -121,9 +121,13 @@ export async function POST(req: NextRequest) {
           }
 
           if (event.credits > 0 && event.userId) {
-            // One-time purchases (payg1, payg10, payg50) are "addon" source.
+            // One-time purchases (payg*, intl*, addon) are "addon" source.
             // Subscription plans use "subscription" source.
-            const isOneTime = event.planName?.startsWith("payg") || !event.planName || event.planName === "addon";
+            const isOneTime =
+              event.planName?.startsWith("payg") ||
+              event.planName?.startsWith("intl") ||
+              !event.planName ||
+              event.planName === "addon";
             const source = isOneTime ? "addon" : "subscription";
             await addCreditBatch(
               event.userId,
@@ -163,7 +167,9 @@ export async function POST(req: NextRequest) {
               event.guestCheckoutId!,
               guest.userId,
               guest.ico,
-              guest.companyName
+              guest.companyName,
+              guest.reportLanguage,
+              event.planName
             );
             const guestEmails = await buildGuestEmails({
               email: guest.email,

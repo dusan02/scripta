@@ -3,6 +3,25 @@
 import { useEffect, useState } from "react";
 import { useT } from "@/components/LanguageProvider";
 
+interface ExperimentEventMetric {
+  total: number;
+  uniqueIps: number;
+}
+
+interface WaitlistLead {
+  id: string;
+  email: string;
+  companyIco: string | null;
+  hasDebt: boolean | null;
+  createdAt: string;
+}
+
+interface ExperimentsData {
+  last7d: Record<string, ExperimentEventMetric>;
+  last30d: Record<string, ExperimentEventMetric>;
+  waitlistRecent: WaitlistLead[];
+}
+
 interface Stats {
   overview: {
     totalUsers: number;
@@ -18,7 +37,22 @@ interface Stats {
   sourceBreakdown: Record<string, Record<string, number>>;
   targetTypeBreakdown: { targetType: string; count: number }[];
   hourlyDistribution: { hour: number; count: number }[];
+  experiments?: ExperimentsData;
 }
+
+const TRACK_B_EVENTS: Array<{ key: string; label: string }> = [
+  { key: "live_check_click", label: "live_check_click (Spustenie free 7-reg.)" },
+  { key: "quick_check_390_click", label: "quick_check_390_click (Klik 3,90 €)" },
+  { key: "quick_check_390_waitlist", label: "quick_check_390_waitlist (Waitlist e-mail)" },
+  { key: "quick_check_390_upsell_14_click", label: "quick_check_390_upsell_14_click (Upsell 14 €)" },
+  { key: "report_cta_click", label: "report_cta_click (CTA 14 € report)" },
+];
+
+const TRACK_A_EVENTS: Array<{ key: string; label: string }> = [
+  { key: "intl_landing_view", label: "intl_landing_view (EN/DE landing)" },
+  { key: "intl_cta_click", label: "intl_cta_click (EN/DE CTA klik)" },
+  { key: "intl_checkout_started", label: "intl_checkout_started (EN/DE checkout)" },
+];
 
 export default function AdminStatsPage() {
   return <AdminStatsContent />;
@@ -79,6 +113,9 @@ function AdminStatsContent() {
         <StatCard label={t("admin.reportov7dni")} value={stats.overview.reportsLast7d} />
         <StatCard label={t("admin.dnes")} value={stats.overview.reportsToday} />
       </div>
+
+      {/* ── 7-dňové monetizačné experimenty (Track A + Track B) ── */}
+      {stats.experiments && <ExperimentsSection experiments={stats.experiments} />}
 
       {/* ── Reports per day ─────────────────────────── */}
       <section>
@@ -234,6 +271,168 @@ function AdminStatsContent() {
         </div>
       </section>
     </div>
+  );
+}
+
+function ExperimentsSection({ experiments }: { experiments: ExperimentsData }) {
+  const last7d = experiments.last7d ?? {};
+  const last30d = experiments.last30d ?? {};
+  const waitlistRecent = Array.isArray(experiments.waitlistRecent) ? experiments.waitlistRecent : [];
+
+  const clicks7d = last7d.quick_check_390_click?.total ?? 0;
+  const waitlist7d = last7d.quick_check_390_waitlist?.total ?? 0;
+  const conv7d = clicks7d > 0 ? `${((waitlist7d / clicks7d) * 100).toFixed(1)} %` : "—";
+
+  const clicks30d = last30d.quick_check_390_click?.total ?? 0;
+  const waitlist30d = last30d.quick_check_390_waitlist?.total ?? 0;
+  const conv30d = clicks30d > 0 ? `${((waitlist30d / clicks30d) * 100).toFixed(1)} %` : "—";
+
+  const fmtDate = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleString("sk-SK", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch {
+      return iso;
+    }
+  };
+
+  return (
+    <section className="bg-card border rounded-xl p-5 space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 className="text-lg font-bold">7-dňové monetizačné experimenty (Track A + Track B)</h2>
+          <p className="text-xs text-muted-foreground">
+            Server-side funnel metriky z AnalyticsEvent (vrátane používateľov bez cookie súhlasu)
+          </p>
+        </div>
+        <div className="flex items-center gap-2 text-xs">
+          <span className="px-2.5 py-1 rounded-md border font-mono">
+            Waitlist/Click 7d: <strong>{conv7d}</strong>
+          </span>
+          <span className="px-2.5 py-1 rounded-md border font-mono">
+            30d: <strong>{conv30d}</strong>
+          </span>
+        </div>
+      </div>
+
+      {/* Track B table (SK 3,90 €) */}
+      <div>
+        <h3 className="text-sm font-semibold mb-2">Track B — SK Expresný semafor (3,90 €)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b text-xs text-muted-foreground">
+                <th className="text-left py-2 px-3">Event</th>
+                <th className="text-right py-2 px-3">7d</th>
+                <th className="text-right py-2 px-3">7d unik. IP</th>
+                <th className="text-right py-2 px-3">30d</th>
+                <th className="text-right py-2 px-3">30d unik. IP</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TRACK_B_EVENTS.map((ev) => {
+                const m7 = last7d[ev.key] ?? { total: 0, uniqueIps: 0 };
+                const m30 = last30d[ev.key] ?? { total: 0, uniqueIps: 0 };
+                return (
+                  <tr key={ev.key} className="border-b border-muted/30 hover:bg-muted/20">
+                    <td className="py-2 px-3 font-mono text-xs">{ev.label}</td>
+                    <td className="py-2 px-3 text-right font-mono font-semibold">{m7.total}</td>
+                    <td className="py-2 px-3 text-right font-mono text-muted-foreground">{m7.uniqueIps}</td>
+                    <td className="py-2 px-3 text-right font-mono">{m30.total}</td>
+                    <td className="py-2 px-3 text-right font-mono text-muted-foreground">{m30.uniqueIps}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Track A table (EN/DE 29-49 €) */}
+      <div>
+        <h3 className="text-sm font-semibold mb-2">Track A — Cross-border EN / DE (29–49 €)</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b text-xs text-muted-foreground">
+                <th className="text-left py-2 px-3">Event</th>
+                <th className="text-right py-2 px-3">7d</th>
+                <th className="text-right py-2 px-3">7d unik. IP</th>
+                <th className="text-right py-2 px-3">30d</th>
+                <th className="text-right py-2 px-3">30d unik. IP</th>
+              </tr>
+            </thead>
+            <tbody>
+              {TRACK_A_EVENTS.map((ev) => {
+                const m7 = last7d[ev.key] ?? { total: 0, uniqueIps: 0 };
+                const m30 = last30d[ev.key] ?? { total: 0, uniqueIps: 0 };
+                return (
+                  <tr key={ev.key} className="border-b border-muted/30 hover:bg-muted/20">
+                    <td className="py-2 px-3 font-mono text-xs">{ev.label}</td>
+                    <td className="py-2 px-3 text-right font-mono font-semibold">{m7.total}</td>
+                    <td className="py-2 px-3 text-right font-mono text-muted-foreground">{m7.uniqueIps}</td>
+                    <td className="py-2 px-3 text-right font-mono">{m30.total}</td>
+                    <td className="py-2 px-3 text-right font-mono text-muted-foreground">{m30.uniqueIps}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Recent Waitlist Leads table */}
+      <div>
+        <h3 className="text-sm font-semibold mb-2">
+          Posledné waitlist leady ({waitlistRecent.length})
+        </h3>
+        {waitlistRecent.length === 0 ? (
+          <p className="text-xs text-muted-foreground py-2">Zatiaľ žiadne waitlist záznamy.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b text-xs text-muted-foreground">
+                  <th className="text-left py-2 px-3">E-mail</th>
+                  <th className="text-left py-2 px-3">IČO</th>
+                  <th className="text-left py-2 px-3">Dlh</th>
+                  <th className="text-right py-2 px-3">Čas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {waitlistRecent.map((lead) => (
+                  <tr key={lead.id} className="border-b border-muted/30 hover:bg-muted/20">
+                    <td className="py-2 px-3 font-mono text-xs">{lead.email || "—"}</td>
+                    <td className="py-2 px-3 font-mono text-xs">{lead.companyIco || "—"}</td>
+                    <td className="py-2 px-3 text-xs">
+                      {lead.hasDebt === true ? (
+                        <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-red-500/15 text-red-600">
+                          Dlh
+                        </span>
+                      ) : lead.hasDebt === false ? (
+                        <span className="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-green-500/15 text-green-600">
+                          Čistá
+                        </span>
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </td>
+                    <td className="py-2 px-3 text-right font-mono text-xs text-muted-foreground">
+                      {fmtDate(lead.createdAt)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 

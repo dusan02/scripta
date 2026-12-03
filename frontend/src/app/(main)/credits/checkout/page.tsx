@@ -112,6 +112,14 @@ function CheckoutContent() {
         }
 
         // Paddle.js v2 emits lifecycle events under `data.name` (keep `data.event` fallback).
+        const guestLangParam = params.get("lang");
+        const safeGuestLang =
+          guestLangParam === "en" || guestLangParam === "de" ? guestLangParam : null;
+        const guestDonePath = safeGuestLang
+          ? `/objednat/hotovo?lang=${safeGuestLang}`
+          : "/objednat/hotovo";
+        const guestBackPath = safeGuestLang ? `/objednat?lang=${safeGuestLang}` : "/objednat";
+
         const handlePaddleEvent = (data: any) => {
           const eventName = data?.name || data?.event;
           if (eventName === "checkout.completed") {
@@ -120,7 +128,7 @@ function CheckoutContent() {
             // Guest checkouts have no session — skip the (auth-required)
             // confirm call; the webhook is the source of truth anyway.
             if (guestId) {
-              router.replace("/objednat/hotovo");
+              router.replace(guestDonePath);
               return;
             }
             if (txnId) {
@@ -138,7 +146,7 @@ function CheckoutContent() {
             }
           }
           if (eventName === "checkout.closed") {
-            router.replace(guestId ? "/objednat" : "/credits");
+            router.replace(guestId ? guestBackPath : "/credits");
           }
           if (eventName === "checkout.error") {
             console.error("[checkout] Paddle checkout error:", data);
@@ -162,7 +170,7 @@ function CheckoutContent() {
           });
         }
 
-        const successPath = guestId ? "/objednat/hotovo" : "/credits?success=1";
+        const successPath = guestId ? guestDonePath : "/credits?success=1";
         window.Paddle.Checkout.open({
           items: [{ priceId, quantity: 1 }],
           customer: email ? { email } : undefined,

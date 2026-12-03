@@ -9,6 +9,44 @@ import { escapeHtml } from "@/lib/sanitize";
 import { NEXTAUTH_URL } from "@/lib/env";
 import { randomUUID } from "crypto";
 
+export const VALID_REPORT_LANGUAGES = ["sk", "en", "de", "cs", "hu", "pl"] as const;
+export type ValidReportLanguage = (typeof VALID_REPORT_LANGUAGES)[number];
+
+const VALID_REPORT_LANGUAGE_SET = new Set<string>(VALID_REPORT_LANGUAGES);
+
+/**
+ * Encode an optional report language into GuestCheckout.planId without a DB migration.
+ * Default language ("sk") is stored unencoded for backwards compatibility.
+ */
+export function encodeGuestPlanId(planId: string, lang?: string): string {
+  if (!lang) return planId;
+  const raw = lang.toLowerCase().trim();
+  const normalizedLang = raw === "cz" ? "cs" : raw;
+  if (!normalizedLang || normalizedLang === "sk" || !VALID_REPORT_LANGUAGE_SET.has(normalizedLang)) {
+    return planId;
+  }
+  return `${planId}:${normalizedLang}`;
+}
+
+/**
+ * Parse a GuestCheckout.planId value (e.g. "intl1:en" or "payg1") into
+ * the base plan ID and validated report language (defaults to "sk").
+ */
+export function parseGuestPlanId(raw?: string | null): { basePlanId: string; reportLanguage: string } {
+  if (!raw || typeof raw !== "string") {
+    return { basePlanId: "", reportLanguage: "sk" };
+  }
+  const sepIdx = raw.indexOf(":");
+  if (sepIdx === -1) {
+    return { basePlanId: raw, reportLanguage: "sk" };
+  }
+  const basePlanId = raw.slice(0, sepIdx);
+  const rawLang = raw.slice(sepIdx + 1).toLowerCase().trim();
+  const normalizedLang = rawLang === "cz" ? "cs" : rawLang;
+  const reportLanguage = VALID_REPORT_LANGUAGE_SET.has(normalizedLang) ? normalizedLang : "sk";
+  return { basePlanId, reportLanguage };
+}
+
 export type PendingEmail = {
   to: string;
   subject: string;
@@ -21,6 +59,7 @@ export interface GuestResolution {
   email: string;
   ico: string;
   companyName: string | null;
+  reportLanguage: string;
   isNewUser: boolean;
   /** true only for the first webhook delivery that claimed the record —
    *  duplicate deliveries return shouldCreateReport=false (idempotency). */
@@ -63,6 +102,8 @@ export async function resolveGuestUser(
     return null;
   }
 
+  const { reportLanguage } = parseGuestPlanId(gc.planId);
+
   let recoveredFromStaleClaim = false;
   if (claimed.count === 0) {
     // expiresAt doubles as an atomic 60s fulfillment lease while status=FULFILLING
@@ -94,6 +135,7 @@ export async function resolveGuestUser(
         email: gc.email,
         ico: gc.ico,
         companyName: gc.companyName,
+        reportLanguage,
         isNewUser: false,
         shouldCreateReport: false,
       };
@@ -125,6 +167,7 @@ export async function resolveGuestUser(
         data: {
           email,
           emailVerified: new Date(), // activated via the set-password link we email
+          reportLanguage,
         },
       });
     } catch (err: any) {
@@ -181,6 +224,7 @@ export async function resolveGuestUser(
     email,
     ico: gc.ico,
     companyName: gc.companyName,
+    reportLanguage,
     isNewUser,
     shouldCreateReport,
   };
@@ -196,10 +240,22 @@ export async function createGuestReport(
   guestCheckoutId: string,
   userId: string,
   ico: string,
-  companyName: string | null
+  companyName: string | null,
+  reportLanguage = "sk",
+  planName?: string
 ): Promise<{ ok: boolean; reportRequestId?: string }> {
   const sources = [...SOURCE_IDS] as any[];
   const reportId = randomUUID();
+  const isExpert = planName === "intl_expert1";
+  const attachmentsConfig = isExpert
+    ? {
+        obchodny_register: true,
+        zivnostensky_register: true,
+        auditorska_sprava: true,
+        "uctovna_zavierka_a_poznámky": true,
+      }
+    : DEFAULT_ATTACHMENTS;
+  const orsrExtractType = isExpert ? "FULL" : "CURRENT";
 
   const reportRequest = await prisma
     .$transaction(async (tx) => {
@@ -214,7 +270,7 @@ export async function createGuestReport(
           companyName,
           selectedSources: sources,
           status: "PENDING",
-          attachmentsConfig: DEFAULT_ATTACHMENTS,
+          attachmentsConfig,
           sources: {
             create: sources.map((source) => ({ sourceType: source, status: "PENDING" as const })),
           },
@@ -241,12 +297,12 @@ export async function createGuestReport(
       targetType: "COMPANY",
       ico,
       sources,
-      orsrExtractType: "CURRENT",
+      orsrExtractType,
       crzDateFrom: null,
       rozhodnutiaDateFrom: null,
       vestnikDateFrom: null,
-      reportLanguage: "sk",
-      attachmentsConfig: DEFAULT_ATTACHMENTS,
+      reportLanguage,
+      attachmentsConfig,
     });
   } catch (workerErr) {
     console.error("[guest-checkout] Worker enqueue failed", workerErr);

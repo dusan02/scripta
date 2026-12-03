@@ -9,9 +9,38 @@ import { trackReportCtaClick } from "@/lib/analytics";
 // Unified CTA — single, strong, replaces InlineCTA1/2 + RiskTeaser + old ReportCTA
 // ═══════════════════════════════════════════════════════════════
 
-export function ReportCTA({ ico, name }: { ico: string; name: string }) {
+function fireCtaAnalytics(
+  ico: string,
+  lang: string,
+  location: "sticky_header" | "preverte_firmu" | "faq" | "post_kpi_banner"
+) {
+  trackReportCtaClick(ico, location);
+  const isIntl = lang === "en" || lang === "de";
+  try {
+    fetch("/api/analytics/event", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(
+        isIntl
+          ? { event: "intl_cta_click", ico, lang, location, planId: "intl1" }
+          : { event: "report_cta_click", ico, lang, location }
+      ),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Analytics must never block navigation
+  }
+}
+
+export function ReportCTA({ ico, name, lang: propLang }: { ico: string; name: string; lang?: string }) {
   const t = useT();
-  const { lang } = useLang();
+  const { lang: ctxLang } = useLang();
+  const effectiveLang = propLang ?? ctxLang ?? "sk";
+  const isIntl = effectiveLang === "en" || effectiveLang === "de";
+  const ctaHref = isIntl
+    ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
+    : localizePath(`/objednat?ico=${ico}`, ctxLang);
+  const priceDisplay = isIntl ? (effectiveLang === "en" ? "€29" : "29 €") : "14 €";
 
   const benefits = [
     t("firma.ctaBenefit1"),
@@ -57,12 +86,12 @@ export function ReportCTA({ ico, name }: { ico: string; name: string }) {
         {/* Right: price + CTA + trust */}
         <div className="sm:w-56 flex flex-col items-center text-center sm:border-l sm:pl-6 shrink-0" style={{ borderColor: "var(--accent-border)" }}>
           <div className="mb-3">
-            <span className="text-3xl font-black" style={{ color: "var(--text)" }}>14 €</span>
+            <span className="text-3xl font-black" style={{ color: "var(--text)" }}>{priceDisplay}</span>
             <span className="text-sm ml-1" style={{ color: "var(--text-muted)" }}>/ report</span>
           </div>
           <Link
-            href={localizePath(`/objednat?ico=${ico}`, lang)}
-            onClick={() => trackReportCtaClick(ico, "preverte_firmu")}
+            href={ctaHref}
+            onClick={() => fireCtaAnalytics(ico, effectiveLang, "preverte_firmu")}
             className="w-full px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105 mb-4"
             style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--glow-accent)" }}
           >
@@ -86,13 +115,27 @@ export function ReportCTA({ ico, name }: { ico: string; name: string }) {
 // Compact CTA — sticky header + post-KPI banner (above-the-fold conversion)
 // ═══════════════════════════════════════════════════════════════
 
-export function CompactReportCTA({ ico, source }: { ico: string; source: "sticky_header" | "preverte_firmu" | "faq" | "post_kpi_banner" }) {
+export function CompactReportCTA({
+  ico,
+  source,
+  lang: propLang,
+}: {
+  ico: string;
+  source: "sticky_header" | "preverte_firmu" | "faq" | "post_kpi_banner";
+  lang?: string;
+}) {
   const t = useT();
-  const { lang } = useLang();
+  const { lang: ctxLang } = useLang();
+  const effectiveLang = propLang ?? ctxLang ?? "sk";
+  const isIntl = effectiveLang === "en" || effectiveLang === "de";
+  const ctaHref = isIntl
+    ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
+    : localizePath(`/objednat?ico=${ico}`, ctxLang);
+
   return (
     <Link
-      href={localizePath(`/objednat?ico=${ico}`, lang)}
-      onClick={() => trackReportCtaClick(ico, source)}
+      href={ctaHref}
+      onClick={() => fireCtaAnalytics(ico, effectiveLang, source)}
       className="text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg transition-all hover:scale-105 whitespace-nowrap"
       style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}
     >
@@ -101,9 +144,16 @@ export function CompactReportCTA({ ico, source }: { ico: string; source: "sticky
   );
 }
 
-export function InlineReportCTA({ ico, name }: { ico: string; name: string }) {
+export function InlineReportCTA({ ico, name, lang: propLang }: { ico: string; name: string; lang?: string }) {
   const t = useT();
-  const { lang } = useLang();
+  const { lang: ctxLang } = useLang();
+  const effectiveLang = propLang ?? ctxLang ?? "sk";
+  const isIntl = effectiveLang === "en" || effectiveLang === "de";
+  const ctaHref = isIntl
+    ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
+    : localizePath(`/objednat?ico=${ico}`, ctxLang);
+  const priceDisplay = isIntl ? (effectiveLang === "en" ? "€29" : "29 €") : "14 €";
+
   return (
     <div
       className="flex flex-col justify-between gap-2.5 rounded-xl p-4 md:w-[285px] shrink-0 no-print"
@@ -125,7 +175,7 @@ export function InlineReportCTA({ ico, name }: { ico: string; name: string }) {
             Due Diligence PDF
           </span>
           <span className="text-sm font-black" style={{ color: "var(--text)" }}>
-            14 € <span className="text-[11px] font-normal" style={{ color: "var(--text-muted)" }}>/ report</span>
+            {priceDisplay} <span className="text-[11px] font-normal" style={{ color: "var(--text-muted)" }}>/ report</span>
           </span>
         </div>
         <p className="text-xs font-semibold leading-snug" style={{ color: "var(--text)" }}>
@@ -133,8 +183,8 @@ export function InlineReportCTA({ ico, name }: { ico: string; name: string }) {
         </p>
       </div>
       <Link
-        href={localizePath(`/objednat?ico=${ico}`, lang)}
-        onClick={() => trackReportCtaClick(ico, "post_kpi_banner")}
+        href={ctaHref}
+        onClick={() => fireCtaAnalytics(ico, effectiveLang, "post_kpi_banner")}
         className="w-full px-4 py-2 rounded-lg font-bold text-xs transition-all hover:opacity-95 text-center whitespace-nowrap no-underline"
         style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--glow-accent)" }}
       >

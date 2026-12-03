@@ -263,6 +263,16 @@ export async function middleware(req: NextRequest) {
     return pass;
   }
 
+  // --- Step 3a-bis: Static cross-border commercial landing pages ---
+  // Real App Router pages under (pub-en) and (pub-de) — pass through without rewrite
+  // so they stay static + ISR-cacheable, just like /firma/ routes.
+  if (pathname === "/en/slovakia-company-check" || pathname === "/de/firmenauskunft-slowakei") {
+    const pass = NextResponse.next();
+    const pageLang = pathname.startsWith("/de/") ? "de" : "en";
+    pass.cookies.set("verifa-lang", pageLang, { maxAge: 60 * 60 * 24 * 365, path: "/", sameSite: "lax" });
+    return pass;
+  }
+
   // --- Step 3b: Non-firma pages — build response with lang header + cookie ---
   let langResponse: NextResponse | null = null;
   if (detectedLang) {

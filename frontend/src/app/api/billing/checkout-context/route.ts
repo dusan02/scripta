@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { PADDLE_PRICE_MAP } from "@/lib/billing/paddle";
+import { parseGuestPlanId } from "@/lib/guest-checkout";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -27,13 +28,14 @@ export async function GET(req: NextRequest) {
       if (!gc || gc.status !== "PENDING" || gc.expiresAt < new Date()) {
         return NextResponse.json({ error: "Checkout expired" }, { status: 410 });
       }
-      const plan = PADDLE_PRICE_MAP[gc.planId];
+      const { basePlanId } = parseGuestPlanId(gc.planId);
+      const plan = PADDLE_PRICE_MAP[basePlanId];
       if (!plan || !plan.priceId) {
         return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
       }
       return NextResponse.json({
         priceId: plan.priceId,
-        planId: gc.planId,
+        planId: basePlanId,
         credits: plan.credits,
         guestId: gc.id,
         email: gc.email,
