@@ -29,7 +29,7 @@ import { calcTrend } from "@/lib/trend";
 import { getCompanyData } from "@/lib/ruz";
 import { generateFirmaMetadata, getCanonicalUrl } from "@/lib/seo";
 import { safeJsonLd } from "@/lib/seo/safe-json-ld";
-import { translate, type Lang } from "@/lib/i18n";
+import { translate, LOCALE_MAP, type Lang } from "@/lib/i18n";
 import { RelatedFirms } from "@/components/related-firms";
 import { CrossFirmPersons, getCrossFirmPersons } from "@/components/cross-firm-persons";
 import { VestnikEvents } from "@/components/vestnik-events";
@@ -344,7 +344,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
                       <><span>·</span><span>{t("firma.druhVlastnictva", { value: company.ownershipType })}</span></>
                     )}
                     {company.shareCapital != null && Number(company.shareCapital) > 0 && (
-                      <><span>·</span><span>{t("firma.zakladneImanie")}: {fmtEUR(Number(company.shareCapital))}</span></>
+                      <><span>·</span><span>{t("firma.zakladneImanie")}: {fmtEUR(Number(company.shareCapital), lang)}</span></>
                     )}
                     {latest?.year && (
                       <><span>·</span><span>{t("firma.zavierkaRok", { year: latest.year })}</span></>
@@ -353,7 +353,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
                       <><span>·</span><span>{t("firma.provenanceObdobie")}: {stmts[stmts.length - 1]?.year}–{latest?.year}</span></>
                     )}
                     {company.ruzSyncedAt && (
-                      <><span>·</span><span>{t("firma.aktualizovane")}: {new Date(company.ruzSyncedAt).toLocaleDateString(lang === "sk" ? "sk-SK" : "en-GB")}</span></>
+                      <><span>·</span><span>{t("firma.aktualizovane")}: {new Date(company.ruzSyncedAt).toLocaleDateString(LOCALE_MAP[lang])}</span></>
                     )}
                   </div>
                 </div>
@@ -369,16 +369,16 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
         {/* ── KPI CARDS — reordered: Tržby, Zisk, Vlastné imanie, Aktíva ── */}
         {stmts.length > 0 ? (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3 mb-3">
-            <MetricCard label={t("firma.kpiTrzby")} value={fmtEUR(latest?.mainActivityRevenue)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#3b82f6" trend={trends.revenue} />
+            <MetricCard label={t("firma.kpiTrzby")} value={fmtEUR(latest?.mainActivityRevenue, lang)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#3b82f6" trend={trends.revenue} />
             <MetricCard
               label={t("firma.kpiZiskStrata")}
-              value={fmtEUR(latest?.netProfitLoss)}
+              value={fmtEUR(latest?.netProfitLoss, lang)}
               sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""}
               color={num(latest?.netProfitLoss) != null && num(latest?.netProfitLoss)! < 0 ? "#ef4444" : "#10b981"}
               trend={trends.profit}
             />
-            <MetricCard label={t("firma.kpiVlastneImanie")} value={fmtEUR(latest?.equity)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#f59e0b" trend={trends.equity} />
-            <MetricCard label={t("firma.kpiCelkoveAktiva")} value={fmtEUR(latest?.totalAssets)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#8b5cf6" trend={trends.assets} />
+            <MetricCard label={t("firma.kpiVlastneImanie")} value={fmtEUR(latest?.equity, lang)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#f59e0b" trend={trends.equity} />
+            <MetricCard label={t("firma.kpiCelkoveAktiva")} value={fmtEUR(latest?.totalAssets, lang)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#8b5cf6" trend={trends.assets} />
           </div>
         ) : (
           <div className="rounded-lg p-4 mb-6 sm:mb-8" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
@@ -404,7 +404,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
             </a>
             {riskCount > 0 && (
               <a href="#sekcia-rizika" className="px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg font-medium hover:bg-[var(--surface-hover)] no-underline shrink-0" style={{ color: "var(--danger, #dc2626)", background: "var(--danger-bg, #fef2f2)" }}>
-                Riziká ({riskCount})
+                {t("firma.rizika")} ({riskCount})
               </a>
             )}
             {persons.length > 0 && (
@@ -419,7 +419,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
             )}
             {chartData.length > 0 && (
               <a href="#sekcia-vykaz" className="px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-lg font-medium hover:bg-[var(--surface-hover)] no-underline shrink-0" style={{ color: "var(--text-secondary)" }}>
-                Výkaz ziskov a strát
+                {t("firma.vykazZiskovStrat")}
               </a>
             )}
             {stmts.length >= 2 && (
@@ -609,8 +609,8 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
           city={company.city}
           legalForm={company.legalForm}
           foundedYear={company.establishedAt ? new Date(company.establishedAt).getFullYear() : null}
-          latestRevenue={latest ? fmtEUR(latest.mainActivityRevenue) : null}
-          latestProfit={latest ? fmtEUR(latest.netProfitLoss) : null}
+          latestRevenue={latest ? fmtEUR(latest.mainActivityRevenue, lang) : null}
+          latestProfit={latest ? fmtEUR(latest.netProfitLoss, lang) : null}
           latestProfitRaw={latest ? Number(latest.netProfitLoss) : null}
           latestYear={latest?.year}
           debtStatusSummary={debtFaqAnswer}

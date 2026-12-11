@@ -30,7 +30,7 @@ export function FirmaStickyHeader({ ico }: { ico: string }) {
           <Logo size="sm" />
         </Link>
         <div className="hidden md:flex flex-1 justify-center max-w-sm no-print">
-          <PublicCompanySearch variant="compact" placeholder="Hľadať inú firmu alebo IČO…" />
+          <PublicCompanySearch variant="compact" placeholder={t("firma.hladatInuFirmu")} />
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 no-print">
           <CompactReportCTA ico={ico} source="sticky_header" />
@@ -46,7 +46,7 @@ export function FirmaStickyHeader({ ico }: { ico: string }) {
         </div>
       </div>
       <div className="md:hidden px-4 pb-2.5 no-print">
-        <PublicCompanySearch variant="compact" placeholder="Hľadať inú firmu alebo IČO…" />
+        <PublicCompanySearch variant="compact" placeholder={t("firma.hladatInuFirmu")} />
       </div>
     </header>
   );

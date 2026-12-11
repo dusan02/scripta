@@ -13,13 +13,23 @@ export function num(val: Decimal | number | string | null | undefined): number |
   return val.toNumber();
 }
 
-export function fmtEUR(val: Decimal | number | null | undefined): string {
+const EUR_UNITS: Record<string, { mil: string; tis: string }> = {
+  sk: { mil: "mil. €", tis: "tis. €" },
+  cz: { mil: "mil. €", tis: "tis. €" },
+  de: { mil: "Mio. €", tis: "Tsd. €" },
+  en: { mil: "M €", tis: "K €" },
+  pl: { mil: "mln €", tis: "tys. €" },
+  hu: { mil: "M €", tis: "ezer €" },
+};
+
+export function fmtEUR(val: Decimal | number | null | undefined, lang: string = "sk"): string {
   if (val === null || val === undefined) return "—";
   const n = num(val);
   if (n === null) return "—";
   const abs = Math.abs(n);
-  if (abs >= 1_000_000) return `${(n / 1_000_000).toFixed(2)} mil. €`;
-  if (abs >= 1_000) return `${(n / 1_000).toFixed(1)} tis. €`;
+  const units = EUR_UNITS[lang] ?? EUR_UNITS.sk;
+  if (abs >= 1_000_000) return `${(n / 1_000_000).toFixed(2)} ${units.mil}`;
+  if (abs >= 1_000) return `${(n / 1_000).toFixed(1)} ${units.tis}`;
   return `${n.toFixed(0)} €`;
 }
 

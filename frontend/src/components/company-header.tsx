@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { fmtYear, fmtEUR } from "@/lib/format";
-import { useT } from "@/components/LanguageProvider";
+import { useT, useLang } from "@/components/LanguageProvider";
 import { naceSectionToSlug } from "@/lib/seo-url";
 
 type CompanyInfo = {
@@ -79,6 +79,7 @@ function getNaceSection(code: string | null): string | null {
 
 export function CompanyHeader({ company, latestYear, riskCount }: { company: CompanyInfo; latestYear?: number; riskCount?: number })  {
   const t = useT();
+  const { lang } = useLang();
   const name = company.name || `${t("company.ico")} ${company.ico}`;
 
   const cityPart = company.city ? t("company.descCity", { city: company.city }) : "";
@@ -143,7 +144,7 @@ export function CompanyHeader({ company, latestYear, riskCount }: { company: Com
           </span>
         )}
         {company.shareCapital != null && Number(company.shareCapital) > 0 && (
-          <span><strong>{t("firma.zakladneImanie")}:</strong> {fmtEUR(Number(company.shareCapital))}</span>
+          <span><strong>{t("firma.zakladneImanie")}:</strong> {fmtEUR(Number(company.shareCapital), lang)}</span>
         )}
         {showLegalStatus && company.legalStatus && (
           <span style={{ color: "var(--danger, #dc2626)" }}>
@@ -179,12 +180,12 @@ export function CompanyHeader({ company, latestYear, riskCount }: { company: Com
           )}
           {company.ruzReportingStatus === "VERIFIED" && (
             <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>
-              RÚZ: overené
+              {t("firma.ruzOverene")}
             </span>
           )}
           {company.ruzReportingStatus === "NOT_FOUND" && (
             <span className="text-[10px] font-medium px-2 py-0.5 rounded-full" style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text-muted)" }}>
-              RÚZ: nenájdené
+              {t("firma.ruzNenajdene")}
             </span>
           )}
         </div>
