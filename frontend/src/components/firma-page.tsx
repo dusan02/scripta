@@ -84,6 +84,31 @@ export async function generateFirmaPageMetadata(icoSlug: string, lang: Lang): Pr
   return generateFirmaMetadata(name, company.ico, company.city || null, lang, hasRiskSignals);
 }
 
+const SIZE_EMP_WORD: Record<Lang, string> = {
+  sk: "zamestnancov",
+  cz: "zaměstnanců",
+  de: "Mitarbeiter",
+  en: "employees",
+  hu: "alkalmazott",
+  pl: "pracowników",
+};
+
+const SIZE_UNKNOWN: Record<Lang, string> = {
+  sk: "nezistený",
+  cz: "nezjištěno",
+  de: "unbekannt",
+  en: "unknown",
+  hu: "ismeretlen",
+  pl: "nieznana",
+};
+
+function localizeSizeCategory(raw: string, lang: Lang): string {
+  if (lang === "sk") return raw;
+  const trimmed = raw.trim();
+  if (/^nezisten/i.test(trimmed)) return SIZE_UNKNOWN[lang];
+  return trimmed.replace(/zamestnanc(?:ov|i|ec)\b/gi, SIZE_EMP_WORD[lang]);
+}
+
 export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lang: Lang }) {
   const parsed = parseCompanySlug(icoSlug);
   if (!parsed) notFound();
@@ -338,7 +363,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
                       <span>{t("firma.zamestnanci", { value: company.employeeCount })}</span>
                     )}
                     {company.sizeCategory && (
-                      <><span>·</span><span>{t("firma.velkostFirmy", { value: company.sizeCategory })}</span></>
+                      <><span>·</span><span>{t("firma.velkostFirmy", { value: localizeSizeCategory(company.sizeCategory, lang) })}</span></>
                     )}
                     {company.ownershipType && (
                       <><span>·</span><span>{t("firma.druhVlastnictva", { value: company.ownershipType })}</span></>

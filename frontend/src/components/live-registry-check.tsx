@@ -144,6 +144,28 @@ export function LiveRegistryCheck({
       ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
       : `/objednat?ico=${ico}`;
   const locale = LOCALE_MAP[ctxLang] ?? "sk-SK";
+  const getRegistryLabel = (item: LiveCheckItem): string => {
+    const key = `liveCheck.reg.${item.source}`;
+    const translated = t(key);
+    return translated === key ? item.label : translated;
+  };
+
+  const getRegistryDescription = (item: LiveCheckItem): string => {
+    if (item.state === "UNAVAILABLE") return "—";
+    if (item.state === "RUNNING") return t("liveCheck.rowChecking");
+    if (!isSlovak && item.state === "CLEAN") {
+      const key = `liveCheck.cleanDesc.${item.source}`;
+      const translated = t(key);
+      if (translated !== key) return translated;
+    }
+    if (!isSlovak && item.state === "IDLE") {
+      const key = `liveCheck.idleDesc.${item.source}`;
+      const translated = t(key);
+      if (translated !== key) return translated;
+    }
+    return item.description;
+  };
+
   const [summary, setSummary] = useState<LiveCheckSummary>(initialSummary);
   const [modalOpen, setModalOpen] = useState(false);
   const [quickCheckOpen, setQuickCheckOpen] = useState(false);
@@ -482,7 +504,7 @@ export function LiveRegistryCheck({
               }}
             >
               <div className="text-xs font-bold truncate" style={{ color: "var(--text)" }}>
-                {item.label}
+                {getRegistryLabel(item)}
               </div>
               <div className="flex items-center justify-between gap-1 mt-1.5">
                 <span className="text-[10px] truncate" style={{ color: "var(--text-muted)" }}>
@@ -522,7 +544,7 @@ export function LiveRegistryCheck({
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="text-sm font-semibold leading-snug" style={{ color: "var(--text)" }}>
-                        {item.label}
+                        {getRegistryLabel(item)}
                       </div>
                       <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
                         {item.authority}
@@ -548,7 +570,7 @@ export function LiveRegistryCheck({
                       </div>
                     ) : (
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span>{item.state === "UNAVAILABLE" ? "—" : item.description}</span>
+                        <span>{getRegistryDescription(item)}</span>
                         {item.amount != null && item.amount > 0 && (
                           <span
                             className="font-bold px-2 py-0.5 rounded text-xs"
@@ -597,7 +619,7 @@ export function LiveRegistryCheck({
                       style={{ borderColor: "var(--border)" }}
                     >
                       <td className="px-3.5 py-3 font-semibold" style={{ color: "var(--text)" }}>
-                        {item.label}
+                        {getRegistryLabel(item)}
                       </td>
                       <td className="px-3.5 py-3 text-xs" style={{ color: "var(--text-muted)" }}>
                         {item.authority}
@@ -620,7 +642,7 @@ export function LiveRegistryCheck({
                           </div>
                         ) : (
                           <div>
-                            <span>{item.state === "UNAVAILABLE" ? "—" : item.description}</span>
+                            <span>{getRegistryDescription(item)}</span>
                             {item.amount != null && item.amount > 0 && (
                               <span
                                 className="ml-2 font-bold px-2 py-0.5 rounded text-xs"
@@ -1057,8 +1079,8 @@ export function LiveRegistryCheck({
                           className="text-[13px] sm:text-sm font-semibold leading-snug truncate"
                           style={{ color: "var(--text)" }}
                         >
-                          <span className="sm:hidden">{item.label}</span>
-                          <span className="hidden sm:inline">{item.fullLabel}</span>
+                          <span className="sm:hidden">{getRegistryLabel(item)}</span>
+                          <span className="hidden sm:inline">{isSlovak ? item.fullLabel : getRegistryLabel(item)}</span>
                         </div>
                         <div className="sm:hidden shrink-0">
                           <StatusBadgePill state={item.state} t={t} compact />
@@ -1068,11 +1090,7 @@ export function LiveRegistryCheck({
                         className="text-[11px] sm:text-xs leading-snug mt-0.5 line-clamp-2 sm:line-clamp-none sm:truncate"
                         style={{ color: "var(--text-muted)" }}
                       >
-                        {item.state === "RUNNING"
-                          ? t("liveCheck.rowChecking")
-                          : item.state === "UNAVAILABLE"
-                            ? "—"
-                            : item.description}
+                        {getRegistryDescription(item)}
                       </div>
                     </div>
                     <div className="hidden sm:block shrink-0">
