@@ -12,7 +12,7 @@
 #   DOCKER_CONTAINER (default: verifa_postgres) — pg_dump runs inside container
 #   BACKUP_DIR (default: ./backups)
 #   S3_BUCKET (optional — if set, uploads to S3)
-#   RETENTION_DAYS (default: 30)
+#   RETENTION_DAYS (default: 14)
 
 set -euo pipefail
 
@@ -21,7 +21,7 @@ DB_PORT="${DB_PORT:-5432}"
 DB_USER="${DB_USER:-verifa}"
 DB_NAME="${DB_NAME:-verifa}"
 BACKUP_DIR="${BACKUP_DIR:-/var/www/verifa/backups}"
-RETENTION_DAYS="${RETENTION_DAYS:-30}"
+RETENTION_DAYS="${RETENTION_DAYS:-14}"
 DOCKER_CONTAINER="${DOCKER_CONTAINER:-verifa_postgres}"
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 BACKUP_FILE="${BACKUP_DIR}/${DB_NAME}_${TIMESTAMP}.sql.gz"

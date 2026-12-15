@@ -298,7 +298,7 @@ services:
       DB_USER: verifa
       DB_NAME: verifa
       BACKUP_DIR: /backups
-      RETENTION_DAYS: "30"
+      RETENTION_DAYS: "14"
       S3_BUCKET: ${S3_BACKUP_BUCKET:-}
       S3_REGION: ${S3_REGION:-auto}
       S3_ENDPOINT: ${S3_ENDPOINT:-}

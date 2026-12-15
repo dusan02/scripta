@@ -32,7 +32,7 @@ LOG_FILE="/var/log/docker-cleanup.log"
 LOCK_FILE="/var/lock/verifa-isr-cache-cleanup.lock"
 USE_LOCK=1
 MIN_AGE_SEC=1800
-FIRMA_CAP_BYTES=12884901888   # 12 GiB for SK canonical /firma/
+FIRMA_CAP_BYTES=8589934592    # 8 GiB for SK canonical /firma/
 LOCALE_CAP_BYTES=2147483648   # 2 GiB combined for en/de/cs/hu/pl
 REPORT_TSV=""
 
