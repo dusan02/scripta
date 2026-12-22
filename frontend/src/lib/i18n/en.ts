@@ -33,12 +33,12 @@ const en: Dict = {
 
   // ── Home / SearchSection ──
   "home.overenieSubjektu": "Entity Verification",
-  "home.zadajteIco": "Enter a company VAT number and we'll verify it across all available registries",
+  "home.zadajteIco": "Enter a company name or IČO and we'll verify it across all available registries",
   "home.welcomeTitle": "Welcome to Verifa! You have 1 credit to verify a company.",
   "home.welcomeDesc": "Enter the company's IČO in the search field — we'll check it across 24+ registries and prepare a Business Risk Report.",
 
   // ── ReportForm ──
-  "form.zadajteIco": "Enter VAT number...",
+  "form.zadajteIco": "Enter company name or IČO...",
   "form.overit": "Verify",
   "form.neplatneIco": "Invalid VAT number — incorrect check digit.",
   "form.zvolteRegister": "You must select at least one registry to verify.",

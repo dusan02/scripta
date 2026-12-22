@@ -33,12 +33,12 @@ const sk: Dict = {
 
   // ── Home / SearchSection ──
   "home.overenieSubjektu": "Overenie subjektu",
-  "home.zadajteIco": "Zadajte IČO spoločnosti a my ju preveríme vo všetkých dostupných registroch",
+  "home.zadajteIco": "Zadajte názov firmy alebo IČO a my ju preveríme vo všetkých dostupných registroch",
   "home.welcomeTitle": "Vitajte vo Verifa! Máte 1 kredit na overenie firmy.",
   "home.welcomeDesc": "Zadajte IČO spoločnosti do vyhľadávacieho poľa — skontrolujeme ju v 24+ registroch a pripravíme Business Risk Report.",
 
   // ── ReportForm ──
-  "form.zadajteIco": "Zadajte IČO...",
+  "form.zadajteIco": "Zadajte názov firmy alebo IČO...",
   "form.overit": "Overiť",
   "form.neplatneIco": "Neplatné IČO — nesprávna kontrolná číslica.",
   "form.zvolteRegister": "Musíte zvoliť aspoň jeden register na preverenie.",

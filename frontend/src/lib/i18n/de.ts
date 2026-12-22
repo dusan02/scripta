@@ -33,12 +33,12 @@ const de: Dict = {
 
   // ── Home / SearchSection ──
   "home.overenieSubjektu": "Unternehmensprüfung",
-  "home.zadajteIco": "Geben Sie die USt-IdNr. eines Unternehmens ein und wir prüfen sie in allen verfügbaren Registern",
+  "home.zadajteIco": "Geben Sie den Firmennamen oder die IČO ein und wir prüfen das Unternehmen in allen verfügbaren Registern",
   "home.welcomeTitle": "Willkommen bei Verifa! Sie haben 1 Guthaben zur Unternehmensprüfung.",
   "home.welcomeDesc": "Geben Sie die IČO des Unternehmens in das Suchfeld ein — wir prüfen es in 24+ Registern und erstellen einen Business Risk Report.",
 
   // ── ReportForm ──
-  "form.zadajteIco": "USt-IdNr. eingeben...",
+  "form.zadajteIco": "Firmennamen oder IČO eingeben...",
   "form.overit": "Prüfen",
   "form.neplatneIco": "Ungültige USt-IdNr. — falsche Prüfziffer.",
   "form.zvolteRegister": "Sie müssen mindestens ein Register zur Prüfung auswählen.",

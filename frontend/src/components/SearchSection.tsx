@@ -49,7 +49,7 @@ export default function SearchSection() {
         </p>
       </div>
 
-      <div className="w-full" style={{ maxWidth: 480 }}>
+      <div className="w-full" style={{ maxWidth: 560 }}>
         <Suspense fallback={null}>
           <ReportForm
             selected={selected}

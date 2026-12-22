@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useCompanySearch, fmtRevenueCompact, type CompanySearchItem } from "@/lib/use-company-search";
 
 type OrderLang = "sk" | "en" | "de";
 
@@ -62,9 +63,9 @@ const ORDER_COPY: Record<
     title: "Objednať Business Risk Report",
     subtitle:
       "Bez registrácie — zadajte IČO a e-mail, zaplaťte a report vám pošleme na e-mail (zvyčajne do 15 minút). Zároveň vám vytvoríme účet pre prístup k reportu.",
-    icoLabel: "IČO firmy",
-    icoPlaceholder: "napr. 35707442",
-    icoError: "IČO musí obsahovať presne 8 číslic.",
+    icoLabel: "Názov firmy alebo IČO",
+    icoPlaceholder: "napr. Alza.sk alebo 35707442",
+    icoError: "Vyberte firmu zo zoznamu alebo zadajte presné 8-miestne IČO.",
     emailLabel: "E-mail na doručenie reportu",
     emailPlaceholder: "vas@email.sk",
     planLabel: "Balík",
@@ -85,9 +86,9 @@ const ORDER_COPY: Record<
     title: "Order Slovak Company Risk Report (PDF)",
     subtitle:
       "No registration required — enter the 8-digit Slovak IČO and your work email, pay securely via Paddle, and receive the English PDF report within 10–15 minutes.",
-    icoLabel: "Slovak Company IČO (8 digits)",
-    icoPlaceholder: "e.g. 35707442",
-    icoError: "IČO must contain exactly 8 digits.",
+    icoLabel: "Company name or Slovak IČO (8 digits)",
+    icoPlaceholder: "e.g. Alza.sk or 35707442",
+    icoError: "Select a company from the list or enter a valid 8-digit IČO.",
     emailLabel: "Work email for PDF delivery & invoice",
     emailPlaceholder: "name@company.com",
     planLabel: "Report tier",
@@ -108,9 +109,9 @@ const ORDER_COPY: Record<
     title: "Firmenauskunft Slowakei bestellen (PDF)",
     subtitle:
       "Ohne Registrierung — geben Sie die 8-stellige slowakische IČO und Ihre geschäftliche E-Mail ein, zahlen Sie sicher über Paddle und erhalten Sie das deutsche PDF innerhalb von 10–15 Minuten.",
-    icoLabel: "Slowakische Firmen-IČO (8 Ziffern)",
-    icoPlaceholder: "z. B. 35707442",
-    icoError: "Die IČO muss genau 8 Ziffern enthalten.",
+    icoLabel: "Firmenname oder slowakische IČO (8 Ziffern)",
+    icoPlaceholder: "z. B. Alza.sk oder 35707442",
+    icoError: "Wählen Sie eine Firma aus oder geben Sie eine 8-stellige IČO ein.",
     emailLabel: "Geschäftliche E-Mail für PDF-Zustellung & Rechnung",
     emailPlaceholder: "name@firma.de",
     planLabel: "Berichtspaket",
@@ -151,8 +152,54 @@ function ObjednatForm() {
   const isIntl = lang === "en" || lang === "de";
   const copy = ORDER_COPY[lang];
 
-  const [ico, setIco] = useState(params.get("ico") || "");
+  const initialIco = (params.get("ico") || "").replace(/\D/g, "").slice(0, 8);
+  const [ico, setIco] = useState(initialIco);
+  const [companyQuery, setCompanyQuery] = useState(initialIco);
+  const [selectedName, setSelectedName] = useState<string | null>(null);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const searchWrapRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
+
+  const shouldSearch = dropdownOpen && !ico && companyQuery.trim().length >= 3;
+  const { results: searchResults, loading: searchLoading } = useCompanySearch(companyQuery, shouldSearch);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (searchWrapRef.current && !searchWrapRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  useEffect(() => {
+    setActiveIndex(-1);
+  }, [searchResults]);
+
+  const handleSelectCompany = (item: CompanySearchItem) => {
+    setIco(item.ico);
+    setSelectedName(item.name);
+    setCompanyQuery(item.name);
+    setDropdownOpen(false);
+    setError("");
+  };
+
+  const handleCompanyInput = (val: string) => {
+    setCompanyQuery(val);
+    setError("");
+    const compact = val.replace(/\s+/g, "");
+    if (/^\d{8}$/.test(compact)) {
+      setIco(compact);
+      setSelectedName(null);
+      setDropdownOpen(false);
+    } else {
+      setIco("");
+      setSelectedName(null);
+      setDropdownOpen(val.trim().length >= 3);
+    }
+  };
   const planParam = params.get("plan");
   const [planId, setPlanId] = useState(
     copy.plans.some((p) => p.id === planParam) ? planParam! : copy.defaultPlanId
@@ -256,21 +303,106 @@ function ObjednatForm() {
       )}
 
       <form onSubmit={submit} className="space-y-4">
-        <div>
+        <div ref={searchWrapRef} className="relative">
           <label htmlFor="ico" className="block text-sm font-medium mb-1" style={{ color: "var(--text)" }}>
             {copy.icoLabel}
           </label>
           <input
             id="ico"
             type="text"
-            inputMode="numeric"
-            value={ico}
-            onChange={(e) => setIco(e.target.value.replace(/\D/g, "").slice(0, 8))}
+            autoComplete="off"
+            value={companyQuery}
+            onChange={(e) => handleCompanyInput(e.target.value)}
+            onFocus={() => {
+              if (!ico && companyQuery.trim().length >= 3) setDropdownOpen(true);
+            }}
+            onKeyDown={(e) => {
+              if (!shouldSearch || searchResults.length === 0) return;
+              if (e.key === "ArrowDown") {
+                e.preventDefault();
+                setActiveIndex((prev) => Math.min(searchResults.length - 1, prev + 1));
+              } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                setActiveIndex((prev) => Math.max(-1, prev - 1));
+              } else if (e.key === "Enter" && activeIndex >= 0 && searchResults[activeIndex]) {
+                e.preventDefault();
+                handleSelectCompany(searchResults[activeIndex]);
+              } else if (e.key === "Escape") {
+                setDropdownOpen(false);
+              }
+            }}
             placeholder={copy.icoPlaceholder}
             required
             className="w-full rounded-lg px-3 py-2.5 text-sm"
             style={{ background: "var(--surface)", border: "1px solid var(--border)", color: "var(--text)" }}
           />
+          {ico && (
+            <p className="text-xs mt-1 font-medium" style={{ color: "var(--accent)" }}>
+              ✓ {selectedName ? `${selectedName} · ` : ""}IČO {ico}
+            </p>
+          )}
+          {shouldSearch && (
+            <div
+              className="absolute left-0 right-0 mt-1 rounded-xl overflow-hidden z-50"
+              style={{
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                boxShadow: "0 12px 32px rgba(0,0,0,0.16)",
+              }}
+            >
+              {searchLoading && searchResults.length === 0 ? (
+                <div className="px-3.5 py-2.5 text-xs" style={{ color: "var(--text-muted)" }}>
+                  {lang === "en" ? "Searching companies…" : lang === "de" ? "Suche läuft…" : "Hľadám firmy…"}
+                </div>
+              ) : searchResults.length === 0 ? (
+                <div className="px-3.5 py-2.5 text-xs" style={{ color: "var(--text-muted)" }}>
+                  {lang === "en"
+                    ? "No match — enter the exact 8-digit IČO."
+                    : lang === "de"
+                      ? "Kein Treffer — bitte 8-stellige IČO eingeben."
+                      : "Žiadna zhoda — zadajte presné 8-miestne IČO."}
+                </div>
+              ) : (
+                <ul className="list-none m-0 p-0 max-h-[260px] overflow-y-auto">
+                  {searchResults.map((item, idx) => {
+                    const rev = fmtRevenueCompact(item.latestRevenue);
+                    return (
+                      <li key={item.ico}>
+                        <button
+                          type="button"
+                          onMouseDown={(e) => {
+                            e.preventDefault();
+                            handleSelectCompany(item);
+                          }}
+                          onMouseEnter={() => setActiveIndex(idx)}
+                          className="w-full text-left flex items-center justify-between gap-2 px-3.5 py-2 cursor-pointer"
+                          style={{
+                            background: idx === activeIndex ? "var(--surface-hover)" : "transparent",
+                            borderBottom: idx < searchResults.length - 1 ? "1px solid var(--border)" : "none",
+                          }}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <div className="text-xs font-semibold truncate" style={{ color: "var(--text)" }}>
+                              {item.name}
+                            </div>
+                            <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                              IČO {item.ico}
+                              {item.city ? ` · ${item.city}` : ""}
+                            </div>
+                          </div>
+                          {rev && (
+                            <span className="text-[11px] font-semibold whitespace-nowrap" style={{ color: "var(--accent)" }}>
+                              {rev}
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          )}
         </div>
 
         <div>
