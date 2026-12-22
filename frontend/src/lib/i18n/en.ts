@@ -35,7 +35,7 @@ const en: Dict = {
   "home.overenieSubjektu": "Entity Verification",
   "home.zadajteIco": "Enter a company VAT number and we'll verify it across all available registries",
   "home.welcomeTitle": "Welcome to Verifa! You have 1 credit to verify a company.",
-  "home.welcomeDesc": "Enter the company's IČO in the search field — we'll check it across 25+ registries and prepare a Business Risk Report.",
+  "home.welcomeDesc": "Enter the company's IČO in the search field — we'll check it across 24+ registries and prepare a Business Risk Report.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Enter VAT number...",
@@ -202,7 +202,7 @@ const en: Dict = {
   "firma.sidlo": "Registered office",
   "firma.zalozena": "Established",
   "firma.predmetCinnosti": "Business activity",
-  "company.desc": "{name} (IČO: {ico}) is a Slovak company{city}{legalForm}{established}{nace}. Verifa.sk provides an automated due diligence report from 26+ public Slovak registries — ORSR, RÚZ, insolvency register, execution register, RPVS and more.",
+  "company.desc": "{name} (IČO: {ico}) is a Slovak company{city}{legalForm}{established}{nace}. Verifa.sk provides an automated due diligence report from 25+ public Slovak registries — ORSR, RÚZ, insolvency register, execution register, RPVS and more.",
   "company.descLegalForm": " in the legal form of {legalForm}",
   "company.descCity": " based in {city}",
   "company.descEstablished": ", established in {year}",
@@ -214,7 +214,13 @@ const en: Dict = {
 
   // ── Report CTA ──
   "firma.ctaTrust": "Data from public Slovak registries · financial statements · legal records · corporate events",
-  "firma.ctaTrust2": "First report free · no credit card required",
+  "firma.ctaTrust2": "With registration · no credit card required",
+  "firma.ctaFreeTitle": "1st report free",
+  "firma.ctaFreeButton": "Get 1st report free →",
+  "firma.ctaPaidAlt": "Or order without registration ({price}) →",
+  "firma.ctaButtonLoggedIn": "Generate PDF report →",
+  "firma.ctaLoggedInNote": "Starts directly in your Verifa dashboard",
+  "firma.ctaTrustIntl": "One-time payment · no subscription · EU VAT invoice",
 
   // ── FAQ ──
   "firma.faqTitle": "Frequently asked questions",
@@ -254,7 +260,7 @@ const en: Dict = {
   "firma.ctaHeadline": "Verify {name}",
   "firma.ctaSubheadline": "Financial statements are just the beginning. The complete Verifa report automatically checks the company across all public registries and assesses risks.",
   "firma.ctaButton": "Verify this company →",
-  "firma.ctaBenefit1": "26+ public SR registries",
+  "firma.ctaBenefit1": "25+ public SR registries",
   "firma.ctaBenefit2": "Arrears, executions, insolvency",
   "firma.ctaBenefit3": "Ownership structure and RPVS",
   "firma.ctaBenefit4": "Financial red flags and AI analysis",
@@ -449,7 +455,7 @@ const en: Dict = {
   "pricing.potrebujeteViac": "Need more reports? Contact us at",
   "pricing.coObsahuje": "What's included in each report?",
   // ── Report includes ──
-  "pricing.inc30Registre": "Check of 25+ public registries (ORSR, RÚZ, RPVS, bulletin)",
+  "pricing.inc30Registre": "Check of 24+ public registries (ORSR, RÚZ, RPVS, bulletin)",
   "pricing.incAiFinancna": "Financial analysis — balance sheet, P&L, cashflow, trends",
   "pricing.incAltman": "Altman Z-Score and Piotroski F-Score",
   "pricing.incBeneish": "Beneish M-Score — accounting manipulation detection",
@@ -477,7 +483,7 @@ const en: Dict = {
   "pricing.firmaSubtitle": "For companies with regular risk reporting",
   "pricing.korporatSubtitle": "For professionals and larger teams",
   // ── Feature keys ──
-  "pricing.feat30Registre": "25+ public registries",
+  "pricing.feat30Registre": "24+ public registries",
   "pricing.featAnalyzaFinancnychVykazov": "Analysis of balance sheet, P&L and cash flow",
   "pricing.featRizikoveUpozornenia": "Risk warnings",
   "pricing.featInsolvencne": "Insolvency registries",
@@ -917,7 +923,7 @@ const en: Dict = {
   "home.badge": "Business Risk Report in 10-15 minutes",
   "home.heroTitle1": "Company verification",
   "home.heroTitle2": "in one report",
-  "home.heroSubtitle": "Verify a Slovak company in minutes — enter the company ID and get a PDF report from the commercial register and 25+ registries: debts, insolvency, financial analysis and Verifa Score.",
+  "home.heroSubtitle": "Verify a Slovak company in minutes — enter the company ID and get a PDF report from the commercial register and 24+ registries: debts, insolvency, financial analysis and Verifa Score.",
   "home.heroCtaRegister": "Try for free → 1 free report, no card required",
   "home.heroHintGuest": "No commitment · Get a credit to verify 1 company on sign-up",
   "home.trustGdpr": "GDPR compliant",
@@ -936,7 +942,7 @@ const en: Dict = {
   "home.roiPerReport": "per company",
   "home.roiRegistre": "Registries at once",
   "home.roiRegistreManual": "Manually one by one",
-  "home.roiRegistreVerifa": "25+ at once",
+  "home.roiRegistreVerifa": "24+ at once",
   "home.roiAnalysis": "Financial analysis",
   "home.roiAnalysisManual": "Hours over statements",
   "home.roiAnalysisVerifa": "Automated analysis + charts + assessments",
@@ -1003,7 +1009,7 @@ const en: Dict = {
   // ── Landing page: Features ──
   "home.featuresTitle": "What the report includes",
   "home.featuresSubtitle": "Specific checks and outputs in a single document.",
-  "home.feature1Title": "Data from 25+ registries in one PDF",
+  "home.feature1Title": "Data from 24+ registries in one PDF",
   "home.feature1Desc": "ORSR, Register ÚZ, Commercial Bulletin, insolvency registry, RPVS, Financial Administration, Social Insurance, health insurers, CRZ, UVO and more — all in one place.",
   "home.feature2Title": "Automated financial analysis",
   "home.feature2Desc": "5-year history from financial statements, Altman Z-Score, Piotroski F-Score, liquidity and leverage ratios, detection of risk patterns and shell companies.",
@@ -1023,7 +1029,7 @@ const en: Dict = {
   "home.navRegistries": "Registries",
   "home.registriesTitle": "Covered registries",
   "home.registriesSubtitle": "Commercial Register, financial statements register (RÚZ), insolvency and tax registers — all sources in one report, grouped by area.",
-  "home.registriesShow": "View the full list of 25+ searched registries",
+  "home.registriesShow": "View the full list of 24+ searched registries",
   "home.registriesHide": "Hide registry list",
 
   // ── Landing page: Target groups ──
@@ -1031,7 +1037,7 @@ const en: Dict = {
   "home.target1Title": "For businesses and traders",
   "home.target1Desc": "Verification of business partners, suppliers and counterparties before signing contracts, mergers or acquiring shares.",
   "home.target2Title": "For lawyers and accountants",
-  "home.target2Desc": "Business Risk Report for clients — financial, legal and forensic risk from 25+ registries in one PDF.",
+  "home.target2Desc": "Business Risk Report for clients — financial, legal and forensic risk from 24+ registries in one PDF.",
   "home.target3Title": "For investors and the financial sector",
   "home.target3Desc": "In-depth credit analysis, bankruptcy risk indicators and risk profile before investment, lending or insurance contracts.",
 

@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { localizePath } from "@/lib/i18n";
 import { trackReportCtaClick } from "@/lib/analytics";
 
 // ═══════════════════════════════════════════════════════════════
-// Unified CTA — single, strong, replaces InlineCTA1/2 + RiskTeaser + old ReportCTA
+// Unified CTA — single, clear, session-aware (no free vs. paid contradiction)
 // ═══════════════════════════════════════════════════════════════
 
 function fireCtaAnalytics(
@@ -35,11 +36,15 @@ function fireCtaAnalytics(
 export function ReportCTA({ ico, name, lang: propLang }: { ico: string; name: string; lang?: string }) {
   const t = useT();
   const { lang: ctxLang } = useLang();
+  const { status } = useSession();
+  const isAuthenticated = status === "authenticated";
   const effectiveLang = propLang ?? ctxLang ?? "sk";
   const isIntl = effectiveLang === "en" || effectiveLang === "de";
-  const ctaHref = isIntl
+  const paidHref = isIntl
     ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
     : localizePath(`/objednat?ico=${ico}`, ctxLang);
+  const freeHref = localizePath(`/register?ico=${ico}`, ctxLang);
+  const dashboardHref = `/dashboard?ico=${ico}`;
   const priceDisplay = isIntl ? (effectiveLang === "en" ? "€29" : "29 €") : "14 €";
 
   const benefits = [
@@ -52,7 +57,6 @@ export function ReportCTA({ ico, name, lang: propLang }: { ico: string; name: st
 
   const headline = t("firma.ctaHeadline", { name });
   const subheadline = t("firma.ctaSubheadline");
-  const buttonLabel = t("firma.ctaButton");
 
   return (
     <div
@@ -83,28 +87,68 @@ export function ReportCTA({ ico, name, lang: propLang }: { ico: string; name: st
           </ul>
         </div>
 
-        {/* Right: price + CTA + trust */}
-        <div className="sm:w-56 flex flex-col items-center text-center sm:border-l sm:pl-6 shrink-0" style={{ borderColor: "var(--accent-border)" }}>
-          <div className="mb-3">
-            <span className="text-3xl font-black" style={{ color: "var(--text)" }}>{priceDisplay}</span>
-            <span className="text-sm ml-1" style={{ color: "var(--text-muted)" }}>/ report</span>
-          </div>
-          <Link
-            href={ctaHref}
-            onClick={() => fireCtaAnalytics(ico, effectiveLang, "preverte_firmu")}
-            className="w-full px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105 mb-4"
-            style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--glow-accent)" }}
-          >
-            {buttonLabel}
-          </Link>
-          <div className="space-y-1">
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              {t("firma.ctaTrust")}
-            </p>
-            <p className="text-xs font-medium" style={{ color: "var(--text-secondary)" }}>
-              {t("firma.ctaTrust2")}
-            </p>
-          </div>
+        {/* Right: clear single path based on auth state & locale */}
+        <div className="w-full sm:w-64 flex flex-col items-center text-center sm:border-l sm:pl-6 shrink-0" style={{ borderColor: "var(--accent-border)" }}>
+          {isAuthenticated ? (
+            <>
+              <Link
+                href={dashboardHref}
+                onClick={() => fireCtaAnalytics(ico, effectiveLang, "preverte_firmu")}
+                className="w-full px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105 mb-3 no-underline"
+                style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--glow-accent)" }}
+              >
+                {t("firma.ctaButtonLoggedIn")}
+              </Link>
+              <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
+                {t("firma.ctaLoggedInNote")}
+              </p>
+            </>
+          ) : isIntl ? (
+            <>
+              <div className="mb-3">
+                <span className="text-3xl font-black" style={{ color: "var(--text)" }}>{priceDisplay}</span>
+                <span className="text-sm ml-1" style={{ color: "var(--text-muted)" }}>/ report</span>
+              </div>
+              <Link
+                href={paidHref}
+                onClick={() => fireCtaAnalytics(ico, effectiveLang, "preverte_firmu")}
+                className="w-full px-6 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105 mb-3 no-underline"
+                style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--glow-accent)" }}
+              >
+                {t("firma.ctaButton")}
+              </Link>
+              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+                {t("firma.ctaTrustIntl")}
+              </p>
+            </>
+          ) : (
+            <>
+              <div className="mb-1">
+                <span className="text-2xl font-black" style={{ color: "var(--accent)" }}>
+                  {t("firma.ctaFreeTitle")}
+                </span>
+              </div>
+              <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
+                {t("firma.ctaTrust2")}
+              </p>
+              <Link
+                href={freeHref}
+                onClick={() => fireCtaAnalytics(ico, effectiveLang, "preverte_firmu")}
+                className="w-full px-5 py-3 rounded-xl font-bold text-sm transition-all hover:scale-105 mb-3 no-underline"
+                style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--glow-accent)" }}
+              >
+                {t("firma.ctaFreeButton")}
+              </Link>
+              <Link
+                href={paidHref}
+                onClick={() => fireCtaAnalytics(ico, effectiveLang, "preverte_firmu")}
+                className="text-xs font-medium hover:underline"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {t("firma.ctaPaidAlt", { price: priceDisplay })}
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -112,7 +156,7 @@ export function ReportCTA({ ico, name, lang: propLang }: { ico: string; name: st
 }
 
 // ═══════════════════════════════════════════════════════════════
-// Compact CTA — sticky header + post-KPI banner (above-the-fold conversion)
+// Compact CTA — sticky header (above-the-fold conversion)
 // ═══════════════════════════════════════════════════════════════
 
 export function CompactReportCTA({
@@ -126,71 +170,32 @@ export function CompactReportCTA({
 }) {
   const t = useT();
   const { lang: ctxLang } = useLang();
+  const { status } = useSession();
+  const isAuthenticated = status === "authenticated";
   const effectiveLang = propLang ?? ctxLang ?? "sk";
   const isIntl = effectiveLang === "en" || effectiveLang === "de";
-  const ctaHref = isIntl
-    ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
-    : localizePath(`/objednat?ico=${ico}`, ctxLang);
+
+  const ctaHref = isAuthenticated
+    ? `/dashboard?ico=${ico}`
+    : isIntl
+      ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
+      : localizePath(`/register?ico=${ico}`, ctxLang);
+
+  const label = isAuthenticated
+    ? t("firma.ctaButtonLoggedIn")
+    : isIntl
+      ? t("firma.objednatReport")
+      : t("firma.ctaFreeTitle");
 
   return (
     <Link
       href={ctaHref}
       onClick={() => fireCtaAnalytics(ico, effectiveLang, source)}
-      className="text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg transition-all hover:scale-105 whitespace-nowrap"
+      className="text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg transition-all hover:scale-105 whitespace-nowrap no-underline"
       style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}
     >
-      {t("firma.objednatReport")}
+      {label}
     </Link>
-  );
-}
-
-export function InlineReportCTA({ ico, name, lang: propLang }: { ico: string; name: string; lang?: string }) {
-  const t = useT();
-  const { lang: ctxLang } = useLang();
-  const effectiveLang = propLang ?? ctxLang ?? "sk";
-  const isIntl = effectiveLang === "en" || effectiveLang === "de";
-  const ctaHref = isIntl
-    ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
-    : localizePath(`/objednat?ico=${ico}`, ctxLang);
-  const priceDisplay = isIntl ? (effectiveLang === "en" ? "€29" : "29 €") : "14 €";
-
-  return (
-    <div
-      className="flex flex-col justify-between gap-2.5 rounded-xl p-4 md:w-[285px] shrink-0 no-print"
-      style={{
-        background: "linear-gradient(135deg, var(--accent-light), var(--info-bg))",
-        border: "1px solid var(--accent-border)",
-      }}
-    >
-      <div>
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <span
-            className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full"
-            style={{
-              background: "var(--surface)",
-              color: "var(--accent)",
-              border: "1px solid var(--accent-border)",
-            }}
-          >
-            Due Diligence PDF
-          </span>
-          <span className="text-sm font-black" style={{ color: "var(--text)" }}>
-            {priceDisplay} <span className="text-[11px] font-normal" style={{ color: "var(--text-muted)" }}>/ report</span>
-          </span>
-        </div>
-        <p className="text-xs font-semibold leading-snug" style={{ color: "var(--text)" }}>
-          {t("firma.ctaHeadline", { name })}
-        </p>
-      </div>
-      <Link
-        href={ctaHref}
-        onClick={() => fireCtaAnalytics(ico, effectiveLang, "post_kpi_banner")}
-        className="w-full px-4 py-2 rounded-lg font-bold text-xs transition-all hover:opacity-95 text-center whitespace-nowrap no-underline"
-        style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--glow-accent)" }}
-      >
-        {t("firma.ctaButton")}
-      </Link>
-    </div>
   );
 }
 

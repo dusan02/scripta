@@ -99,6 +99,8 @@ async def scrape_ruz(ico: str, output_dir: Path) -> dict:
             return {"status": "NOT_FOUND", "files": [], "message": "Subjekt nie je v RÚZ"}
         if files == ["__DATA_NOT_PUBLIC__"]:
             return {"status": "NOT_PUBLIC", "files": [], "message": "Údaje nie sú verejné"}
+        if files == ["__NO_STATEMENTS__"]:
+            return {"status": "NO_DATA", "files": [], "message": "Subjekt zatiaľ nemá uložené žiadne závierky"}
         if not files:
             return {"status": "NO_DATA", "files": [], "message": "Žiadne závierky"}
 

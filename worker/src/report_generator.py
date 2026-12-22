@@ -319,6 +319,7 @@ def prepare_report_context(company, sources, start_pages_map, total_pages, gener
     i18n_strings = get_i18n_strings(report_language)
     verdict = company.auditVerdict
     financial_basis = "individual"
+    has_mixed_consolidation = False
     if company.financialStatements:
         # Filter out empty statements (RÚZ sometimes returns a header record
         # with all-zero values when a filing exists but has no financial data).
@@ -567,7 +568,7 @@ def prepare_report_context(company, sources, start_pages_map, total_pages, gener
     
     # ── Coverage stats for transparency ──
     # Active scrapers (must match _SCRAPER_REGISTRY in scrapers/registry.py)
-    _ACTIVE_SCRAPER_COUNT = 26
+    _ACTIVE_SCRAPER_COUNT = 25
     _SOURCES_WITHOUT_SCRAPER = {
         "CRRS": "Register restrukturalizácií",
         "OCHRANNE_ZNAMKY": "Register ochranných známok",
@@ -688,7 +689,6 @@ def prepare_report_context(company, sources, start_pages_map, total_pages, gener
             det_breakdown = json.loads(verdict.adjustmentBreakdown)
     except (json.JSONDecodeError, TypeError, AttributeError):
         pass
-        logger.warning(f"Nepodarilo sa naparsovať evidence z verdict.justification: {e}")
 
     # ── i18n override for fallback verdict ──
     # When LLM was unavailable, the verdict was stored with Slovak strings.

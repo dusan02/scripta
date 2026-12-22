@@ -541,10 +541,11 @@ class TestPaidReportScraperOptimizations:
         # Must never use unscoped global a:has-text('2') across contract rows
         assert not any(s.startswith("a:has-text('2')") for s in seen_selectors)
 
-    def test_registry_timeouts_for_zrsr_rpvs_crz(self):
-        from src.scrapers.registry import _SCRAPER_TIMEOUTS
+    def test_registry_timeouts_for_rpvs_crz(self):
+        from src.scrapers.registry import _SCRAPER_TIMEOUTS, _SCRAPER_REGISTRY, _DISABLED_SOURCE_TYPES
 
-        assert _SCRAPER_TIMEOUTS["ZRSR"] == 120
+        assert "ZRSR" not in _SCRAPER_REGISTRY
+        assert "ZRSR" in _DISABLED_SOURCE_TYPES
         assert _SCRAPER_TIMEOUTS["RPVS"] == 120
         assert _SCRAPER_TIMEOUTS["CRZ"] == 120
 

@@ -287,12 +287,19 @@ class BaseScraper(PdfGeneratorMixin, StealthDebtorMixin, TableExtractorMixin, Ca
         """Execute the scraper and return a ScrapedSource."""
         raise NotImplementedError
 
-    async def _get_page(self, block_images: bool = True, locale: Optional[str] = None) -> Page:
+    async def _get_page(
+        self,
+        block_images: bool = True,
+        locale: Optional[str] = None,
+        ignore_https_errors: bool = False,
+    ) -> Page:
         """Lazily start a browser if one was not injected.
         block_images: ak True, blokuje obrázky/fonty/media pre rýchlosť (text-only scraping).
         Scrapery ktoré generujú PDF s obrázkami (ORSR, RPVS) musia dať block_images=False.
         locale: ak je zadané, použije sa namiesto náhodnej rotácie — pre scrapery závislé
         na slovenských UI textoch (cookie bannery, tlačidlá).
+        ignore_https_errors: ak True, ignoruje chyby SSL certifikátu (len pre vybrané verejné
+        read-only štátne portály s expirovaným certifikátom, napr. RPO).
         Každý scraper dostáva vlastný browser context (izolované cookies/session)
         s rotáciou User-Agent, proxy a stealth JS pre anti-detekciu."""
         if self.browser is None:
@@ -306,6 +313,8 @@ class BaseScraper(PdfGeneratorMixin, StealthDebtorMixin, TableExtractorMixin, Ca
             "viewport": get_random_viewport(),
             "locale": locale or get_random_locale(),
         }
+        if ignore_https_errors:
+            context_kwargs["ignore_https_errors"] = True
         proxy = get_rotating_proxy()
         if proxy:
             context_kwargs["proxy"] = proxy

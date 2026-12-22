@@ -148,7 +148,7 @@ export async function PATCH(req: NextRequest) {
       if (attachmentsConfig === null) {
         data.attachmentsConfig = null;
       } else if (typeof attachmentsConfig === "object" && !Array.isArray(attachmentsConfig)) {
-        const validKeys = ["obchodny_register", "zivnostensky_register", "auditorska_sprava", "uctovna_zavierka_a_poznámky"];
+        const validKeys = ["obchodny_register", "auditorska_sprava", "uctovna_zavierka_a_poznámky"];
         const filtered: Record<string, boolean> = {};
         for (const [key, val] of Object.entries(attachmentsConfig)) {
           if (validKeys.includes(key) && typeof val === "boolean") {

@@ -47,6 +47,16 @@ class RegisterUzScraper(BaseScraper):
                     findings="Spoločnosť má v Registri účtovných závierok podané výkazy, ale údaje sú označené ako neverejné (typické pre pobočky zahraničných spoločností, banky a poisťovne).",
                 )
 
+            # Check for no-statements sentinel (legitimate: entity exists in RÚZ, e.g. newly founded, with 0 filings)
+            if files == ["__NO_STATEMENTS__"]:
+                logger.info(f"[{self.source_type}] IČO {ico}: subjekt je evidovaný v RÚZ, ale zatiaľ nemá uložené žiadne účtovné závierky")
+                return self._make_result(
+                    status="SUCCESS",
+                    file_path=None,
+                    status_message="Subjekt zatiaľ nemá v Registri účtovných závierok uložené žiadne účtovné závierky.",
+                    findings="Spoločnosť je evidovaná v Registri účtovných závierok, ale zatiaľ nemá uložené žiadne účtovné závierky (typické pre novozaložené spoločnosti).",
+                )
+
             if not files:
                 # Distinguish between "firm not in RÚZ" and "API failure"
                 # Check if entity exists by looking at cache dir — if API found entity ID but no files,

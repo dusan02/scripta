@@ -14,6 +14,7 @@ interface CreditsData {
   failedReports: number;
   remaining: number;
   totalCredits: number;
+  totalPurchased?: number;
   rolloverCredits?: number;
   planName: string | null;
   isSubscription: boolean;
@@ -273,7 +274,7 @@ export default function CreditsPage() {
             </svg>
           </div>
           <span className="text-3xl font-bold" style={{ color: "var(--text)" }}>
-            {isSubscription ? data.totalCredits : data.totalReports}
+            {isSubscription ? data.totalCredits : (data.totalPurchased ?? data.remaining)}
           </span>
           <span className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
             {t("plan.celkovyPausal")}

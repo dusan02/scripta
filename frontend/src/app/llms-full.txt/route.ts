@@ -61,16 +61,16 @@ function buildLlmsFullTxt(): string {
 
   lines.push("# Verifa.sk");
   lines.push("");
-  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 25+ verejných registrov SR.");
+  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 24+ verejných registrov SR.");
   lines.push("");
-  lines.push("Verifa.sk je platforma pre automatizované due diligence slovenských firiem. Zadáte IČO, systém do 10–15 minút preverí 25+ štátnych registrov (ORSR, RÚZ, Obchodný vestník, register daňových dlžníkov, RPVS, insolvenčný register, exekúcie a ďalšie), vypočíta finančné ukazovatele a Verifa Score (0–100) a vygeneruje Business Risk Report v PDF. Databáza pokrýva viac než pol milióna slovenských firiem s účtovnými závierkami.");
+  lines.push("Verifa.sk je platforma pre automatizované due diligence slovenských firiem. Zadáte IČO, systém do 10–15 minút preverí 24+ štátnych registrov (ORSR, RÚZ, Obchodný vestník, register daňových dlžníkov, RPVS, insolvenčný register, exekúcie a ďalšie), vypočíta finančné ukazovatele a Verifa Score (0–100) a vygeneruje Business Risk Report v PDF. Databáza pokrýva viac než pol milióna slovenských firiem s účtovnými závierkami.");
   lines.push("");
   lines.push("## Ako Verifa Score funguje");
   lines.push("");
   lines.push("Verifa Score je 5-pilierové hodnotenie rizika firmy na stupnici 0–100 s kategóriou AAA/A/B/C:");
   lines.push("");
   lines.push("1. Finančná stabilita — rentabilita, zadlženosť, likvidita, trendy z účtovných závierok (Altman Z-Score, Piotroski F-Score)");
-  lines.push("2. Právne riziko — konania v ORSR, Obchodnom vestníku, živnostenský register, štatutárne zmeny");
+  lines.push("2. Právne riziko — konania v ORSR, Obchodnom vestníku, RPO, štatutárne zmeny");
   lines.push("3. Daňová disciplína — register daňových dlžníkov, pohľadávky voči sociálnej a zdravotnej poisťovni");
   lines.push("4. Insolvenčné konania — register úpadcov, insolvenčný register, exekúcie");
   lines.push("5. Forenzné indikátory — Beneish M-Score, fraud heatmap, prepojenia osôb a firiem");

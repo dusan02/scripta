@@ -55,14 +55,24 @@ class RpoScraper(BaseScraper):
 
             logger.info(f"[{self.source_type}] Začínam pre IČO: {ico}, názov: {company_name}")
             _t = time.perf_counter()
-            page = await self._get_page(block_images=True)
+            # ŠÚ SR (*.statistics.sk) má opakovane expirovaný SSL certifikát (napr. Dec 2026).
+            # RPO je verejný read-only register (posielame len verejné IČO), preto ignorujeme SSL chyby.
+            page = await self._get_page(block_images=True, ignore_https_errors=True)
 
             # 1. Navigovať na stránku
             logger.info(f"[{self.source_type}] Navigujem na {_BASE_URL}")
             try:
                 await page.goto(_BASE_URL, timeout=30000, wait_until="domcontentloaded")
             except (PlaywrightTimeoutError, PlaywrightError) as e:
-                raise ScraperUnavailableError(f"RPO nedostupné: {e}")
+                logger.warning(f"[{self.source_type}] Navigácia na {_BASE_URL} zlyhala: {e}")
+                err_str = str(e)
+                if "ERR_CERT_" in err_str:
+                    raise ScraperUnavailableError(
+                        "Portál RPO má momentálne neplatný SSL certifikát — register je dočasne nedostupný."
+                    )
+                raise ScraperUnavailableError(
+                    "Portál RPO je momentálne nedostupný (chyba spojenia alebo časový limit)."
+                )
 
             # 2. Vyplniť IČO do poľa "Identifikátor" — selector input[name='organizationIdentifier']
             try:
@@ -224,19 +234,19 @@ class RpoScraper(BaseScraper):
             logger.error(f"[{self.source_type}] Nedostupné: {e}")
             return self._make_result(
                 status="UNAVAILABLE",
-                status_message=f"Register právnických osôb je nedostupný: {e}",
+                status_message=str(e),
             )
         except PlaywrightError as e:
             logger.error(f"[{self.source_type}] Playwright chyba: {e}")
             return self._make_result(
-                status="FAILED",
-                status_message=f"Sieťová chyba pri spracovaní RPO: {e}",
+                status="UNAVAILABLE",
+                status_message="Portál RPO je momentálne nedostupný (sieťová chyba).",
             )
         except Exception as e:
             logger.exception(f"[{self.source_type}] Nečakaná chyba: {e}")
             return self._make_result(
                 status="FAILED",
-                status_message=f"Neznáma chyba pri spracovaní RPO: {type(e).__name__}: {e}",
+                status_message="Dočasná chyba pri spracovaní dát z RPO — skúste vygenerovať report znovu.",
             )
         finally:
             if page:

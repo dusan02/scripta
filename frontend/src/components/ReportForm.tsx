@@ -73,7 +73,22 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
       const cleanIco = icoParam.replace(/\D/g, "").slice(0, 8);
       if (cleanIco.length === 8 && isValidIco(cleanIco)) {
         setIco(cleanIco);
+        return;
       }
+    }
+    try {
+      const raw = localStorage.getItem("verifa-pending-ico");
+      if (raw) {
+        localStorage.removeItem("verifa-pending-ico");
+        const parsed = JSON.parse(raw) as { ico?: string; ts?: number };
+        const isFresh = typeof parsed.ts === "number" && Date.now() - parsed.ts < 24 * 60 * 60 * 1000;
+        const clean = (parsed.ico || "").replace(/\D/g, "").slice(0, 8);
+        if (isFresh && clean.length === 8 && isValidIco(clean)) {
+          setIco(clean);
+        }
+      }
+    } catch {
+      // ignore storage errors
     }
   }, [searchParams]);
 

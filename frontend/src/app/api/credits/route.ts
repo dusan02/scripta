@@ -9,19 +9,32 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const now = new Date();
     const startOfMonth = new Date();
     startOfMonth.setDate(1);
     startOfMonth.setHours(0, 0, 0, 0);
 
-    const count = await prisma.reportRequest.count({
-      where: {
-        userId: session.user.id,
-        deletedAt: null,
-        createdAt: { gte: startOfMonth },
-      },
-    });
+    const [count, validBatches] = await Promise.all([
+      prisma.reportRequest.count({
+        where: {
+          userId: session.user.id,
+          deletedAt: null,
+          createdAt: { gte: startOfMonth },
+        },
+      }),
+      prisma.creditBatch.aggregate({
+        where: {
+          userId: session.user.id,
+          remaining: { gt: 0 },
+          expiresAt: { gt: now },
+        },
+        _sum: { remaining: true },
+      }),
+    ]);
 
-    const res = NextResponse.json({ usedThisMonth: count });
+    const remaining = validBatches._sum.remaining ?? 0;
+
+    const res = NextResponse.json({ usedThisMonth: count, remaining });
     res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate");
     return res;
   } catch {

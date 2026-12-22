@@ -272,7 +272,7 @@ export default function ReportsTable({ reports }: { reports: Report[] }) {
                         className="inline-flex items-center rounded text-[10px] font-bold px-2 py-1"
                         style={{ background: "var(--bg-muted)", color: "var(--text-secondary)", border: "1px solid var(--border)" }}
                       >
-                        {report.sources.length}/{ENABLED_SOURCES.length} {t("reports.registre").toLowerCase()}
+                        {report.sources.length}/{Math.max(ENABLED_SOURCES.length, report.sources.length)} {t("reports.registre").toLowerCase()}
                       </span>
                     ) : (
                       <SourceBadges sources={report.sources} />
@@ -378,7 +378,7 @@ export default function ReportsTable({ reports }: { reports: Report[] }) {
                           className="inline-flex items-center rounded text-[10px] font-bold px-2 py-1"
                           style={{ background: "var(--bg-muted)", color: "var(--text-secondary)", border: "1px solid var(--border)" }}
                         >
-                          {report.sources.length}/{ENABLED_SOURCES.length}
+                          {report.sources.length}/{Math.max(ENABLED_SOURCES.length, report.sources.length)}
                         </span>
                       ) : (
                         <SourceBadges sources={report.sources} />

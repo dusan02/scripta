@@ -14,7 +14,7 @@ function buildLlmsTxt(): string {
 
   lines.push("# Verifa.sk");
   lines.push("");
-  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 25+ verejných registrov SR.");
+  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 24+ verejných registrov SR.");
   lines.push("");
   lines.push("Verifa.sk agreguje dáta z ORSR (obchodný register), RÚZ (register účtovných závierok), Obchodného vestníka, registra daňových dlžníkov, RPVS, insolvenčného registra, exekúcií a ďalších štátnych zdrojov. Nad dátami počíta finančné ukazovatele (Altman Z-Score, Piotroski F-Score, Beneish M-Score), 5-pilierové Verifa Score (0–100) a generuje Business Risk Report v PDF do 10–15 minút od zadania IČO. Databáza pokrýva viac než pol milióna slovenských firiem.");
   lines.push("");

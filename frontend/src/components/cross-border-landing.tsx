@@ -115,12 +115,12 @@ const COPY: Record<
   en: {
     altLangHref: "/de/firmenauskunft-slowakei",
     altLangLabel: "Deutsch (DE)",
-    eyebrow: "28 Official Slovak Registries · Instant PDF · Paddle VAT Invoice",
+    eyebrow: "27 Official Slovak Registries · Instant PDF · Paddle VAT Invoice",
     h1: "Verify Any Slovak Company in 10 Minutes — Official Registries, State Debts, Executions & Financial Risk Report (PDF)",
     subtitle:
-      "Due diligence before wiring an advance payment or signing a supplier contract in Slovakia. Automated live extraction from 28 official Slovak state registries, 5-year RÚZ financial statements, and an executive risk verdict in English.",
+      "Due diligence before wiring an advance payment or signing a supplier contract in Slovakia. Automated live extraction from 27 official Slovak state registries, 5-year RÚZ financial statements, and an executive risk verdict in English.",
     trustMetrics: [
-      { value: "28", label: "Live SK State Registries" },
+      { value: "27", label: "Live SK State Registries" },
       { value: "5 Years", label: "RÚZ Financial Analysis" },
       { value: "~10 Min", label: "Automated PDF Delivery" },
       { value: "EU VAT", label: "Paddle B2B Invoice" },
@@ -144,9 +144,9 @@ const COPY: Record<
         name: "Standard Report",
         price: "€29",
         unit: "1 PDF report",
-        shortDesc: "28 official registries, 5-year financials & English AI Auditor Verdict",
+        shortDesc: "27 official registries, 5-year financials & English AI Auditor Verdict",
         features: [
-          "All 28 live Slovak state registries (ORSR, ŽRSR, RPO, RPVS, VAT)",
+          "All 27 live Slovak state registries (ORSR, RPO, RPVS, VAT)",
           "Tax, Social & Health Insurance debt checks",
           "Court executions (CRPE) & insolvency registers",
           "5-year RÚZ financials, Altman Z-Score & Piotroski F-Score",
@@ -177,7 +177,7 @@ const COPY: Record<
         features: [
           "6 full English PDF reports (1st generated immediately)",
           "Remaining 5 credits stay on your account (never expire)",
-          "Full 28-registry & 5-year financial coverage per company",
+          "Full 27-registry & 5-year financial coverage per company",
           "Single consolidated Paddle EU VAT invoice",
         ],
       },
@@ -210,7 +210,7 @@ const COPY: Record<
       },
       {
         feature: "Official Slovak registries",
-        verifa: "28 live official state registries",
+        verifa: "27 live official state registries",
         brokers: "Basic commercial extract (3–5 sources)",
       },
       {
@@ -244,9 +244,9 @@ const COPY: Record<
       "Structured for procurement managers, CFOs, freight forwarders, and legal teams verifying a Slovak counterparty.",
     insideCards: [
       {
-        title: "28 Official Slovak Registries (Live)",
+        title: "27 Official Slovak Registries (Live)",
         items: [
-          "Commercial Register (ORSR) & Trade Register (ŽRSR)",
+          "Commercial Register (ORSR) & Commercial Bulletin",
           "Register of Legal Entities (RPO) & UBO Register (RPVS)",
           "VAT / DPH registration & blacklisted taxpayer status",
         ],
@@ -303,7 +303,7 @@ const COPY: Record<
       },
       {
         q: "How fast will I receive the PDF report?",
-        a: "Immediately after payment confirmation, our automated pipeline queries all 28 Slovak registries and RÚZ financial filings. The finished PDF is delivered to your email within 10–15 minutes.",
+        a: "Immediately after payment confirmation, our automated pipeline queries all 27 Slovak registries and RÚZ financial filings. The finished PDF is delivered to your email within 10–15 minutes.",
       },
       {
         q: "Do I receive a valid EU B2B VAT invoice?",
@@ -319,22 +319,22 @@ const COPY: Record<
       },
       {
         q: "What if the company is newly founded and has no financial statements yet?",
-        a: "You still receive all 28 live registry checks, ownership and director history, VAT status, state debt checks, execution/insolvency screening, and a risk verdict noting the absence of filed financial history.",
+        a: "You still receive all 27 live registry checks, ownership and director history, VAT status, state debt checks, execution/insolvency screening, and a risk verdict noting the absence of filed financial history.",
       },
     ],
     bottomCtaTitle: "Ready to verify your Slovak counterparty?",
-    bottomCtaSubtitle: "Get an official 28-registry due diligence PDF in English in ~10 minutes.",
+    bottomCtaSubtitle: "Get an official 27-registry due diligence PDF in English in ~10 minutes.",
     bottomCtaBtn: "Start Company Check",
   },
   de: {
     altLangHref: "/en/slovakia-company-check",
     altLangLabel: "English (EN)",
-    eyebrow: "28 amtliche slowakische Register · Sofort-PDF · MwSt.-Rechnung via Paddle",
+    eyebrow: "27 amtliche slowakische Register · Sofort-PDF · MwSt.-Rechnung via Paddle",
     h1: "Firmenauskunft Slowakei in 10 Minuten — Handelsregister, Steuerschulden, Exekutionen & Bilanzanalyse auf Deutsch (PDF)",
     subtitle:
-      "Prüfen Sie Ihren slowakischen Lieferanten, Subunternehmer oder Geschäftspartner vor Vorauszahlung oder Vertragsabschluss. Automatisierte Live-Abfrage aus 28 slowakischen Staatsregistern, 5-Jahres-RÚZ-Bilanzen und klarem Risiko-Urteil auf Deutsch.",
+      "Prüfen Sie Ihren slowakischen Lieferanten, Subunternehmer oder Geschäftspartner vor Vorauszahlung oder Vertragsabschluss. Automatisierte Live-Abfrage aus 27 slowakischen Staatsregistern, 5-Jahres-RÚZ-Bilanzen und klarem Risiko-Urteil auf Deutsch.",
     trustMetrics: [
-      { value: "28", label: "Amtliche SK-Register" },
+      { value: "27", label: "Amtliche SK-Register" },
       { value: "5 Jahre", label: "RÚZ-Bilanzanalyse" },
       { value: "~10 Min", label: "Autom. PDF-Zustellung" },
       { value: "EU-MwSt.", label: "Paddle B2B-Rechnung" },
@@ -358,9 +358,9 @@ const COPY: Record<
         name: "Standard-Bericht",
         price: "29 €",
         unit: "1 PDF-Bericht",
-        shortDesc: "28 amtliche Register, 5-Jahres-Bilanzen & deutsches KI-Prüfurteil",
+        shortDesc: "27 amtliche Register, 5-Jahres-Bilanzen & deutsches KI-Prüfurteil",
         features: [
-          "Alle 28 amtlichen slowakischen Register (ORSR, ŽRSR, RPO, RPVS, USt.)",
+          "Alle 27 amtlichen slowakischen Register (ORSR, RPO, RPVS, USt.)",
           "Prüfung auf Steuer-, Sozial- und Krankenkassenschulden",
           "Zwangsvollstreckungen (CRPE) & Insolvenzregister",
           "5-Jahres-RÚZ-Bilanzanalyse, Altman Z-Score & Piotroski F-Score",
@@ -391,7 +391,7 @@ const COPY: Record<
         features: [
           "6 vollständige deutsche PDF-Berichte (1. Bericht startet sofort)",
           "5 verbleibende Credits im Konto (unbegrenzt gültig)",
-          "Voller Umfang aus 28 Registern & 5-Jahres-Finanzdaten je Firma",
+          "Voller Umfang aus 27 Registern & 5-Jahres-Finanzdaten je Firma",
           "Eine gebündelte Paddle EU-MwSt.-Rechnung",
         ],
       },
@@ -424,7 +424,7 @@ const COPY: Record<
       },
       {
         feature: "Amtliche slowakische Register",
-        verifa: "28 amtliche Staatsregister (Live-Abfrage)",
+        verifa: "27 amtliche Staatsregister (Live-Abfrage)",
         brokers: "Basis-Handelsregisterauszug (3–5 Quellen)",
       },
       {
@@ -458,9 +458,9 @@ const COPY: Record<
       "Konzipiert für Einkaufsleiter, CFOs, Speditionen und Rechtsabteilungen bei der Prüfung slowakischer Geschäftspartner.",
     insideCards: [
       {
-        title: "28 amtliche slowakische Register",
+        title: "27 amtliche slowakische Register",
         items: [
-          "Handelsregister (ORSR) & Gewerberegister (ŽRSR)",
+          "Handelsregister (ORSR) & Handelsblatt (Obchodný vestník)",
           "Register juristischer Personen (RPO) & UBO-Register (RPVS)",
           "USt.-/DPH-Status & Liste auffälliger Steuerpflichtiger",
         ],
@@ -517,7 +517,7 @@ const COPY: Record<
       },
       {
         q: "Wie schnell erhalte ich die Firmenauskunft als PDF?",
-        a: "Direkt nach Zahlungsbestätigung fragt unser System automatisiert alle 28 slowakischen Register sowie die RÚZ-Jahresabschlüsse ab. Das fertige PDF erhalten Sie innerhalb von 10–15 Minuten per E-Mail.",
+        a: "Direkt nach Zahlungsbestätigung fragt unser System automatisiert alle 27 slowakischen Register sowie die RÚZ-Jahresabschlüsse ab. Das fertige PDF erhalten Sie innerhalb von 10–15 Minuten per E-Mail.",
       },
       {
         q: "Erhalte ich eine ordnungsgemäße EU-B2B-Rechnung?",
@@ -533,11 +533,11 @@ const COPY: Record<
       },
       {
         q: "Was gilt bei neu gegründeten Firmen ohne vorliegende Bilanzen?",
-        a: "Sie erhalten dennoch alle 28 Live-Registerabfragen, Eigentümer- und Geschäftsführerdaten, USt.-Status, Schuldner- und Exekutionsprüfungen sowie ein Risikourteil mit Hinweis auf die fehlende Bilanzhistorie.",
+        a: "Sie erhalten dennoch alle 27 Live-Registerabfragen, Eigentümer- und Geschäftsführerdaten, USt.-Status, Schuldner- und Exekutionsprüfungen sowie ein Risikourteil mit Hinweis auf die fehlende Bilanzhistorie.",
       },
     ],
     bottomCtaTitle: "Slowakischen Geschäftspartner jetzt prüfen?",
-    bottomCtaSubtitle: "Amtliche 28-Register-Firmenauskunft auf Deutsch als PDF in ~10 Minuten.",
+    bottomCtaSubtitle: "Amtliche 27-Register-Firmenauskunft auf Deutsch als PDF in ~10 Minuten.",
     bottomCtaBtn: "Firmenprüfung starten",
   },
 };

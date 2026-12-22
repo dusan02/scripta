@@ -399,7 +399,8 @@ async def download_ifrs_reports(
         logger.info(f"[RUZ_API] {entity.get('nazovUJ', ico)}: {len(zavierka_ids)} závierok, {len(vs_ids)} výročných správ")
 
         if not zavierka_ids and not vs_ids:
-            logger.warning(f"[RUZ_API] Entita {entity_id} ({entity.get('nazovUJ', ico)}) existuje ale nemá žiadne závierky ani výročné správy")
+            logger.info(f"[RUZ_API] Entita {entity_id} ({entity.get('nazovUJ', ico)}) existuje, ale zatiaľ nemá uložené žiadne závierky ani výročné správy")
+            return ["__NO_STATEMENTS__"]  # Sentinel: entity exists in RÚZ with 0 filings (legitimate, no retry needed)
 
         # 3. Stiahni detaily paralelne
         zavierky = await _fetch_details(client, "uctovna-zavierka", zavierka_ids)

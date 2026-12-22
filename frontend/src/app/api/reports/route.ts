@@ -248,7 +248,6 @@ export async function POST(req: NextRequest) {
           status: "PENDING",
           attachmentsConfig: (dbUser?.attachmentsConfig as any) ?? {
             obchodny_register: true,
-            zivnostensky_register: true,
             auditorska_sprava: false,
             "uctovna_zavierka_a_poznámky": false,
           },
@@ -290,7 +289,6 @@ export async function POST(req: NextRequest) {
         reportLanguage: dbUser?.reportLanguage ?? "sk",
         attachmentsConfig: (dbUser?.attachmentsConfig as Record<string, boolean> | null) ?? {
           obchodny_register: true,
-          zivnostensky_register: true,
           auditorska_sprava: false,
           "uctovna_zavierka_a_poznámky": false,
         },

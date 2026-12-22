@@ -97,7 +97,7 @@ V slovenskom prostredí je due diligence kritická najmä pri:
 
 ## Ako Verifa.sk pomáha
 
-Verifa.sk automatizuje proces due diligence tým, že z jedného zadania IČO zozbiera dáta z 25+ štátnych registrov, vykoná finančnú analýzu a vygeneruje Business Risk Report s Verifa Score. To, čo by trvalo právnikovi alebo finančnému analytikovi hodiny, zvládne systém do 5 minút.`,
+Verifa.sk automatizuje proces due diligence tým, že z jedného zadania IČO zozbiera dáta z 24+ štátnych registrov, vykoná finančnú analýzu a vygeneruje Business Risk Report s Verifa Score. To, čo by trvalo právnikovi alebo finančnému analytikovi hodiny, zvládne systém do 5 minút.`,
     category: "Risk Assessment",
   },
   {
@@ -212,7 +212,7 @@ Verifa Score sa vypočíta na základe viacerých dimenzií:
 
 - **Finančné zdravie** — Altman Z-Score, Piotroski F-Score, trendy ziskovosti a zadlženosti
 - **Právna stabilita** — insolvenčné konania, exekúcie, súdne spory, sankcie
-- **Registerná transparentnosť** — ORSR, RPVS, registrácia DPH, živnostenský register
+- **Registerná transparentnosť** — ORSR, RPO, RPVS, registrácia DPH
 - **Daňová disciplína** — dlhy voči finančnej správe, sociálnej poisťovni a zdravotným poisťovniam
 - **Historická stabilita** — vek firmy, zmeny v štruktúre, frekvencia zmien štatutárov
 
@@ -344,7 +344,7 @@ IČO používate pri overovaní firmy, pri vystavovaní faktúr, pri kontrole v 
 
 ## Verifa.sk a IČO
 
-Stačí zadať IČO a Verifa za minúty stiahne dáta z obchodného registra, RÚZ a ďalších 25+ registrov — a vygeneruje kompletný Business Risk Report s finančnou analýzou a Verifa Score.`,
+Stačí zadať IČO a Verifa za minúty stiahne dáta z obchodného registra, RÚZ a ďalších 24+ registrov — a vygeneruje kompletný Business Risk Report s finančnou analýzou a Verifa Score.`,
     category: "Právne registre",
   },
   {
@@ -537,7 +537,7 @@ Najrýchlejšia cesta je zadať IČO do nástroja, ktorý skontroluje všetky re
 
 ## Verifa.sk — overenie firmy za minúty
 
-Verifa.sk z jedného zadania IČO skontroluje 25+ registrov naraz a vygeneruje Business Risk Report: finančná analýza, dlhy, insolvencia, [Verifa Score](/slovnik/verifa-score) a [Insolvency Score](/slovnik/insolvency-score). [Report v PDF stojí 14 € a je hotový do pár minút — bez registrácie](/objednat).`,
+Verifa.sk z jedného zadania IČO skontroluje 24+ registrov naraz a vygeneruje Business Risk Report: finančná analýza, dlhy, insolvencia, [Verifa Score](/slovnik/verifa-score) a [Insolvency Score](/slovnik/insolvency-score). [Report v PDF stojí 14 € a je hotový do pár minút — bez registrácie](/objednat).`,
     category: "Risk Assessment",
   },
   {
@@ -619,7 +619,7 @@ Manuálne: prejsť každý zoznam zvlášť a hľadať podľa [IČO](/slovnik/ic
 
 ## Verifa.sk — automatizovaný screening
 
-[Verifa report](/objednat) prejde za vás 25+ registrov a zhrnie red flags vrátane [Verifa Score](/slovnik/verifa-score) a [Insolvency Score](/slovnik/insolvency-score) — typický nástroj pre účtovníčky, realitných maklérov a B2B predaj, ktorí overujú partnerov opakovane.`,
+[Verifa report](/objednat) prejde za vás 24+ registrov a zhrnie red flags vrátane [Verifa Score](/slovnik/verifa-score) a [Insolvency Score](/slovnik/insolvency-score) — typický nástroj pre účtovníčky, realitných maklérov a B2B predaj, ktorí overujú partnerov opakovane.`,
     category: "Risk Assessment",
   },
   {
@@ -640,7 +640,7 @@ Manuálne: prejsť každý zoznam zvlášť a hľadať podľa [IČO](/slovnik/ic
 
 - **Pay-per-report** — zaplatíte len za report, ktorý potrebujete (14 €/report), bez abonentu
 - **AI analýza** — okrem surových dát z registrov report obsahuje vyhodnotenie rizík a skóre
-- **25+ registrov naraz** — [ORSR](/slovnik/orsr), [RÚZ](/slovnik/ruz), [register úpadcov](/slovnik/register-upadcov), daňové a poisťovňové dlhy, RPVS, vestník, súdne rozhodnutia a ďalšie
+- **24+ registrov naraz** — [ORSR](/slovnik/orsr), [RÚZ](/slovnik/ruz), [register úpadcov](/slovnik/register-upadcov), daňové a poisťovňové dlhy, RPVS, vestník, súdne rozhodnutia a ďalšie
 - **PDF za minúty** — report pripravený do ~5–15 minút, doručený e-mailom
 
 ## Pre koho

@@ -32,13 +32,12 @@ class TestFromDict:
     def test_partial_dict_merges_with_defaults(self):
         f = AttachmentFilter.from_dict({"obchodny_register": False})
         assert f.config["obchodny_register"] is False
-        assert f.config["zivnostensky_register"] is True  # default
+        assert f.config["auditorska_sprava"] is False  # default
         assert f.config["uctovna_zavierka_a_poznámky"] is False  # default
 
     def test_full_dict_overrides_defaults(self):
         f = AttachmentFilter.from_dict({
             "obchodny_register": False,
-            "zivnostensky_register": False,
             "auditorska_sprava": False,
             "uctovna_zavierka_a_poznámky": True,
         })
@@ -103,11 +102,11 @@ class TestGetExcluded:
     def test_excluded_categories(self):
         f = AttachmentFilter.from_dict({
             "obchodny_register": False,
-            "zivnostensky_register": False,
+            "uctovna_zavierka_a_poznámky": False,
         })
         excluded = f.get_excluded_categories()
         assert "obchodny_register" in excluded
-        assert "zivnostensky_register" in excluded
+        assert "uctovna_zavierka_a_poznámky" in excluded
 
     def test_excluded_source_types(self):
         f = AttachmentFilter.from_dict({"obchodny_register": False})
@@ -127,7 +126,6 @@ class TestGetExcluded:
         """auditorska_sprava má prázdny zoznam source_types — vylúčenie nepridá žiadne source_types."""
         f = AttachmentFilter.from_dict({
             "obchodny_register": True,
-            "zivnostensky_register": True,
             "auditorska_sprava": False,
             "uctovna_zavierka_a_poznámky": True,
         })
@@ -165,8 +163,9 @@ class TestCategoryMap:
     def test_orsr_mapped(self):
         assert "ORSR" in ATTACHMENT_CATEGORY_MAP["obchodny_register"]
 
-    def test_zrsr_mapped(self):
-        assert "ZRSR" in ATTACHMENT_CATEGORY_MAP["zivnostensky_register"]
+    def test_zrsr_removed(self):
+        assert "zivnostensky_register" not in ATTACHMENT_CATEGORY_MAP
+        assert "zivnostensky_register" not in DEFAULT_ATTACHMENTS_CONFIG
 
     def test_register_uz_mapped(self):
         assert "REGISTER_UZ" in ATTACHMENT_CATEGORY_MAP["uctovna_zavierka_a_poznámky"]

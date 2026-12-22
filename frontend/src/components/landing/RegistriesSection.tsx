@@ -7,7 +7,7 @@ const REGISTRY_GROUPS_SK = [
   {
     icon: "🏢",
     categoryKey: "landing.regGroup1",
-    items: ["Obchodný register SR (ORSR)", "Živnostenský register (ŽRSR)", "Register právnických osôb (RPO)", "Register partnerov ver. sektora (RPVS)", "Obchodný vestník"],
+    items: ["Obchodný register SR (ORSR)", "Register právnických osôb (RPO)", "Register partnerov ver. sektora (RPVS)", "Obchodný vestník"],
   },
   {
     icon: "⚠️",
@@ -40,7 +40,7 @@ const REGISTRY_GROUPS_CZ = [
   {
     icon: "🏢",
     categoryKey: "landing.regGroup1",
-    items: ["Obchodní rejstřík SR (ORSR)", "Živnostenský rejstřík (ŽRSR)", "Registr právnických osob (RPO)", "Registr partnerů veř. sektoru (RPVS)", "Obchodní věstník"],
+    items: ["Obchodní rejstřík SR (ORSR)", "Registr právnických osob (RPO)", "Registr partnerů veř. sektoru (RPVS)", "Obchodní věstník"],
   },
   {
     icon: "⚠️",

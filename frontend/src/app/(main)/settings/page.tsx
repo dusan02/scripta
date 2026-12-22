@@ -19,14 +19,13 @@ export default function SettingsPage() {
   const [reportLanguage, setReportLanguage] = useState<string>("sk");
   const [attachmentsConfig, setAttachmentsConfig] = useState<Record<string, boolean>>({
     obchodny_register: true,
-    zivnostensky_register: true,
     auditorska_sprava: false,
     "uctovna_zavierka_a_poznámky": false,
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
-  const initialRef = useRef<Record<string, unknown>>({ orsrExtractType: "CURRENT", crzDateFrom: "", rozhodnutiaYearFrom: String(currentYear - 1), vestnikDateFrom: "", defaultSources: DEFAULT_SELECTED_SOURCES, reportLanguage: "sk", attachmentsConfig: { obchodny_register: true, zivnostensky_register: true, auditorska_sprava: false, "uctovna_zavierka_a_poznámky": false } });
+  const initialRef = useRef<Record<string, unknown>>({ orsrExtractType: "CURRENT", crzDateFrom: "", rozhodnutiaYearFrom: String(currentYear - 1), vestnikDateFrom: "", defaultSources: DEFAULT_SELECTED_SOURCES, reportLanguage: "sk", attachmentsConfig: { obchodny_register: true, auditorska_sprava: false, "uctovna_zavierka_a_poznámky": false } });
 
   const hasUnsavedChanges =
     orsrExtractType !== initialRef.current.orsrExtractType ||
@@ -61,20 +60,32 @@ export default function SettingsPage() {
           const parsedYear = new Date(data.rozhodnutiaDateFrom).getFullYear().toString();
           setRozhodnutiaYearFrom(parsedYear);
         }
+        let loadedSources = DEFAULT_SELECTED_SOURCES;
         if (data.defaultSources && Array.isArray(data.defaultSources) && data.defaultSources.length > 0) {
-          setDefaultSources(data.defaultSources);
+          const validSources = data.defaultSources.filter((id: string) =>
+            ENABLED_SOURCES.some((s) => s.id === id)
+          );
+          if (validSources.length > 0) {
+            loadedSources = validSources;
+            setDefaultSources(validSources);
+          }
         }
         if (data.reportLanguage) setReportLanguage(data.reportLanguage);
         if (data.vestnikDateFrom) setVestnikDateFrom(data.vestnikDateFrom);
-        const defaultAc = { obchodny_register: true, zivnostensky_register: true, auditorska_sprava: false, "uctovna_zavierka_a_poznámky": false };
-        const loadedAc = data.attachmentsConfig ? { ...defaultAc, ...data.attachmentsConfig } : defaultAc;
+        const defaultAc = { obchodny_register: true, auditorska_sprava: false, "uctovna_zavierka_a_poznámky": false };
+        const rawAc = data.attachmentsConfig && typeof data.attachmentsConfig === "object" ? data.attachmentsConfig : {};
+        const loadedAc = {
+          obchodny_register: typeof rawAc.obchodny_register === "boolean" ? rawAc.obchodny_register : defaultAc.obchodny_register,
+          auditorska_sprava: typeof rawAc.auditorska_sprava === "boolean" ? rawAc.auditorska_sprava : defaultAc.auditorska_sprava,
+          "uctovna_zavierka_a_poznámky": typeof rawAc["uctovna_zavierka_a_poznámky"] === "boolean" ? rawAc["uctovna_zavierka_a_poznámky"] : defaultAc["uctovna_zavierka_a_poznámky"],
+        };
         setAttachmentsConfig(loadedAc);
         initialRef.current = {
           orsrExtractType: data.orsrExtractType || "CURRENT",
           crzDateFrom: data.crzDateFrom || "",
           rozhodnutiaYearFrom: data.rozhodnutiaDateFrom ? new Date(data.rozhodnutiaDateFrom).getFullYear().toString() : String(currentYear - 1),
           vestnikDateFrom: data.vestnikDateFrom || "",
-          defaultSources: data.defaultSources?.length > 0 ? data.defaultSources : DEFAULT_SELECTED_SOURCES,
+          defaultSources: loadedSources,
           reportLanguage: data.reportLanguage || "sk",
           attachmentsConfig: loadedAc,
         };
@@ -385,7 +396,6 @@ export default function SettingsPage() {
           <div className="flex flex-col gap-2">
             {[
               { key: "obchodny_register", label: t("settings.attObchodny"), desc: t("settings.attObchodnyDesc") },
-              { key: "zivnostensky_register", label: t("settings.attZivnostensky"), desc: t("settings.attZivnostenskyDesc") },
               { key: "auditorska_sprava", label: t("settings.attAuditorska"), desc: t("settings.attAuditorskaDesc"), warning: true },
               { key: "uctovna_zavierka_a_poznámky", label: t("settings.attUctovna"), desc: t("settings.attUctovnaDesc"), warning: true },
             ].map((item) => (

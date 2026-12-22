@@ -9,7 +9,6 @@ from playwright.async_api import Browser
 
 from .base import BaseScraper
 from .orsr import OrsrScraper
-from .zrsr import ZrsrScraper
 from .rpo import RpoScraper
 from .obchodny_vestnik import ObchodnyVestnikXmlScraper
 from .insolvency import InsolvencyScraper
@@ -57,10 +56,12 @@ _API_SOURCE_TYPES = {
 
 logger = logging.getLogger(__name__)
 
+# Deaktivované zdroje — preskočia sa bezpečne aj keby prišli zo staršej úlohy alebo nastavení
+_DISABLED_SOURCE_TYPES = {"ZRSR"}
+
 # Registrácia scraperov podľa SourceType.
 _SCRAPER_REGISTRY: Dict[str, Type[BaseScraper]] = {
     "ORSR": OrsrScraper,
-    "ZRSR": ZrsrScraper,
     "RPO": RpoScraper,
     "OBCHODNY_VESTNIK": ObchodnyVestnikXmlScraper,
     "INSOLVENCY": InsolvencyScraper,
@@ -117,7 +118,6 @@ _SCRAPER_TIMEOUTS: Dict[str, int] = {
     "ROZHODNUTIA": 45,
     # Rýchle browser scrapery
     "ORSR": 60,
-    "ZRSR": 120,
     "INSOLVENCY": 90,
     "RPVS": 120,
     "UVO": 90,
@@ -183,11 +183,17 @@ async def run_scrapers(
     Používa sa pre live-check, kde user čaká v UI — kratšie timeouty než report
     mode (150-180s) znamenajú rýchlejšie UNAVAILABLE namiesto dlhého čakania."""
 
+    # Odfiltruj deaktivované zdroje (napr. ZRSR), aby staré nastavenia alebo retry úlohy nezhodili batch
+    skipped_disabled = [s for s in sources if s in _DISABLED_SOURCE_TYPES]
+    if skipped_disabled:
+        logger.info(f"[Registry] Preskakujem deaktivované zdroje: {skipped_disabled}")
+        sources = [s for s in sources if s not in _DISABLED_SOURCE_TYPES]
+
     # Semafóry vytvárame tu (nie na module úrovni), aby sa naviazali na aktuálny event loop.
     # FS semaphore 2 — FS scrapery zdieľajú rovnaký server, 2 súbežné minimalizujú rate-limiting/timeouty.
     fs_semaphore = asyncio.Semaphore(2)
     # Všetky browser scrapery — default 3 sloty zabraňujú CPU/RAM zahlteniu browserless na 2 vCPU VPS
-    # (predtým 8 slotov spôsobovalo hromadné 90s timeouty na ZRSR, RPVS, CRZ).
+    # (predtým 8 slotov spôsobovalo hromadné 90s timeouty na RPVS, CRZ).
     concurrency_limit = max_concurrency or 3
     global_semaphore = asyncio.Semaphore(concurrency_limit)
 

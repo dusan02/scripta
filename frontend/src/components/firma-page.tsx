@@ -22,7 +22,7 @@ import { CompanyPersons } from "@/components/company-persons";
 import { BusinessActivitySection, SigningAuthoritySection } from "@/components/company-business-activity";
 import { RiskSignals } from "@/components/risk-signals";
 import { DataSourcesSection } from "@/components/data-sources";
-import { ReportCTA, CompanyFAQ, InlineReportCTA } from "@/components/report-cta";
+import { ReportCTA, CompanyFAQ } from "@/components/report-cta";
 import { parseCompanySlug } from "@/lib/slug";
 import { fmtEUR, num } from "@/lib/format";
 import { calcTrend } from "@/lib/trend";
@@ -385,10 +385,6 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
               );
             })()}
           </div>
-
-          {stmts.length > 0 && (
-            <InlineReportCTA ico={company.ico} name={name} lang={lang} />
-          )}
         </div>
 
         {/* ── KPI CARDS — reordered: Tržby, Zisk, Vlastné imanie, Aktíva ── */}

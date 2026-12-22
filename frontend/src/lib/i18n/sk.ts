@@ -35,7 +35,7 @@ const sk: Dict = {
   "home.overenieSubjektu": "Overenie subjektu",
   "home.zadajteIco": "Zadajte IČO spoločnosti a my ju preveríme vo všetkých dostupných registroch",
   "home.welcomeTitle": "Vitajte vo Verifa! Máte 1 kredit na overenie firmy.",
-  "home.welcomeDesc": "Zadajte IČO spoločnosti do vyhľadávacieho poľa — skontrolujeme ju v 25+ registroch a pripravíme Business Risk Report.",
+  "home.welcomeDesc": "Zadajte IČO spoločnosti do vyhľadávacieho poľa — skontrolujeme ju v 24+ registroch a pripravíme Business Risk Report.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Zadajte IČO...",
@@ -202,7 +202,7 @@ const sk: Dict = {
   "firma.sidlo": "Sídlo",
   "firma.zalozena": "Založená",
   "firma.predmetCinnosti": "Predmet činnosti",
-  "company.desc": "{name} (IČO: {ico}) je slovenská spoločnosť{city}{legalForm}{established}{nace}. Verifa.sk poskytuje automatizovaný due diligence report z 26+ verejných registrov SR — ORSR, RÚZ, insolvenčný register, register exekúcií, RPVS a ďalšie.",
+  "company.desc": "{name} (IČO: {ico}) je slovenská spoločnosť{city}{legalForm}{established}{nace}. Verifa.sk poskytuje automatizovaný due diligence report z 25+ verejných registrov SR — ORSR, RÚZ, insolvenčný register, register exekúcií, RPVS a ďalšie.",
   "company.descLegalForm": " v právnej forme {legalForm}",
   "company.descCity": " so sídlom v {city}",
   "company.descEstablished": ", založená v roku {year}",
@@ -214,7 +214,13 @@ const sk: Dict = {
 
   // ── Report CTA ──
   "firma.ctaTrust": "Dáta z verejných registrov SR · finančné výkazy · právne údaje · firemné udalosti",
-  "firma.ctaTrust2": "Prvý report zadarmo · bez platobnej karty",
+  "firma.ctaTrust2": "Po registrácii · bez platobnej karty",
+  "firma.ctaFreeTitle": "1. report zadarmo",
+  "firma.ctaFreeButton": "Získať 1. report zadarmo →",
+  "firma.ctaPaidAlt": "Alebo kúpiť bez registrácie ({price}) →",
+  "firma.ctaButtonLoggedIn": "Vygenerovať PDF report →",
+  "firma.ctaLoggedInNote": "Preverenie sa spustí priamo vo vašom účte",
+  "firma.ctaTrustIntl": "Jednorazová platba · bez predplatného · faktúra s DPH",
 
   // ── FAQ ──
   "firma.faqTitle": "Často hľadané informácie",
@@ -254,7 +260,7 @@ const sk: Dict = {
   "firma.ctaHeadline": "Preverte firmu {name}",
   "firma.ctaSubheadline": "Finančné výkazy sú iba začiatok. Kompletný Verifa report automaticky preverí firmu vo všetkých verejných registroch a vyhodnotí riziká.",
   "firma.ctaButton": "Preveriť túto firmu →",
-  "firma.ctaBenefit1": "26+ verejných registrov SR",
+  "firma.ctaBenefit1": "25+ verejných registrov SR",
   "firma.ctaBenefit2": "Nedoplatky, exekúcie, insolvencia",
   "firma.ctaBenefit3": "Vlastnícka štruktúra a RPVS",
   "firma.ctaBenefit4": "Finančné red flags a AI analýza",
@@ -449,7 +455,7 @@ const sk: Dict = {
   "pricing.potrebujeteViac": "Potrebujete viac reportov? Kontaktujte nás na",
   "pricing.coObsahuje": "Čo obsahuje každý report?",
   // ── Report includes ──
-  "pricing.inc30Registre": "Kontrola 25+ verejných registrov (ORSR, RÚZ, RPVS, vestník)",
+  "pricing.inc30Registre": "Kontrola 24+ verejných registrov (ORSR, RÚZ, RPVS, vestník)",
   "pricing.incAiFinancna": "Finančná analýza — súvaha, VZS, cashflow, trendy",
   "pricing.incAltman": "Altman Z-Score a Piotroski F-Score",
   "pricing.incBeneish": "Beneish M-Score — detekcia manipulácie účtov",
@@ -477,7 +483,7 @@ const sk: Dict = {
   "pricing.firmaSubtitle": "Pre firmy s pravidelným risk reportom",
   "pricing.korporatSubtitle": "Pre profesionálov a väčšie tímy",
   // ── Feature keys ──
-  "pricing.feat30Registre": "Pokrytie 25 verejných a súkromných registrov",
+  "pricing.feat30Registre": "Pokrytie 24+ verejných registrov SR",
   "pricing.featAnalyzaFinancnychVykazov": "Analýza súvahy, výkazu ziskov a strát a cashflow",
   "pricing.featRizikoveUpozornenia": "Rizikové upozornenia",
   "pricing.featInsolvencne": "Insolvenčné registre",
@@ -917,7 +923,7 @@ const sk: Dict = {
   "home.badge": "Business Risk Report do 10-15 minút",
   "home.heroTitle1": "Preverenie firmy",
   "home.heroTitle2": "jedným reportom",
-  "home.heroSubtitle": "Overenie firmy za minúty — zadajte IČO a dostanete PDF report z obchodného registra SR a 25+ registrov: dlhy, insolvencia, finančná analýza a Verifa Score.",
+  "home.heroSubtitle": "Overenie firmy za minúty — zadajte IČO a dostanete PDF report z obchodného registra SR a 24+ registrov: dlhy, insolvencia, finančná analýza a Verifa Score.",
   "home.heroCtaRegister": "Vyskúšať zadarmo → 1 report zdarma bez karty",
   "home.heroHintGuest": "Bez záväzkov · Pri registrácii dostanete kredit na overenie 1 firmy",
   "home.trustGdpr": "GDPR compliant",
@@ -936,7 +942,7 @@ const sk: Dict = {
   "home.roiPerReport": "na jednu firmu",
   "home.roiRegistre": "Registre naraz",
   "home.roiRegistreManual": "Manuálne po jednom",
-  "home.roiRegistreVerifa": "25+ naraz",
+  "home.roiRegistreVerifa": "24+ naraz",
   "home.roiAnalysis": "Finančná analýza",
   "home.roiAnalysisManual": "Hodiny nad výkazmi",
   "home.roiAnalysisVerifa": "Automatizovaná analýza + grafy + posudky",
@@ -1003,7 +1009,7 @@ const sk: Dict = {
   // ── Landing page: Features ──
   "home.featuresTitle": "Čo správa obsahuje",
   "home.featuresSubtitle": "Konkrétne overenia a výstupy v jednom dokumente.",
-  "home.feature1Title": "Dáta z 25+ registrov v jednom PDF",
+  "home.feature1Title": "Dáta z 24+ registrov v jednom PDF",
   "home.feature1Desc": "ORSR, Register ÚZ, Obchodný vestník, insolvenčný register, RPVS, Finančná správa, Sociálna poisťovňa, zdravotné poisťovne, CRZ, ÚVO a ďalšie — všetko na jednom mieste.",
   "home.feature2Title": "Automatizovaná finančná analýza",
   "home.feature2Desc": "5-ročná história z účtovných závierok, Altman Z-Score, Piotroski F-Score, ukazovatele likvidity a zadlženosti, identifikácia rizikových vzorcov a schránkových firiem.",
@@ -1023,7 +1029,7 @@ const sk: Dict = {
   "home.navRegistries": "Registre",
   "home.registriesTitle": "Pokryté registre",
   "home.registriesSubtitle": "Obchodný register SR, RÚZ, insolvenčný a daňové registre — všetky zdroje v jednom reporte, zoskupené podľa oblasti.",
-  "home.registriesShow": "Pozrite si zoznam všetkých 25+ prehľadávaných registrov",
+  "home.registriesShow": "Pozrite si zoznam všetkých 24+ prehľadávaných registrov",
   "home.registriesHide": "Skryť zoznam registrov",
 
   // ── Landing page: Target groups ──
@@ -1031,7 +1037,7 @@ const sk: Dict = {
   "home.target1Title": "Pre firmy a obchodníkov",
   "home.target1Desc": "Previerka obchodných partnerov, dodávateľov a protistrán pred uzavretím zmlúv, fúziou alebo nadobudnutím podielov.",
   "home.target2Title": "Pre právnikov a účtovníkov",
-  "home.target2Desc": "Business Risk Report pre klientov — finančné, právne a forenzné riziko z 25+ registrov v jednom PDF.",
+  "home.target2Desc": "Business Risk Report pre klientov — finančné, právne a forenzné riziko z 24+ registrov v jednom PDF.",
   "home.target3Title": "Pre investorov a finančný sektor",
   "home.target3Desc": "Hĺbková analýza bonity, indikátory rizika úpadku a rizikový profil pred investíciou, úverom alebo poistnou zmluvou.",
 

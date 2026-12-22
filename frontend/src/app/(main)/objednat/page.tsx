@@ -20,13 +20,13 @@ const GUEST_PLANS_SK: PlanOption[] = [
 ];
 
 const GUEST_PLANS_EN: PlanOption[] = [
-  { id: "intl1", label: "Standard Report (1 PDF)", price: "€29", description: "28 official SK registries, 5-year financials & English AI Verdict" },
+  { id: "intl1", label: "Standard Report (1 PDF)", price: "€29", description: "27 official SK registries, 5-year financials & English AI Verdict" },
   { id: "intl_expert1", label: "Expert Report (1 PDF)", price: "€49", description: "Deep forensic audit, ownership network risks & priority processing" },
   { id: "intl6", label: "Pack of 6 Reports", price: "€149", description: "€24.83 / report — remaining 5 credits stay on your account" },
 ];
 
 const GUEST_PLANS_DE: PlanOption[] = [
-  { id: "intl1", label: "Standard-Bericht (1 PDF)", price: "29 €", description: "28 amtliche SK-Register, 5-Jahres-Bilanzen & deutsches Prüfurteil" },
+  { id: "intl1", label: "Standard-Bericht (1 PDF)", price: "29 €", description: "27 amtliche SK-Register, 5-Jahres-Bilanzen & deutsches Prüfurteil" },
   { id: "intl_expert1", label: "Experten-Bericht (1 PDF)", price: "49 €", description: "Forensische Tiefenprüfung, Eigentümernetzwerk & Priorität" },
   { id: "intl6", label: "6er-Paket Berichte", price: "149 €", description: "24,83 € / Bericht — 5 verbleibende Credits im Konto" },
 ];
@@ -231,9 +231,29 @@ function ObjednatForm() {
       <h1 className="text-2xl font-bold tracking-tight mb-2" style={{ color: "var(--text)" }}>
         {copy.title}
       </h1>
-      <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>
+      <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
         {copy.subtitle}
       </p>
+
+      {!isIntl && (
+        <div
+          className="rounded-xl px-3.5 py-2.5 mb-5 text-xs flex flex-wrap items-center justify-between gap-2"
+          style={{
+            background: "var(--accent-light)",
+            border: "1px solid var(--accent-border)",
+            color: "var(--text-secondary)",
+          }}
+        >
+          <span>Nový používateľ? Prvý report máte zadarmo po registrácii.</span>
+          <Link
+            href={ico ? `/register?ico=${ico}` : "/register"}
+            className="font-bold hover:underline whitespace-nowrap"
+            style={{ color: "var(--accent)" }}
+          >
+            Získať zadarmo →
+          </Link>
+        </div>
+      )}
 
       <form onSubmit={submit} className="space-y-4">
         <div>
@@ -349,7 +369,7 @@ function ObjednatForm() {
         </Link>
         <span style={{ color: "var(--border)" }}> · </span>
         <Link
-          href="/register"
+          href={ico ? `/register?ico=${ico}` : "/register"}
           className="font-medium hover:underline"
           style={{ color: "var(--accent)" }}
         >

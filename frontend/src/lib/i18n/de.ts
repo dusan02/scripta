@@ -35,7 +35,7 @@ const de: Dict = {
   "home.overenieSubjektu": "Unternehmensprüfung",
   "home.zadajteIco": "Geben Sie die USt-IdNr. eines Unternehmens ein und wir prüfen sie in allen verfügbaren Registern",
   "home.welcomeTitle": "Willkommen bei Verifa! Sie haben 1 Guthaben zur Unternehmensprüfung.",
-  "home.welcomeDesc": "Geben Sie die IČO des Unternehmens in das Suchfeld ein — wir prüfen es in 25+ Registern und erstellen einen Business Risk Report.",
+  "home.welcomeDesc": "Geben Sie die IČO des Unternehmens in das Suchfeld ein — wir prüfen es in 24+ Registern und erstellen einen Business Risk Report.",
 
   // ── ReportForm ──
   "form.zadajteIco": "USt-IdNr. eingeben...",
@@ -202,7 +202,7 @@ const de: Dict = {
   "firma.sidlo": "Sitz",
   "firma.zalozena": "Gegründet",
   "firma.predmetCinnosti": "Geschäftstätigkeit",
-  "company.desc": "{name} (IČO: {ico}) ist ein slowakisches Unternehmen{city}{legalForm}{established}{nace}. Verifa.sk bietet einen automatisierten Due-Diligence-Bericht aus 26+ öffentlichen slowakischen Registern — ORSR, RÚZ, Insolvenzregister, Vollstreckungsregister, RPVS und weitere.",
+  "company.desc": "{name} (IČO: {ico}) ist ein slowakisches Unternehmen{city}{legalForm}{established}{nace}. Verifa.sk bietet einen automatisierten Due-Diligence-Bericht aus 25+ öffentlichen slowakischen Registern — ORSR, RÚZ, Insolvenzregister, Vollstreckungsregister, RPVS und weitere.",
   "company.descLegalForm": " in der Rechtsform {legalForm}",
   "company.descCity": " mit Sitz in {city}",
   "company.descEstablished": ", gegründet {year}",
@@ -214,7 +214,13 @@ const de: Dict = {
 
   // ── Report CTA ──
   "firma.ctaTrust": "Daten aus öffentlichen slowakischen Registern · Jahresabschlüsse · Rechtsdaten · Unternehmensereignisse",
-  "firma.ctaTrust2": "Erster Bericht kostenlos · keine Kreditkarte erforderlich",
+  "firma.ctaTrust2": "Bei Registrierung · keine Kreditkarte erforderlich",
+  "firma.ctaFreeTitle": "1. Bericht kostenlos",
+  "firma.ctaFreeButton": "1. Bericht kostenlos sichern →",
+  "firma.ctaPaidAlt": "Oder ohne Registrierung bestellen ({price}) →",
+  "firma.ctaButtonLoggedIn": "PDF-Bericht erstellen →",
+  "firma.ctaLoggedInNote": "Startet direkt in Ihrem Verifa-Konto",
+  "firma.ctaTrustIntl": "Einmalzahlung · kein Abo · EU-MwSt.-Rechnung",
 
   // ── FAQ ──
   "firma.faqTitle": "Häufig gestellte Fragen",
@@ -254,7 +260,7 @@ const de: Dict = {
   "firma.ctaHeadline": "Unternehmen {name} prüfen",
   "firma.ctaSubheadline": "Finanzberichte sind erst der Anfang. Der vollständige Verifa-Bericht prüft das Unternehmen automatisch in allen öffentlichen Registern und bewertet Risiken.",
   "firma.ctaButton": "Dieses Unternehmen prüfen →",
-  "firma.ctaBenefit1": "26+ öffentliche Register der SR",
+  "firma.ctaBenefit1": "25+ öffentliche Register der SR",
   "firma.ctaBenefit2": "Rückstände, Zwangsvollstreckungen, Insolvenz",
   "firma.ctaBenefit3": "Eigentümerstruktur und RPVS",
   "firma.ctaBenefit4": "Finanzielle Red Flags und KI-Analyse",
@@ -449,7 +455,7 @@ const de: Dict = {
   "pricing.potrebujeteViac": "Brauchen Sie mehr Berichte? Kontaktieren Sie uns unter",
   "pricing.coObsahuje": "Was enthält jeder Bericht?",
   // ── Report includes ──
-  "pricing.inc30Registre": "Prüfung von 25+ öffentlichen Registern (ORSR, RÚZ, RPVS, Handelsregister)",
+  "pricing.inc30Registre": "Prüfung von 24+ öffentlichen Registern (ORSR, RÚZ, RPVS, Handelsregister)",
   "pricing.incAiFinancna": "Finanzanalyse — Bilanz, GuV, Cashflow, Trends",
   "pricing.incAltman": "Altman Z-Score und Piotroski F-Score",
   "pricing.incBeneish": "Beneish M-Score — Erkennung von Buchmanipulation",
@@ -477,7 +483,7 @@ const de: Dict = {
   "pricing.firmaSubtitle": "Für Unternehmen mit regelmäßigem Risk Reporting",
   "pricing.korporatSubtitle": "Für Profis und größere Teams",
   // ── Feature keys ──
-  "pricing.feat30Registre": "25+ öffentliche Register",
+  "pricing.feat30Registre": "24+ öffentliche Register",
   "pricing.featAnalyzaFinancnychVykazov": "Analyse von Bilanz, GuV und Cashflow",
   "pricing.featRizikoveUpozornenia": "Risikowarnungen",
   "pricing.featInsolvencne": "Insolvenzregister",
@@ -917,7 +923,7 @@ const de: Dict = {
   "home.badge": "Business Risk Report in 10-15 Minuten",
   "home.heroTitle1": "Unternehmensprüfung",
   "home.heroTitle2": "in einem Bericht",
-  "home.heroSubtitle": "Verifizieren Sie ein slowakisches Unternehmen in Minuten — Firmen-ID eingeben und PDF-Bericht aus dem Handelsregister und 25+ Registern erhalten: Schulden, Insolvenz, Finanzanalyse und Verifa Score.",
+  "home.heroSubtitle": "Verifizieren Sie ein slowakisches Unternehmen in Minuten — Firmen-ID eingeben und PDF-Bericht aus dem Handelsregister und 24+ Registern erhalten: Schulden, Insolvenz, Finanzanalyse und Verifa Score.",
   "home.heroCtaRegister": "Registrieren und kostenlos prüfen →",
   "home.heroHintGuest": "Ohne Verpflichtung · Bei Registrierung erhalten Sie ein Guthaben zur Prüfung von 1 Firma",
   "home.trustGdpr": "DSGVO-konform",
@@ -936,7 +942,7 @@ const de: Dict = {
   "home.roiPerReport": "pro Unternehmen",
   "home.roiRegistre": "Register gleichzeitig",
   "home.roiRegistreManual": "Manuell einzeln",
-  "home.roiRegistreVerifa": "25+ gleichzeitig",
+  "home.roiRegistreVerifa": "24+ gleichzeitig",
   "home.roiAnalysis": "Finanzanalyse",
   "home.roiAnalysisManual": "Stunden über Abschlüssen",
   "home.roiAnalysisVerifa": "Automatisierte Analyse + Diagramme + Bewertungen",
@@ -1003,7 +1009,7 @@ const de: Dict = {
   // ── Landing page: Features ──
   "home.featuresTitle": "Was der Bericht enthält",
   "home.featuresSubtitle": "Konkrete Prüfungen und Ergebnisse in einem Dokument.",
-  "home.feature1Title": "Daten aus 25+ Registern in einem PDF",
+  "home.feature1Title": "Daten aus 24+ Registern in einem PDF",
   "home.feature1Desc": "ORSR, Register ÚZ, Handelsregister, Insolvenzregister, RPVS, Finanzverwaltung, Sozialversicherung, Krankenkassen, CRZ, UVO und mehr — alles an einem Ort.",
   "home.feature2Title": "Automatisierte Finanzanalyse",
   "home.feature2Desc": "5-jährige Historie aus Jahresabschlüssen, Altman Z-Score, Piotroski F-Score, Liquiditäts- und Verschuldungskennzahlen, Erkennung von Risikomustern und Briefkastenfirmen.",
@@ -1023,7 +1029,7 @@ const de: Dict = {
   "home.navRegistries": "Register",
   "home.registriesTitle": "Abgedeckte Register",
   "home.registriesSubtitle": "Handelsregister, Jahresabschlussregister (RÚZ), Insolvenz- und Steuerregister — alle Quellen in einem Bericht, nach Bereich gruppiert.",
-  "home.registriesShow": "Vollständige Liste der 25+ durchsuchten Register anzeigen",
+  "home.registriesShow": "Vollständige Liste der 24+ durchsuchten Register anzeigen",
   "home.registriesHide": "Registerliste ausblenden",
 
   // ── Landing page: Target groups ──
@@ -1031,7 +1037,7 @@ const de: Dict = {
   "home.target1Title": "Für Unternehmen und Händler",
   "home.target1Desc": "Überprüfung von Geschäftspartnern, Lieferanten und Vertragsparteien vor Vertragsabschluss, Fusion oder Anteilsübernahme.",
   "home.target2Title": "Für Anwälte und Steuerberater",
-  "home.target2Desc": "Business Risk Report für Mandanten — finanzielle, rechtliche und forensische Risiken aus 25+ Registern in einem PDF.",
+  "home.target2Desc": "Business Risk Report für Mandanten — finanzielle, rechtliche und forensische Risiken aus 24+ Registern in einem PDF.",
   "home.target3Title": "Für Investoren und den Finanzsektor",
   "home.target3Desc": "Tiefgehende Bonitätsanalyse, Konkursvorhersage und Risikoprofil vor Investition, Kredit oder Versicherungsvertrag.",
 

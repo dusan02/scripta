@@ -79,7 +79,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         heading: "5. Zdroje údajov o firmách",
         body: (
           <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-            Údaje o preverovaných firmách sú získavané výhradne z verejne dostupných štátnych registrov Slovenskej republiky (ORSR, ŽRSR, Register úpadcov, RPVS, RÚZ, register DPH a ďalšie). Tieto údaje sú verejné a sprístupnené v zmysle príslušných zákonov SR. Verifa.sk nezbiera osobné údaje z neverejných alebo súkromných zdrojov.
+            Údaje o preverovaných firmách sú získavané výhradne z verejne dostupných štátnych registrov Slovenskej republiky (ORSR, Register úpadcov, RPVS, RÚZ, register DPH a ďalšie). Tieto údaje sú verejné a sprístupnené v zmysle príslušných zákonov SR. Verifa.sk nezbiera osobné údaje z neverejných alebo súkromných zdrojov.
           </p>
         ),
       },
@@ -267,7 +267,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         heading: "5. Sources of Company Data",
         body: (
           <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-            Data on verified companies is obtained exclusively from publicly available state registers of the Slovak Republic (ORSR, ŽRSR, Register of Insolvencies, RPVS, RÚZ, VAT register, and others). This data is public and made available in accordance with the relevant laws of the Slovak Republic. Verifa.sk does not collect personal data from non-public or private sources.
+            Data on verified companies is obtained exclusively from publicly available state registers of the Slovak Republic (ORSR, Register of Insolvencies, RPVS, RÚZ, VAT register, and others). This data is public and made available in accordance with the relevant laws of the Slovak Republic. Verifa.sk does not collect personal data from non-public or private sources.
           </p>
         ),
       },
@@ -455,7 +455,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         heading: "5. Quellen der Unternehmensdaten",
         body: (
           <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-            Daten zu überprüften Unternehmen werden ausschließlich aus öffentlich zugänglichen staatlichen Registern der Slowakischen Republik (ORSR, ŽRSR, Insolvenzregister, RPVS, RÚZ, Umsatzsteuerregister und andere) bezogen. Diese Daten sind öffentlich und werden gemäß den entsprechenden Gesetzen der Slowakischen Republik zugänglich gemacht. Verifa.sk sammelt keine personenbezogenen Daten aus nicht-öffentlichen oder privaten Quellen.
+            Daten zu überprüften Unternehmen werden ausschließlich aus öffentlich zugänglichen staatlichen Registern der Slowakischen Republik (ORSR, Insolvenzregister, RPVS, RÚZ, Umsatzsteuerregister und andere) bezogen. Diese Daten sind öffentlich und werden gemäß den entsprechenden Gesetzen der Slowakischen Republik zugänglich gemacht. Verifa.sk sammelt keine personenbezogenen Daten aus nicht-öffentlichen oder privaten Quellen.
           </p>
         ),
       },
@@ -643,7 +643,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         heading: "5. Zdroje údajů o firmách",
         body: (
           <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-            Údaje o ověřovaných firmách jsou získávány výhradně z veřejně dostupných státních registrů Slovenské republiky (ORSR, ŽRSR, Registr úpadců, RPVS, RÚZ, registr DPH a další). Tyto údaje jsou veřejné a zpřístupněné v souladu s příslušnými zákony SR. Verifa.sk neshromažďuje osobní údaje z neveřejných nebo soukromých zdrojů.
+            Údaje o ověřovaných firmách jsou získávány výhradně z veřejně dostupných státních registrů Slovenské republiky (ORSR, Registr úpadců, RPVS, RÚZ, registr DPH a další). Tyto údaje jsou veřejné a zpřístupněné v souladu s příslušnými zákony SR. Verifa.sk neshromažďuje osobní údaje z neveřejných nebo soukromých zdrojů.
           </p>
         ),
       },
@@ -831,7 +831,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         heading: "5. A cégre vonatkozó adatok forrásai",
         body: (
           <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-            Az ellenőrzött cégekre vonatkozó adatok kizárólag a Szlovák Köztársaság nyilvánosan hozzáférhető állami nyilvántartásaiból (ORSR, ŽRSR, Csődnyilvántartás, RPVS, RÚZ, áfaregiszter és mások) származnak. Ezek az adatok nyilvánosak és a Szlovák Köztársaság vonatkozó törvényei értelmében hozzáférhetők. A Verifa.sk nem gyűjt személyes adatokat nem nyilvános vagy magánforrásokból.
+            Az ellenőrzött cégekre vonatkozó adatok kizárólag a Szlovák Köztársaság nyilvánosan hozzáférhető állami nyilvántartásaiból (ORSR, Csődnyilvántartás, RPVS, RÚZ, áfaregiszter és mások) származnak. Ezek az adatok nyilvánosak és a Szlovák Köztársaság vonatkozó törvényei értelmében hozzáférhetők. A Verifa.sk nem gyűjt személyes adatokat nem nyilvános vagy magánforrásokból.
           </p>
         ),
       },
@@ -1019,7 +1019,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         heading: "5. Źródła danych o firmach",
         body: (
           <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-            Dane o weryfikowanych firmach są pozyskiwane wyłącznie z publicznie dostępnych rejestrów państwowych Republiki Słowackiej (ORSR, ŽRSR, Rejestr Upadłości, RPVS, RÚZ, rejestr VAT i inne). Dane te są publiczne i udostępniane zgodnie z odpowiednimi ustawami Republiki Słowackiej. Verifa.sk nie zbiera danych osobowych ze źródeł niepublicznych lub prywatnych.
+            Dane o weryfikowanych firmach są pozyskiwane wyłącznie z publicznie dostępnych rejestrów państwowych Republiki Słowackiej (ORSR, Rejestr Upadłości, RPVS, RÚZ, rejestr VAT i inne). Dane te są publiczne i udostępniane zgodnie z odpowiednimi ustawami Republiki Słowackiej. Verifa.sk nie zbiera danych osobowych ze źródeł niepublicznych lub prywatnych.
           </p>
         ),
       },

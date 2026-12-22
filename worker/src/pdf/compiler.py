@@ -362,7 +362,7 @@ class PdfCompiler:
                 "/Title": f"Verifa.sk — Due Diligence Report — {identifier}",
                 "/Author": "Verifa.sk",
                 "/Subject": "Due Diligence Report — automatizovaný výpis zo štátnych registrov SR",
-                "/Keywords": "due diligence, verifa, report, ORSR, ZRSR, insolvencia, exekúcie, RPVS",
+                "/Keywords": "due diligence, verifa, report, ORSR, RPO, insolvencia, exekúcie, RPVS",
                 "/Producer": "Verifa.sk PDF Worker",
                 "/Creator": "Verifa.sk (https://verifa.sk)",
                 "/CreationDate": generated_at.strftime("D:%Y%m%d%H%M%S+00'00'"),

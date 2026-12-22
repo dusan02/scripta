@@ -563,15 +563,22 @@ async def process_company(
     await update_ai_status(report_request_id, "ai.downloading", _remaining_eta(_t_start, pipeline_baseline))
         
     # 1. Stiahnutie z RÚZ (IFRS a VS) — preskočí ak scraper už stiahol súbory
+    _ruz_sentinel: Optional[str] = None
     if ruz_files:
         logger.info(f"[PIPELINE] RÚZ: použijem {len(ruz_files)} súborov zo scraper fázy (bez duplicitného downloadu)")
         downloaded_files = [f for f in ruz_files if os.path.exists(f)]
     else:
         with PhaseTimer("RÚZ download"):
             downloaded_files = await download_ifrs_reports(ico, max_years=_cfg.ruz_max_years, output_dir=f"assets/{ico}")
+        if downloaded_files and len(downloaded_files) == 1 and downloaded_files[0].startswith("__"):
+            _ruz_sentinel = downloaded_files[0]
+            downloaded_files = []
 
     if not downloaded_files:
-        logger.error(f"[PIPELINE] CRITICAL: Žiadne finančné výkazy z RÚZ pre IČO {ico} — report bude bez finančnej analýzy!")
+        if _ruz_sentinel in ("__ENTITY_NOT_FOUND__", "__NO_STATEMENTS__", "__DATA_NOT_PUBLIC__"):
+            logger.info(f"[PIPELINE] RÚZ pre IČO {ico}: bez finančných výkazov ({_ruz_sentinel}) — pokračujem bez finančnej analýzy")
+        else:
+            logger.error(f"[PIPELINE] CRITICAL: Žiadne finančné výkazy z RÚZ pre IČO {ico} — report bude bez finančnej analýzy!")
     
     await update_ai_status(report_request_id, "ai.analyzing_statements", _remaining_eta(_t_start, pipeline_baseline))
     await update_ai_status(report_request_id, "ai.extracting_financials", _remaining_eta(_t_start, pipeline_baseline))

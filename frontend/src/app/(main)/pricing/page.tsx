@@ -8,9 +8,9 @@ import { PRICING_PLANS, REPORT_INCLUDES_KEYS } from "@/lib/pricing-plans";
 
 const FEATURE_TOOLTIPS: Record<string, { sk: string; en: string; de: string }> = {
   registre: {
-    sk: "ORSR, ZRSR, RPO, RPVS a ďalšie štátne registre",
-    en: "ORSR, ZRSR, RPO, RPVS and other state registries",
-    de: "ORSR, ZRSR, RPO, RPVS und weitere staatliche Register",
+    sk: "ORSR, RPO, RPVS a ďalšie štátne registre",
+    en: "ORSR, RPO, RPVS and other state registries",
+    de: "ORSR, RPO, RPVS und weitere staatliche Register",
   },
   insolventny: {
     sk: "Register úpadcov a Centrálny register exekúcií",

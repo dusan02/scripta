@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Logo from "@/components/Logo";
 import Link from "next/link";
 import { trackSignup } from "@/lib/analytics";
@@ -12,10 +13,18 @@ import PasswordInput from "@/components/auth/PasswordInput";
 import OAuthButtons from "@/components/auth/OAuthButtons";
 import Spinner from "@/components/auth/Spinner";
 
-export default function RegisterPage() {
+function RegisterForm() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const t = useT();
+  const searchParams = useSearchParams();
+  const rawIco = (searchParams.get("ico") || "").replace(/\D/g, "").slice(0, 8);
+  const prefilledIco = rawIco.length === 8 ? rawIco : "";
+  const dashboardCallback = prefilledIco ? `/dashboard?ico=${prefilledIco}` : "/dashboard";
+  const loginHref = prefilledIco
+    ? `/login?callbackUrl=${encodeURIComponent(dashboardCallback)}`
+    : "/login";
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -59,6 +68,16 @@ export default function RegisterPage() {
         return;
       }
 
+      if (prefilledIco) {
+        try {
+          localStorage.setItem(
+            "verifa-pending-ico",
+            JSON.stringify({ ico: prefilledIco, ts: Date.now() })
+          );
+        } catch {
+          // ignore storage errors
+        }
+      }
       setEmailSent(true);
       trackSignup("email");
     } catch {
@@ -93,7 +112,7 @@ export default function RegisterPage() {
             Kliknite na odkaz v e-maile pre aktiváciu vášho účtu.
           </p>
           <Link
-            href="/login"
+            href={loginHref}
             style={{
               display: "block",
               padding: "12px",
@@ -133,9 +152,26 @@ export default function RegisterPage() {
         <div style={{ display: "flex", justifyContent: "center", marginBottom: "12px", width: "100%" }}>
           <Logo size="lg" />
         </div>
-        <h1 style={{ textAlign: "center", fontSize: 20, fontWeight: 700, color: "var(--text)", margin: "0 0 28px" }}>
+        <h1 style={{ textAlign: "center", fontSize: 20, fontWeight: 700, color: "var(--text)", margin: prefilledIco ? "0 0 12px" : "0 0 28px" }}>
           {t("register.registracia")}
         </h1>
+        {prefilledIco && (
+          <div
+            style={{
+              textAlign: "center",
+              fontSize: 12,
+              fontWeight: 600,
+              color: "var(--accent)",
+              background: "var(--accent-light)",
+              border: "1px solid var(--accent-border)",
+              borderRadius: 8,
+              padding: "8px 12px",
+              marginBottom: 20,
+            }}
+          >
+            IČO {prefilledIco} · 1. report zadarmo po aktivácii účtu
+          </div>
+        )}
 
         {error && <ErrorAlert message={error} />}
 
@@ -219,12 +255,12 @@ export default function RegisterPage() {
         </form>
 
         {/* Divider + Social Registrations — only if OAuth providers are configured */}
-        <OAuthButtons callbackUrl="/dashboard" />
+        <OAuthButtons callbackUrl={dashboardCallback} />
 
         <div style={{ textAlign: "center", marginTop: "24px", fontSize: "14px", color: "#fff", padding: "10px 16px", borderRadius: "8px", background: "rgba(0,0,0,0.4)", backdropFilter: "blur(4px)" }}>
           {t("register.uzMateUcet")}{" "}
           <Link
-            href="/login"
+            href={loginHref}
             style={{ color: "#fff", textDecoration: "underline", fontWeight: 500 }}
           >
             {t("register.prihlasitSa")}
@@ -245,5 +281,13 @@ export default function RegisterPage() {
         </a>
       </p>
     </AuthPageShell>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense fallback={<div style={{ minHeight: "100vh" }} />}>
+      <RegisterForm />
+    </Suspense>
   );
 }

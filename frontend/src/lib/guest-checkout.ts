@@ -68,7 +68,6 @@ export interface GuestResolution {
 
 const DEFAULT_ATTACHMENTS = {
   obchodny_register: true,
-  zivnostensky_register: true,
   auditorska_sprava: false,
   "uctovna_zavierka_a_poznámky": false,
 };
@@ -250,7 +249,6 @@ export async function createGuestReport(
   const attachmentsConfig = isExpert
     ? {
         obchodny_register: true,
-        zivnostensky_register: true,
         auditorska_sprava: true,
         "uctovna_zavierka_a_poznámky": true,
       }

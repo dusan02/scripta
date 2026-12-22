@@ -61,7 +61,7 @@ PDF_READER_PROMPT_SK = """Si PDF Reader Agent @ Verifa.sk. Tvojou úlohou je pre
 - NCRZP — záložné práva na obchodný podiel
 - NCRD — vecné bremená
 - POVERENIA — notárske poverenia
-- ORSR/ZRSR — výpisy z obchodného/živnostenského registra
+- ORSR — výpisy z obchodného registra
 
 **Pravidlá:**
 1. Pre každý významný záznam v dátach vytvor jeden CompanyEvent.
@@ -69,7 +69,7 @@ PDF_READER_PROMPT_SK = """Si PDF Reader Agent @ Verifa.sk. Tvojou úlohou je pre
    - CRITICAL: konkurz, exekúcia, diskvalifikácia, súdny rozsudok s platením, daňový nedoplatok > 10 000 EUR
    - HIGH: nedoplatok v poisťovni > 1 000 EUR, daňový nedoplatok 1 000-10 000 EUR, záložné právo na obchodný podiel
    - MEDIUM: menšie nedoplatky, verejné obstarávanie, zmluvy z CRZ
-   - LOW: registrácia DPH, bežné záznamy z ORSR/ZRSR
+   - LOW: registrácia DPH, bežné záznamy z ORSR
    - INFO: záznamy bez finančného dopadu
 3. Ak dáta obsahujú "bez záznamu" alebo "žiadne výsledky", nevracaj žiadny event pre daný zdroj.
 4. V `description` uveď konkrétne fakty: sumy, dátumy, čísla spisov, súd, protistrany.
@@ -108,7 +108,7 @@ PDF_READER_PROMPT_EN = """You are PDF Reader Agent @ Verifa.sk. Your task is to 
 - NCRZP — pledges on business shares
 - NCRD — easements
 - POVERENIA — notarial authorizations
-- ORSR/ZRSR — extracts from commercial/trade register
+- ORSR — extracts from commercial register
 
 **Rules:**
 1. For each significant record in the data, create one CompanyEvent.
@@ -116,7 +116,7 @@ PDF_READER_PROMPT_EN = """You are PDF Reader Agent @ Verifa.sk. Your task is to 
    - CRITICAL: bankruptcy, enforcement, disqualification, court judgment with payment, tax arrears > 10,000 EUR
    - HIGH: insurance arrears > 1,000 EUR, tax arrears 1,000-10,000 EUR, pledge on business share
    - MEDIUM: smaller arrears, public procurement, CRZ contracts
-   - LOW: VAT registration, routine ORSR/ZRSR records
+   - LOW: VAT registration, routine ORSR records
    - INFO: records without financial impact
 3. If data contains "no records" or "no results", do not return any event for that source.
 4. In `description` include specific facts: amounts, dates, case numbers, court, counterparties.
@@ -155,7 +155,7 @@ PDF_READER_PROMPT_DE = """Sie sind PDF Reader Agent @ Verifa.sk. Ihre Aufgabe is
 - NCRZP — Pfandrechte auf Geschäftsanteile
 - NCRD — Dienstbarkeiten
 - POVERENIA — Notarielle Vollmachten
-- ORSR/ZRSR — Auszüge aus Handels-/Gewerberegister
+- ORSR — Auszüge aus Handelsregister
 
 **Regeln:**
 1. Für jeden bedeutenden Eintrag in den Daten erstellen Sie ein CompanyEvent.
@@ -163,7 +163,7 @@ PDF_READER_PROMPT_DE = """Sie sind PDF Reader Agent @ Verifa.sk. Ihre Aufgabe is
    - CRITICAL: Konkurs, Zwangsvollstreckung, Disqualifikation, Gerichtsurteil mit Zahlung, Steuerrückstände > 10.000 EUR
    - HIGH: Versicherungsrückstände > 1.000 EUR, Steuerrückstände 1.000-10.000 EUR, Pfandrecht auf Geschäftsanteil
    - MEDIUM: Kleinere Rückstände, öffentliche Beschaffung, CRZ-Verträge
-   - LOW: USt-Registrierung, routinemäßige ORSR/ZRSR-Einträge
+   - LOW: USt-Registrierung, routinemäßige ORSR-Einträge
    - INFO: Einträge ohne finanzielle Auswirkung
 3. Wenn Daten "keine Einträge" oder "keine Ergebnisse" enthalten, kein Event für diese Quelle zurückgeben.
 4. In `description` konkrete Fakten angeben: Beträge, Daten, Aktenzeichen, Gericht, Gegenparteien.
@@ -201,7 +201,7 @@ PDF_READER_PROMPT_CZ = """Jsi PDF Reader Agent @ Verifa.sk. Tvým úkolem je př
 - NCRZP — zástavní práva na obchodní podíl
 - NCRD — věcná břemena
 - POVERENIA — notářská pověření
-- ORSR/ZRSR — výpisy z obchodního/živnostenského registru
+- ORSR — výpisy z obchodního registru
 
 **Pravidla:**
 1. Pro každý významný záznam v datech vytvoř jeden CompanyEvent.
@@ -209,7 +209,7 @@ PDF_READER_PROMPT_CZ = """Jsi PDF Reader Agent @ Verifa.sk. Tvým úkolem je př
    - CRITICAL: konkurs, exekuce, diskvalifikace, soudní rozsudek s placením, daňový nedoplatek > 10 000 EUR
    - HIGH: nedoplatek v pojišťovně > 1 000 EUR, daňový nedoplatek 1 000-10 000 EUR, zástavní právo na obchodní podíl
    - MEDIUM: menší nedoplatky, veřejné zakázky, smlouvy z CRZ
-   - LOW: registrace DPH, běžné záznamy z ORSR/ZRSR
+   - LOW: registrace DPH, běžné záznamy z ORSR
    - INFO: záznamy bez finančního dopadu
 3. Pokud data obsahují "bez záznamu" nebo "žádné výsledky", nevracej žádný event pro daný zdroj.
 4. V `description` uveď konkrétní fakta: sumy, data, čísla spisů, soud, protistrany.
@@ -247,7 +247,7 @@ PDF_READER_PROMPT_HU = f"""Ön a Verifa.sk PDF-olvasó ügynöke. Az Ön feladat
 - NCRZP — üzletrészekre vonatkozó zálogjogok
 - NCRD — telki szolgalmak / terhek
 - POVERENIA — közjegyzői felhatalmazások
-- ORSR/ZRSR — kivonatok a cégjegyzékből / egyéni vállalkozások jegyzékéből
+- ORSR — kivonatok a cégjegyzékből
 
 **Szabályok:**
 1. Az adatokban szereplő minden jelentős bejegyzéshez hozzon létre egy CompanyEvent elemet.
@@ -255,7 +255,7 @@ PDF_READER_PROMPT_HU = f"""Ön a Verifa.sk PDF-olvasó ügynöke. Az Ön feladat
    - CRITICAL: csőd, végrehajtás, diszkvalifikáció, fizetési kötelezettséget tartalmazó bírósági ítélet, adóhátralék > 10 000 EUR
    - HIGH: biztosítási hátralék > 1 000 EUR, adóhátralék 1 000–10 000 EUR, üzletrészt terhelő zálogjog
    - MEDIUM: kisebb hátralékok, közbeszerzés, CRZ szerződések
-   - LOW: DPH regisztráció, rutinszerű ORSR/ZRSR bejegyzések
+   - LOW: DPH regisztráció, rutinszerű ORSR bejegyzések
    - INFO: pénzügyi hatással nem bíró bejegyzések
 3. Ha az adatok "nincs bejegyzés" vagy "nincs találat" tartalmúak, ne térítsen vissza semmilyen eseményt az adott forráshoz.
 4. A `description` mezőben tüntesse fel a konkrét tényeket: összegeket, dátumokat, ügyszámokat, bíróságot, feleket.
@@ -293,7 +293,7 @@ PDF_READER_PROMPT_PL = f"""Jesteś agentem PDF Reader Agent @ Verifa.sk. Twoim z
 - NCRZP — zastawy na udziałach handlowych
 - NCRD — służebności
 - POVERENIA — upoważnienia notarialne
-- ORSR/ZRSR — wypisy z rejestru handlowego / rejestru działalności gospodarczych
+- ORSR — wypisy z rejestru handlowego
 
 **Zasady:**
 1. Dla każdego istotnego wpisu w danych utwórz jedno zdarzenie CompanyEvent.
@@ -301,7 +301,7 @@ PDF_READER_PROMPT_PL = f"""Jesteś agentem PDF Reader Agent @ Verifa.sk. Twoim z
    - CRITICAL: upadłość, egzekucja, dyskwalifikacja, wyrok sądowy z nakazem zapłaty, zaległości podatkowe > 10 000 EUR
    - HIGH: zaległości ubezpieczeniowe > 1 000 EUR, zaległości podatkowe 1 000-10 000 EUR, zastaw na udziale handlowym
    - MEDIUM: mniejsze zaległości, zamówienia publiczne, umowy CRZ
-   - LOW: rejestracja DPH, rutynowe wpisy ORSR/ZRSR
+   - LOW: rejestracja DPH, rutynowe wpisy ORSR
    - INFO: wpisy bez wpływu finansowego
 3. Jeśli dane zawierają informację „brak wpisów” lub „brak wyników”, nie zwracaj żadnych zdarzeń dla tego źródła.
 4. W polu `description` uwzględnij konkretne fakty: kwoty, daty, sygnatury akt, sąd, strony przeciwne.

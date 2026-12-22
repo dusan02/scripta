@@ -17,7 +17,6 @@ logger = logging.getLogger(__name__)
 
 ATTACHMENT_CATEGORY_MAP: dict[str, list[str]] = {
     "obchodny_register": ["ORSR"],
-    "zivnostensky_register": ["ZRSR"],
     "auditorska_sprava": [],  # budúce rozšírenie — audítorská správa ako samostatný zdroj
     "uctovna_zavierka_a_poznámky": ["REGISTER_UZ"],
 }
@@ -26,7 +25,6 @@ ATTACHMENT_CATEGORY_MAP: dict[str, list[str]] = {
 # Musí byť zosynchronizované s frontend settings page defaults.
 DEFAULT_ATTACHMENTS_CONFIG: dict[str, bool] = {
     "obchodny_register": True,
-    "zivnostensky_register": True,
     "auditorska_sprava": False,
     "uctovna_zavierka_a_poznámky": False,
 }

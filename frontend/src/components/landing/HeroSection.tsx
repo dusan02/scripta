@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { localizePath } from "@/lib/i18n";
 import { PublicCompanySearch } from "@/components/PublicCompanySearch";
@@ -8,6 +9,8 @@ import { PublicCompanySearch } from "@/components/PublicCompanySearch";
 export default function HeroSection() {
   const t = useT();
   const { lang } = useLang();
+  const { status } = useSession();
+  const isAuthenticated = status === "authenticated";
 
   return (
     <section className="relative overflow-hidden pt-28 pb-20 hero-pad">
@@ -32,26 +35,15 @@ export default function HeroSection() {
           <PublicCompanySearch variant="hero" />
         </div>
 
-        <div className="mb-4 flex flex-col sm:flex-row gap-3 items-center justify-center hero-cta">
+        <div className="mb-4 flex items-center justify-center hero-cta">
           <Link
-            href={localizePath("/register", lang)}
+            href={isAuthenticated ? localizePath("/dashboard", lang) : localizePath("/register", lang)}
             className="inline-block px-8 py-4 rounded-xl no-underline font-bold text-[16px] transition-all hover:opacity-90"
             style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--shadow-lg)" }}
           >
-            {t("home.heroCtaRegister")}
-          </Link>
-          <Link
-            href={localizePath("/screener", lang)}
-            className="inline-block px-6 py-4 rounded-xl no-underline font-semibold text-[15px] transition-all hover:opacity-80"
-            style={{ border: "1px solid var(--border)", color: "var(--text)" }}
-          >
-            {lang === "sk" ? "Preskúmať slovenské firmy →" : lang === "cz" ? "Prozkoumat slovenské firmy →" : lang === "de" ? "Slowakische Firmen durchsuchen →" : "Explore Slovak companies →"}
+            {isAuthenticated ? t("firma.ctaButtonLoggedIn") : t("home.heroCtaRegister")}
           </Link>
         </div>
-
-        <p className="text-[13px] mb-3" style={{ color: "var(--text-muted)" }}>
-          {t("home.heroHintGuest")}
-        </p>
 
         {/* Trust badges */}
         <div className="flex gap-5 justify-center flex-wrap mb-9 text-[12px]" style={{ color: "var(--text-muted)" }}>
@@ -61,14 +53,16 @@ export default function HeroSection() {
           <span className="flex items-center gap-1.5">
             <span style={{ color: "var(--accent)" }}>✓</span> {t("home.trustNoCommitment")}
           </span>
-          <span className="flex items-center gap-1.5">
-            <span style={{ color: "var(--accent)" }}>✓</span> {t("home.trustFreeReport")}
-          </span>
+          {!isAuthenticated && (
+            <span className="flex items-center gap-1.5">
+              <span style={{ color: "var(--accent)" }}>✓</span> {t("home.trustFreeReport")}
+            </span>
+          )}
         </div>
 
         <div className="mt-8 flex gap-8 justify-center flex-wrap hero-stats">
           {[
-            { num: "25+", label: t("home.statRegisters") },
+            { num: "24+", label: t("home.statRegisters") },
             { num: "~10-15 min", label: t("home.statAvgTime") },
             { num: "0-100", label: t("home.statScoreRange") },
             { num: "1 PDF", label: t("home.statReport") },

@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
 
-    const [userPlan, totalReports, successfulReports, failedReports, usedThisMonth, recentReports, successfulReportsAllTime, validBatches, rolloverBatches] = await Promise.all([
+    const [userPlan, totalReports, successfulReports, failedReports, usedThisMonth, recentReports, successfulReportsAllTime, validBatches, rolloverBatches, purchasedBatches] = await Promise.all([
       prisma.user.findUnique({
         where: { id: user.id },
         select: { planName: true, planRenewalDate: true },
@@ -51,6 +51,11 @@ export async function GET(req: NextRequest) {
         },
         _sum: { remaining: true },
       }),
+      // Total credits ever purchased / granted across all batches (for accurate PAYG summary)
+      prisma.creditBatch.aggregate({
+        where: { userId: user.id },
+        _sum: { amount: true },
+      }),
     ]);
 
     // Use CreditBatch SUM (non-expired) instead of Wallet.balance for consistency
@@ -59,6 +64,7 @@ export async function GET(req: NextRequest) {
     // report creation is blocked.
     const remaining = validBatches._sum.remaining ?? 0;
     const rolloverCredits = rolloverBatches._sum.remaining ?? 0;
+    const totalPurchased = purchasedBatches._sum.amount ?? 0;
 
     // Determine if user is on a subscription plan
     const isSubscription = !!userPlan?.planName && userPlan.planName !== "start";
@@ -90,6 +96,7 @@ export async function GET(req: NextRequest) {
       failedReports,
       remaining,
       totalCredits,
+      totalPurchased,
       rolloverCredits,
       planName: userPlan?.planName ?? null,
       isSubscription,

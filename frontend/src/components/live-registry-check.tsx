@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import {
   type LiveCheckSummary,
   type LiveCheckItem,
@@ -137,10 +138,13 @@ export function LiveRegistryCheck({
 }: Props) {
   const t = useT();
   const { lang: ctxLang } = useLang();
+  const { status: sessionStatus } = useSession();
+  const isAuthenticated = sessionStatus === "authenticated";
   const effectiveLang = propLang ?? ctxLang;
   const isSlovak = !effectiveLang || effectiveLang === "sk";
-  const orderHref =
-    effectiveLang === "en" || effectiveLang === "de"
+  const orderHref = isAuthenticated
+    ? `/dashboard?ico=${ico}`
+    : effectiveLang === "en" || effectiveLang === "de"
       ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
       : `/objednat?ico=${ico}`;
   const locale = LOCALE_MAP[ctxLang] ?? "sk-SK";

@@ -80,7 +80,7 @@ CONTENT = {
                     "Prehľad peňažných tokov (Cash Flow) — prevádzkový, investičný a finančný CF s grafom",
                     "Altman Z''-Score — tabuľka a graf vývoja finančného zdravia firmy",
                     "Finančný posudok — analytické zhodnotenie, názor audítora, forenzné varovné indikátory, poznámky pod čiarou",
-                    "Výpisy z registrov — PDF prílohy z ORSR, ZRSR, Obchodného vestníka, exekúcií, insolvancie, RPVS, zdravotných poisťovní",
+                    "Výpisy z registrov — PDF prílohy z ORSR, RPO, Obchodného vestníka, exekúcií, insolvancie, RPVS, zdravotných poisťovní",
                 ],
             },
             {
@@ -126,7 +126,6 @@ CONTENT = {
                 "table": [
                     ["Zdroj", "Obsah", "Status"],
                     ["ORSR", "Obchodný register SR — firmy, štatutári, predmet činnosti", "Bezplatný"],
-                    ["ZRSR", "Živnostenský register — živnostníci", "Bezplatný"],
                     ["Obchodný vestník", "Zmeny v registroch, konanie/konanie, zrušenie", "Bezplatný"],
                     ["Register úpadcov", "Insolvancia, konkurz, reštrukturalizácia", "Bezplatný"],
                     ["CRE", "Centrálny register exekúcií", "Platený (5 kreditov)"],
@@ -189,7 +188,7 @@ CONTENT = {
                     "Cash Flow — operating, investing, and financing CF with chart",
                     "Altman Z''-Score — table and chart of financial health trend",
                     "Financial assessment — analytical evaluation, auditor opinion, forensic warning indicators, footnotes",
-                    "Registry extracts — PDF appendices from ORSR, ZRSR, Commercial Bulletin, executions, insolvency, RPVS, health insurers",
+                    "Registry extracts — PDF appendices from ORSR, RPO, Commercial Bulletin, executions, insolvency, RPVS, health insurers",
                 ],
             },
             {
@@ -235,7 +234,6 @@ CONTENT = {
                 "table": [
                     ["Source", "Content", "Status"],
                     ["ORSR", "Commercial Register SR — companies, statutory bodies, business objects", "Free"],
-                    ["ZRSR", "Trade Register — sole traders", "Free"],
                     ["Commercial Bulletin", "Register changes, liquidation, dissolution", "Free"],
                     ["Insolvency Register", "Insolvency, bankruptcy, restructuring", "Free"],
                     ["CRE", "Central Register of Executions", "Paid (5 credits)"],
@@ -298,7 +296,7 @@ CONTENT = {
                     "Cashflow — operativer, investiver und finanzieller CF mit Diagramm",
                     "Altman Z''-Score — Tabelle und Diagramm der finanziellen Gesundheitstendenz",
                     "Finanzielle Bewertung — analytische Auswertung, Prüfermeinung, forensische Warnsignale, Fußnoten",
-                    "Registerauszüge — PDF-Anhänge aus ORSR, ZRSR, Handelsregister, Vollstreckungen, Insolvenz, RPVS, Krankenkassen",
+                    "Registerauszüge — PDF-Anhänge aus ORSR, RPO, Handelsregister, Vollstreckungen, Insolvenz, RPVS, Krankenkassen",
                 ],
             },
             {
@@ -344,7 +342,6 @@ CONTENT = {
                 "table": [
                     ["Quelle", "Inhalt", "Status"],
                     ["ORSR", "Handelsregister SR — Unternehmen, Vertretungsberechtigte", "Kostenlos"],
-                    ["ZRSR", "Gewerberegister — Einzelunternehmer", "Kostenlos"],
                     ["Handelsblatt", "Registeränderungen, Liquidation, Auflösung", "Kostenlos"],
                     ["Insolvenzregister", "Insolvenz, Konkurs, Restrukturierung", "Kostenlos"],
                     ["CRE", "Zentralregister der Vollstreckungen", "Kostenpflichtig (5 Credits)"],

@@ -18,7 +18,6 @@ import {
   CreditCardIcon,
   SettingsIcon,
   MailIcon,
-  CheckIcon,
 } from "@/components/icons";
 
 const NAV_ITEMS = [
@@ -48,7 +47,7 @@ export default function NavBar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
-  const [creditsUsed, setCreditsUsed] = useState<number | null>(null);
+  const [creditsRemaining, setCreditsRemaining] = useState<number | null>(null);
   const [unreadCount, setUnreadCount] = useState(0);
 
   // Close mobile menu on route change
@@ -64,7 +63,7 @@ export default function NavBar() {
     const fetchCredits = () => {
       fetch("/api/credits")
         .then(r => r.ok ? r.json() : null)
-        .then(data => { if (data) setCreditsUsed(data.usedThisMonth); })
+        .then(data => { if (data) setCreditsRemaining(data.remaining ?? 0); })
         .catch(() => {});
     };
     fetchCredits();
@@ -154,18 +153,19 @@ export default function NavBar() {
           {/* Right: Unified action cluster */}
           <div className="flex items-center gap-2 flex-1 justify-end">
             {/* Credits pill — hidden on mobile, shown in menu */}
-            <div
-              className="hidden sm:flex items-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-medium"
+            <Link
+              href="/credits"
+              className="hidden sm:flex items-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-semibold no-underline transition-colors hover:border-[var(--accent)]"
               style={{
                 background: "var(--bg-muted)",
                 border: "1px solid var(--border)",
-                color: "var(--text-secondary)",
+                color: creditsRemaining !== null && creditsRemaining > 0 ? "var(--accent)" : "var(--text-secondary)",
               }}
-              title={t("nav.reportovTentoMesiac")}
+              title={t("plan.zostava")}
             >
-              <CheckIcon size={12} />
-              {creditsUsed !== null ? creditsUsed : "—"}
-            </div>
+              <CreditCardIcon />
+              <span>{creditsRemaining !== null ? creditsRemaining : "—"}</span>
+            </Link>
 
             {/* Language switcher — hidden on mobile, shown in menu */}
             <div className="hidden sm:block">
@@ -251,13 +251,21 @@ export default function NavBar() {
             >
               {/* Credits + user info */}
               <div className="flex items-center justify-between mb-3 px-1 gap-2">
-                <div
-                  className="flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium flex-shrink-0"
-                  style={{ background: "var(--bg-muted)", border: "1px solid var(--border)", color: "var(--text-secondary)", minHeight: "44px" }}
+                <Link
+                  href="/credits"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold flex-shrink-0 no-underline"
+                  style={{
+                    background: "var(--bg-muted)",
+                    border: "1px solid var(--border)",
+                    color: creditsRemaining !== null && creditsRemaining > 0 ? "var(--accent)" : "var(--text-secondary)",
+                    minHeight: "44px",
+                  }}
+                  title={t("plan.zostava")}
                 >
-                  <CheckIcon size={12} />
-                  {creditsUsed !== null ? creditsUsed : "—"}
-                </div>
+                  <CreditCardIcon />
+                  <span>{creditsRemaining !== null ? creditsRemaining : "—"}</span>
+                </Link>
                 <span className="text-xs truncate min-w-0" style={{ color: "var(--text-muted)", maxWidth: "calc(100% - 80px)" }}>
                   {session?.user?.email ?? ""}
                 </span>
