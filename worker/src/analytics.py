@@ -2554,18 +2554,13 @@ def compute_state_liabilities_alert(statements: list, scraper_results: dict = No
                 "message": f"Daňové záväzky {_fmt(dan)} (rok {year}) — firma nie je v zozname daňových dlžníkov FS.",
             })
 
-    staff_costs = _get(latest, "staffCosts", None)
     if zam is not None and zam > 10_000:
-        # Bežná decembrová výplata na účte 331 je ~6-10% ročných osobných nákladov.
-        # Ako WARNING flagujeme len nadštandardný zostatok (>20% ročných staffCosts, t.j. ~2.5+ mesiaca miezd).
-        _is_anomalous_emp = not staff_costs or staff_costs <= 0 or (zam / staff_costs) > 0.20
-        if _is_anomalous_emp:
-            alerts.append({
-                "field": "employeeLiabilities",
-                "value": zam,
-                "severity": "WARNING",
-                "message": f"Záväzky voči zamestnancom {_fmt(zam)} (rok {year}).",
-            })
+        alerts.append({
+            "field": "employeeLiabilities",
+            "value": zam,
+            "severity": "WARNING",
+            "message": f"Záväzky voči zamestnancom {_fmt(zam)} (rok {year}).",
+        })
 
     return {"alerts": alerts, "has_critical": has_critical}
 

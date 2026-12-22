@@ -697,6 +697,11 @@ class TestStateLiabilitiesAlert:
         result = compute_state_liabilities_alert(stmts)
         assert any(a["severity"] == "WARNING" and "zamestnancom" in a["message"].lower() for a in result["alerts"])
 
+    def test_employee_liabilities_below_warning_threshold(self):
+        stmts = [_stmt(year=2024, employeeLiabilities=10_000)]
+        result = compute_state_liabilities_alert(stmts)
+        assert all(a["field"] != "employeeLiabilities" for a in result["alerts"])
+
     def test_no_alerts_for_zero_values(self):
         stmts = [_stmt(year=2024, socialInsuranceLiabilities=0, taxLiabilities=0, employeeLiabilities=0)]
         result = compute_state_liabilities_alert(stmts)
