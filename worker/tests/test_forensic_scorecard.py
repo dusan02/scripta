@@ -693,9 +693,15 @@ class TestStateLiabilitiesAlert:
         assert result["has_critical"] is True
 
     def test_employee_liabilities_warning(self):
-        stmts = [_stmt(year=2024, employeeLiabilities=15_000)]
+        stmts = [_stmt(year=2024, staffCosts=50_000, employeeLiabilities=15_000)]
         result = compute_state_liabilities_alert(stmts)
         assert any(a["severity"] == "WARNING" and "zamestnancom" in a["message"].lower() for a in result["alerts"])
+
+    def test_employee_liabilities_routine_december_payroll_suppressed(self):
+        # Routine Dec payroll (~6% of annual staffCosts, e.g. Alza.sk) must not emit a WARNING
+        stmts = [_stmt(year=2025, staffCosts=16_791_948, employeeLiabilities=1_067_615)]
+        result = compute_state_liabilities_alert(stmts)
+        assert not any("zamestnancom" in a["message"].lower() for a in result["alerts"])
 
     def test_no_alerts_for_zero_values(self):
         stmts = [_stmt(year=2024, socialInsuranceLiabilities=0, taxLiabilities=0, employeeLiabilities=0)]
