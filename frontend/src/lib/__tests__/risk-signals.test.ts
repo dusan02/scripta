@@ -32,10 +32,35 @@ describe("computeRiskSignals", () => {
     assert.equal(signals[0].source, "ORSR");
   });
 
-  it("emits forensic signals with interpolated amount and year", () => {
+  it("does NOT flag routine year-end accruals of large healthy companies (e.g. Alza.sk)", () => {
     const signals = computeRiskSignals(
       BASE_COMPANY,
-      { year: 2025, socialInsuranceLiabilities: 1_090_000, taxLiabilities: 500, equity: 100 },
+      {
+        year: 2025,
+        mainActivityRevenue: 621_257_413,
+        staffCosts: 16_791_948,
+        totalAssets: 126_626_420,
+        socialInsuranceLiabilities: 682_987,
+        taxLiabilities: 19_407_296,
+        employeeLiabilities: 1_067_615,
+        equity: 40_000_000,
+      },
+      "sk"
+    );
+    assert.equal(signals.length, 0);
+  });
+
+  it("emits forensic signals when year-end liabilities are abnormally high relative to scale", () => {
+    const signals = computeRiskSignals(
+      BASE_COMPANY,
+      {
+        year: 2025,
+        mainActivityRevenue: 100_000,
+        staffCosts: 100_000,
+        socialInsuranceLiabilities: 1_090_000,
+        taxLiabilities: 40_000,
+        equity: 100,
+      },
       "sk"
     );
     const socIns = signals.find(s => s.id === "forensic-soc-ins");
@@ -50,7 +75,7 @@ describe("computeRiskSignals", () => {
   it("translates forensic titles to German", () => {
     const signals = computeRiskSignals(
       BASE_COMPANY,
-      { year: 2025, socialInsuranceLiabilities: 1000 },
+      { year: 2025, socialInsuranceLiabilities: 25_000, staffCosts: 50_000 },
       "de"
     );
     assert.equal(signals[0].title, "Verbindlichkeiten gegenüber der Sozialversicherung");
@@ -95,7 +120,7 @@ describe("computeRiskSignals", () => {
     for (const lang of ["en", "de", "cz", "hu", "pl"] as const) {
       const signals = computeRiskSignals(
         { ...BASE_COMPANY, legalStatus: "BANKRUPT", legalStatusSource: "ORSR" },
-        { year: 2025, socialInsuranceLiabilities: 100, equity: -1 },
+        { year: 2025, socialInsuranceLiabilities: 25_000, staffCosts: 50_000, equity: -1 },
         lang
       );
       const joined = signals.map(s => `${s.title} ${s.description}`).join(" ");

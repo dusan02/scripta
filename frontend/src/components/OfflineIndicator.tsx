@@ -7,10 +7,12 @@ import { useT } from "@/components/LanguageProvider";
  * Verifies real server reachability instead of blindly trusting `navigator.onLine`,
  * which frequently returns false negatives on macOS/Windows with corporate VPNs
  * (FortiClient, Cisco AnyConnect, virtual network interfaces).
+ * Any HTTP response (even 502 during a brief container restart) proves the user
+ * HAS internet connectivity; only a network failure/timeout counts as unreachable.
  */
-async function isServerReachable(parentSignal: AbortSignal): Promise<boolean> {
+async function probeServerOnce(parentSignal: AbortSignal, timeoutMs = 8000): Promise<boolean> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
   const onParentAbort = () => controller.abort();
   parentSignal.addEventListener("abort", onParentAbort, { once: true });
 
@@ -29,6 +31,15 @@ async function isServerReachable(parentSignal: AbortSignal): Promise<boolean> {
   }
 }
 
+async function isTrulyOffline(parentSignal: AbortSignal): Promise<boolean> {
+  if (await probeServerOnce(parentSignal, 8000)) return false;
+  if (parentSignal.aborted) return false;
+  // Require 2 consecutive failures separated by 2.5s to ignore brief server spikes / deploys
+  await new Promise((resolve) => setTimeout(resolve, 2500));
+  if (parentSignal.aborted) return false;
+  return !(await probeServerOnce(parentSignal, 8000));
+}
+
 export default function OfflineIndicator() {
   const t = useT();
   const [isOffline, setIsOffline] = useState(false);
@@ -36,35 +47,42 @@ export default function OfflineIndicator() {
   useEffect(() => {
     const lifecycle = new AbortController();
 
-    const verifyConnectivity = async () => {
-      if (navigator.onLine) {
-        setIsOffline(false);
-        return;
-      }
-      const reachable = await isServerReachable(lifecycle.signal);
-      if (!lifecycle.signal.aborted) {
-        setIsOffline(!reachable);
-      }
-    };
-
     const handleOnline = () => setIsOffline(false);
     const handleOffline = () => {
-      void verifyConnectivity();
+      void (async () => {
+        const offline = await isTrulyOffline(lifecycle.signal);
+        if (!lifecycle.signal.aborted) {
+          setIsOffline(offline);
+        }
+      })();
     };
 
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
 
-    if (!navigator.onLine) {
-      void verifyConnectivity();
-    }
-
+    // Do NOT probe on initial mount: if this HTML just loaded over the network,
+    // the visitor is online (avoids false positives on VPNs when server is busy).
     return () => {
       lifecycle.abort();
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
     };
   }, []);
+
+  // Auto-recover every 15s while banner is shown (macOS VPNs often never fire 'online')
+  useEffect(() => {
+    if (!isOffline) return;
+    const lifecycle = new AbortController();
+    const interval = setInterval(async () => {
+      if (await probeServerOnce(lifecycle.signal, 8000)) {
+        if (!lifecycle.signal.aborted) setIsOffline(false);
+      }
+    }, 15000);
+    return () => {
+      clearInterval(interval);
+      lifecycle.abort();
+    };
+  }, [isOffline]);
 
   if (!isOffline) return null;
 

@@ -31,6 +31,9 @@ export type SignalStatement = {
   socialInsuranceLiabilities?: NumLike;
   taxLiabilities?: NumLike;
   employeeLiabilities?: NumLike;
+  staffCosts?: NumLike;
+  mainActivityRevenue?: NumLike;
+  totalAssets?: NumLike;
   equity?: NumLike;
 };
 
@@ -98,34 +101,66 @@ export function computeRiskSignals(
   }
 
   // Forensic signals from latest FS
+  // Balance-sheet accounts 331 (employees), 336 (social/health insurance), and 341-347 (taxes)
+  // naturally hold normal December payroll/VAT accruals due in January/March. Flag ONLY when
+  // balances are abnormally elevated relative to company scale (indicating >2-3 months unpaid),
+  // never on routine year-end accruals of healthy companies (e.g. Alza.sk).
   if (latest) {
     const socIns = num(latest.socialInsuranceLiabilities);
     const taxLiab = num(latest.taxLiabilities);
     const empLiab = num(latest.employeeLiabilities);
+    const staffCosts = num(latest.staffCosts);
+    const revenue = num(latest.mainActivityRevenue);
+    const totalAssets = num(latest.totalAssets);
 
-    if (socIns != null && socIns > 0) {
+    const isAnomalousSocIns =
+      socIns != null &&
+      socIns > 5_000 &&
+      (staffCosts != null && staffCosts > 0
+        ? socIns / staffCosts > 0.15
+        : socIns > 10_000 && (totalAssets == null || totalAssets <= 0 || socIns / totalAssets > 0.05));
+
+    if (isAnomalousSocIns && socIns != null) {
+      const highRatio = staffCosts != null && staffCosts > 0 ? socIns / staffCosts > 0.30 : socIns > 50_000;
       signals.push({
         id: "forensic-soc-ins",
         type: "forensic",
-        severity: "high",
+        severity: highRatio ? "high" : "medium",
         title: t("firma.riskSocInsTitle"),
         description: t("firma.riskSocInsDesc", { amount: fmtEUR(socIns), year: latest.year }),
         source: "RÚZ",
         date: String(latest.year),
       });
     }
-    if (taxLiab != null && taxLiab > 0) {
+
+    const isAnomalousTax =
+      taxLiab != null &&
+      taxLiab > 10_000 &&
+      (revenue != null && revenue > 0
+        ? taxLiab / revenue > 0.15
+        : totalAssets == null || totalAssets <= 0 || taxLiab / totalAssets > 0.10);
+
+    if (isAnomalousTax && taxLiab != null) {
+      const highRatio = revenue != null && revenue > 0 ? taxLiab / revenue > 0.30 : taxLiab > 50_000;
       signals.push({
         id: "forensic-tax",
         type: "forensic",
-        severity: "high",
+        severity: highRatio ? "high" : "medium",
         title: t("firma.riskTaxTitle"),
         description: t("firma.riskTaxDesc", { amount: fmtEUR(taxLiab), year: latest.year }),
         source: "RÚZ",
         date: String(latest.year),
       });
     }
-    if (empLiab != null && empLiab > 0) {
+
+    const isAnomalousEmp =
+      empLiab != null &&
+      empLiab > 5_000 &&
+      (staffCosts != null && staffCosts > 0
+        ? empLiab / staffCosts > 0.20
+        : empLiab > 10_000 && (totalAssets == null || totalAssets <= 0 || empLiab / totalAssets > 0.05));
+
+    if (isAnomalousEmp && empLiab != null) {
       signals.push({
         id: "forensic-emp",
         type: "forensic",
