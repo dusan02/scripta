@@ -234,6 +234,10 @@ const de: Dict = {
   "firma.metodologiaLink": "Glossar →",
   "firma.financneUdajeNedostupne": "Finanzdaten nicht verfügbar",
   "firma.financneUdajeNedostupneDesc": "Im RÚZ ist kein Jahresabschluss für dieses Unternehmen verfügbar.",
+  "firma.financneUdajeNovozalozenaTitle": "Jahresabschlüsse noch nicht verfügbar (Gründung {year})",
+  "firma.financneUdajeNovozalozenaDesc": "Das Unternehmen wurde im Jahr {year} gegründet — das erste Geschäftsjahr ist noch nicht abgeschlossen, daher liegt im RÚZ noch kein Jahresabschluss vor (erste Frist: 31.03.{nextYear}).",
+  "firma.financneUdajeLehotaTitle": "Jahresabschluss {year} noch nicht veröffentlicht",
+  "firma.financneUdajeLehotaDesc": "Das Unternehmen wurde {year} gegründet und die gesetzliche Einreichungsfrist im RÚZ (31.03.{currentYear} bzw. 30.06.{currentYear} bei Verlängerung) läuft noch.",
 
   // ── Company page hardcoded strings ──
   "firma.kpiTrzby": "Umsatz",

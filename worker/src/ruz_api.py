@@ -399,7 +399,13 @@ async def download_ifrs_reports(
         logger.info(f"[RUZ_API] {entity.get('nazovUJ', ico)}: {len(zavierka_ids)} závierok, {len(vs_ids)} výročných správ")
 
         if not zavierka_ids and not vs_ids:
-            logger.info(f"[RUZ_API] Entita {entity_id} ({entity.get('nazovUJ', ico)}) existuje, ale zatiaľ nemá uložené žiadne závierky ani výročné správy")
+            datum_zalozenia = (entity.get("datumZalozenia") or "").strip()
+            logger.info(
+                f"[RUZ_API] Entita {entity_id} ({entity.get('nazovUJ', ico)}, vznik {datum_zalozenia or 'neznámy'}) "
+                f"existuje, ale zatiaľ nemá uložené žiadne závierky ani výročné správy"
+            )
+            if datum_zalozenia:
+                return [f"__NO_STATEMENTS__:{datum_zalozenia}"]
             return ["__NO_STATEMENTS__"]  # Sentinel: entity exists in RÚZ with 0 filings (legitimate, no retry needed)
 
         # 3. Stiahni detaily paralelne

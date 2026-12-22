@@ -303,6 +303,10 @@ const pl: Dict = {
   "firma.metodologiaLink": "Słownik pojęć →",
   "firma.financneUdajeNedostupne": "Dane finansowe niedostępne",
   "firma.financneUdajeNedostupneDesc": "W RÚZ nie ma dostępnego sprawozdania finansowego dla tej firmy.",
+  "firma.financneUdajeNovozalozenaTitle": "Sprawozdania finansowe nie są jeszcze dostępne (powstała w {year})",
+  "firma.financneUdajeNovozalozenaDesc": "Spółka została założona w roku {year} — pierwszy rok obrotowy jeszcze się nie zakończył, dlatego w RÚZ nie ma jeszcze sprawozdania (pierwszy termin: 31.03.{nextYear}).",
+  "firma.financneUdajeLehotaTitle": "Sprawozdanie za rok {year} nie zostało jeszcze opublikowane",
+  "firma.financneUdajeLehotaDesc": "Spółka powstała w roku {year}, a ustawowy termin złożenia pierwszego sprawozdania do RÚZ (31.03.{currentYear} lub 30.06.{currentYear} przy przedłużeniu) nadal trwa.",
 
   // ── Company page hardcoded strings ──
   "firma.kpiTrzby": "Przychody",

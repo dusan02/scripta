@@ -627,6 +627,49 @@ def prepare_report_context(company, sources, start_pages_map, total_pages, gener
         if name_city_match:
             company_city = name_city_match.group(1).strip()
 
+    # Fallback pre rok vzniku: Company.establishedAt z DB alebo RÚZ findings
+    company_founded_date = None
+    _est_at = getattr(company, 'establishedAt', None)
+    if _est_at:
+        try:
+            if hasattr(_est_at, 'year'):
+                company_founded_year = company_founded_year or _est_at.year
+                company_founded_date = _est_at.strftime('%d.%m.%Y')
+            else:
+                from datetime import datetime as _dt_est
+                _parsed_est = _dt_est.fromisoformat(str(_est_at).replace('Z', '+00:00'))
+                company_founded_year = company_founded_year or _parsed_est.year
+                company_founded_date = _parsed_est.strftime('%d.%m.%Y')
+        except (ValueError, TypeError):
+            pass
+    if (not company_founded_year or not company_founded_date) and "REGISTER_UZ" in source_map:
+        _ruz_f = source_map["REGISTER_UZ"].findings or ""
+        _m_ruz_date = re.search(r'založená\s+(\d{2}\.\d{2}\.(\d{4}))', _ruz_f)
+        if _m_ruz_date:
+            company_founded_date = company_founded_date or _m_ruz_date.group(1)
+            if not company_founded_year:
+                try:
+                    company_founded_year = int(_m_ruz_date.group(2))
+                except ValueError:
+                    pass
+
+    # Kontextová hláška pri chýbajúcich finančných výkazoch (novozaložená firma vs. staršia firma)
+    from datetime import datetime as _dt_now
+    _now_dt = _dt_now.now()
+    if company_founded_year and company_founded_year >= _now_dt.year:
+        _date_suffix = f" ({company_founded_date})" if company_founded_date else ""
+        no_financial_data_message = i18n_strings.get(
+            "no_financial_data_same_year",
+            i18n_strings.get("no_financial_data", ""),
+        ).format(year=company_founded_year, date_suffix=_date_suffix, next_year=company_founded_year + 1)
+    elif company_founded_year and company_founded_year == _now_dt.year - 1 and _now_dt.month <= 6:
+        no_financial_data_message = i18n_strings.get(
+            "no_financial_data_prev_year_grace",
+            i18n_strings.get("no_financial_data", ""),
+        ).format(year=company_founded_year, current_year=_now_dt.year)
+    else:
+        no_financial_data_message = i18n_strings.get("no_financial_data", "")
+
     grouped_sources = []
     rendered_types = set()
     for cat_key, types in SOURCE_CATEGORY_DEFS:
@@ -1311,6 +1354,8 @@ def prepare_report_context(company, sources, start_pages_map, total_pages, gener
         "confidence_factors": confidence_factors,
         "company_city": company_city,
         "company_founded_year": company_founded_year,
+        "company_founded_date": company_founded_date,
+        "no_financial_data_message": no_financial_data_message,
         "revenue_per_employee": revenue_per_employee,
         "report_language": report_language,
         "i18n": get_i18n_strings(report_language),

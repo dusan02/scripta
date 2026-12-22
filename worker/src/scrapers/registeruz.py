@@ -47,14 +47,55 @@ class RegisterUzScraper(BaseScraper):
                     findings="Spoločnosť má v Registri účtovných závierok podané výkazy, ale údaje sú označené ako neverejné (typické pre pobočky zahraničných spoločností, banky a poisťovne).",
                 )
 
-            # Check for no-statements sentinel (legitimate: entity exists in RÚZ, e.g. newly founded, with 0 filings)
-            if files == ["__NO_STATEMENTS__"]:
-                logger.info(f"[{self.source_type}] IČO {ico}: subjekt je evidovaný v RÚZ, ale zatiaľ nemá uložené žiadne účtovné závierky")
+            # Check for no-statements sentinel (legitimate: entity exists in RÚZ with 0 filings)
+            if files and len(files) == 1 and files[0].startswith("__NO_STATEMENTS__"):
+                from datetime import datetime
+                raw_sentinel = files[0]
+                founded_iso = raw_sentinel.split(":", 1)[1].strip() if ":" in raw_sentinel else ""
+                founded_year = None
+                date_sk = ""
+                if founded_iso:
+                    try:
+                        dt = datetime.strptime(founded_iso[:10], "%Y-%m-%d")
+                        founded_year = dt.year
+                        date_sk = dt.strftime("%d.%m.%Y")
+                    except ValueError:
+                        pass
+
+                now = datetime.now()
+                if founded_year and founded_year >= now.year:
+                    next_year = founded_year + 1
+                    status_msg = f"Účtovné závierky zatiaľ nie sú dostupné — spoločnosť vznikla v roku {founded_year} ({date_sk})."
+                    findings_msg = (
+                        f"Spoločnosť bola založená {date_sk} (v tom istom roku, v ktorom sa generuje report) — "
+                        f"prvé účtovné obdobie ešte neskončilo, preto zatiaľ nemá v Registri účtovných závierok uloženú účtovnú závierku "
+                        f"(prvá zákonná lehota: 31.03.{next_year})."
+                    )
+                elif founded_year and founded_year == now.year - 1 and now.month <= 6:
+                    status_msg = f"Účtovná závierka za rok {founded_year} zatiaľ nie je v RÚZ zverejnená (v zákonnej lehote)."
+                    findings_msg = (
+                        f"Spoločnosť bola založená {date_sk} — prvá účtovná závierka za rok {founded_year} zatiaľ nie je v Registri účtovných závierok zverejnená "
+                        f"(zákonná lehota na podanie je 31.03.{now.year}, resp. 30.06.{now.year} pri odklade daňového priznania)."
+                    )
+                elif founded_year:
+                    status_msg = f"Subjekt (vznik {date_sk}) nemá v Registri účtovných závierok uložené žiadne účtovné závierky."
+                    findings_msg = (
+                        f"Spoločnosť je evidovaná v Registri účtovných závierok (založená {date_sk}), "
+                        f"ale nemá uložené žiadne účtovné závierky."
+                    )
+                else:
+                    status_msg = "Subjekt zatiaľ nemá v Registri účtovných závierok uložené žiadne účtovné závierky."
+                    findings_msg = (
+                        "Spoločnosť je evidovaná v Registri účtovných závierok, ale zatiaľ nemá uložené žiadne účtovné závierky "
+                        "(typické pre novozaložené spoločnosti)."
+                    )
+
+                logger.info(f"[{self.source_type}] IČO {ico}: {status_msg}")
                 return self._make_result(
                     status="SUCCESS",
                     file_path=None,
-                    status_message="Subjekt zatiaľ nemá v Registri účtovných závierok uložené žiadne účtovné závierky.",
-                    findings="Spoločnosť je evidovaná v Registri účtovných závierok, ale zatiaľ nemá uložené žiadne účtovné závierky (typické pre novozaložené spoločnosti).",
+                    status_message=status_msg,
+                    findings=findings_msg,
                 )
 
             if not files:

@@ -234,6 +234,10 @@ const en: Dict = {
   "firma.metodologiaLink": "Glossary →",
   "firma.financneUdajeNedostupne": "Financial data not available",
   "firma.financneUdajeNedostupneDesc": "No financial statement is available in RÚZ for this company.",
+  "firma.financneUdajeNovozalozenaTitle": "Financial statements not yet available (incorporated in {year})",
+  "firma.financneUdajeNovozalozenaDesc": "This company was incorporated in {year} — its first accounting period has not yet closed, so no financial statements can be filed in RÚZ yet (first statutory deadline: 31.03.{nextYear}).",
+  "firma.financneUdajeLehotaTitle": "Financial statement for {year} not yet published",
+  "firma.financneUdajeLehotaDesc": "This company was incorporated in {year} and the statutory filing period in RÚZ (31.03.{currentYear}, or 30.06.{currentYear} with extension) is still open.",
 
   // ── Company page hardcoded strings ──
   "firma.kpiTrzby": "Revenue",

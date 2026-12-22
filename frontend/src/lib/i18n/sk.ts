@@ -234,6 +234,10 @@ const sk: Dict = {
   "firma.metodologiaLink": "Vysvetlenie pojmov →",
   "firma.financneUdajeNedostupne": "Finančné údaje nie sú dostupné",
   "firma.financneUdajeNedostupneDesc": "V RÚZ nemáme dostupnú účtovnú závierku pre túto firmu.",
+  "firma.financneUdajeNovozalozenaTitle": "Účtovné závierky zatiaľ nie sú dostupné (firma vznikla v roku {year})",
+  "firma.financneUdajeNovozalozenaDesc": "Spoločnosť bola založená v roku {year} — prvé účtovné obdobie ešte neskončilo, preto zatiaľ nemá v RÚZ uloženú účtovnú závierku (prvá zákonná lehota je 31.03.{nextYear}).",
+  "firma.financneUdajeLehotaTitle": "Účtovná závierka za rok {year} zatiaľ nie je zverejnená",
+  "firma.financneUdajeLehotaDesc": "Spoločnosť vznikla v roku {year} a zákonná lehota na uloženie prvej závierky do RÚZ (31.03.{currentYear}, resp. 30.06.{currentYear} pri odklade) ešte plynie.",
 
   // ── Company page hardcoded strings ──
   "firma.kpiTrzby": "Tržby",

@@ -855,6 +855,43 @@ async def run_and_save_audit_verdict(
                 for a in (failed_agents or [])
             ]} if failed_agents else {}),
         }
+        # Kontextová poznámka pre AI audítora pri novozaložených firmách bez závierok
+        _financial_context_note = None
+        if not company_dict.get("financialStatements"):
+            from datetime import datetime as _dt_vb
+            _now_vb = _dt_vb.now()
+            _founded_year_vb = None
+            _founded_str_vb = None
+            _est_vb = getattr(company, "establishedAt", None)
+            if _est_vb and hasattr(_est_vb, "year"):
+                _founded_year_vb = _est_vb.year
+                _founded_str_vb = _est_vb.strftime("%d.%m.%Y")
+            if not _founded_year_vb:
+                for _rf in (registry_findings or []):
+                    _m_vb = re.search(r'(?:založená|Dátum vzniku:)\s*(\d{1,2}\.\d{1,2}\.(\d{4}))', str(_rf))
+                    if _m_vb:
+                        _founded_str_vb = _m_vb.group(1)
+                        _founded_year_vb = int(_m_vb.group(2))
+                        break
+            if _founded_year_vb and _founded_year_vb >= _now_vb.year:
+                _financial_context_note = (
+                    f"INFORMÁCIA PRE AUDÍTORA: Spoločnosť bola založená {_founded_str_vb or _founded_year_vb} "
+                    f"(v rovnakom roku {_now_vb.year}, v ktorom sa generuje report). Prvé účtovné obdobie ešte neskončilo, "
+                    f"preto absencia účtovných závierok v RÚZ NIE JE porušením zákonnej povinnosti ani výpadkom registra "
+                    f"(prvá zákonná lehota je do 31.03.{_founded_year_vb + 1}). Hodnoť to korektne ako novozaložený subjekt "
+                    f"bez finančnej histórie, NIE ako zatajovanie alebo neplnenie povinností."
+                )
+            elif _founded_year_vb and _founded_year_vb == _now_vb.year - 1 and _now_vb.month <= 6:
+                _financial_context_note = (
+                    f"INFORMÁCIA PRE AUDÍTORA: Spoločnosť bola založená {_founded_str_vb or _founded_year_vb}. "
+                    f"Prvá účtovná závierka za rok {_founded_year_vb} zatiaľ nie je v RÚZ zverejnená, avšak zákonná lehota "
+                    f"(31.03.{_now_vb.year}, resp. 30.06.{_now_vb.year} pri odklade) ešte plynie. Nepenalizuj to ako porušenie zákona."
+                )
+
+        cross_input_dict = {
+            **cross_input_dict,
+            **({"_financial_context_note": _financial_context_note} if _financial_context_note else {}),
+        }
         cross_input_json = json.dumps(cross_input_dict, default=str, ensure_ascii=False)
         logger.info(f"Cross-Analysis vstup: {len(cross_input_json)} chars (redukovaný z {len(company_data)} chars)")
 

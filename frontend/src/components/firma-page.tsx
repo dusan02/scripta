@@ -401,16 +401,38 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
             <MetricCard label={t("firma.kpiVlastneImanie")} value={fmtEUR(latest?.equity, lang)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#f59e0b" trend={trends.equity} />
             <MetricCard label={t("firma.kpiCelkoveAktiva")} value={fmtEUR(latest?.totalAssets, lang)} sub={latest ? t("firma.kpiRok", { year: latest.year }) : ""} color="#8b5cf6" trend={trends.assets} />
           </div>
-        ) : (
-          <div className="rounded-lg p-4 mb-6 sm:mb-8" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-            <p className="text-sm font-medium mb-1" style={{ color: "var(--text)" }}>
-              {t("firma.financneUdajeNedostupne")}
-            </p>
-            <p className="text-xs" style={{ color: "var(--text-muted)" }}>
-              {t("firma.financneUdajeNedostupneDesc")}
-            </p>
-          </div>
-        )}
+        ) : (() => {
+          const foundedDate = company.establishedAt ? new Date(company.establishedAt) : null;
+          const foundedYear = foundedDate && !isNaN(foundedDate.getTime()) ? foundedDate.getFullYear() : null;
+          const now = new Date();
+          const currentYear = now.getFullYear();
+          const currentMonth = now.getMonth() + 1;
+          const isSameYear = foundedYear != null && foundedYear >= currentYear;
+          const isPrevYearGrace = foundedYear != null && foundedYear === currentYear - 1 && currentMonth <= 6;
+
+          const title = isSameYear
+            ? t("firma.financneUdajeNovozalozenaTitle", { year: foundedYear! })
+            : isPrevYearGrace
+              ? t("firma.financneUdajeLehotaTitle", { year: foundedYear! })
+              : t("firma.financneUdajeNedostupne");
+
+          const desc = isSameYear
+            ? t("firma.financneUdajeNovozalozenaDesc", { year: foundedYear!, nextYear: foundedYear! + 1 })
+            : isPrevYearGrace
+              ? t("firma.financneUdajeLehotaDesc", { year: foundedYear!, currentYear })
+              : t("firma.financneUdajeNedostupneDesc");
+
+          return (
+            <div className="rounded-lg p-4 mb-6 sm:mb-8" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+              <p className="text-sm font-medium mb-1" style={{ color: "var(--text)" }}>
+                {title}
+              </p>
+              <p className="text-xs" style={{ color: "var(--text-muted)" }}>
+                {desc}
+              </p>
+            </div>
+          );
+        })()}
 
         {/* ── COMPACT FINANCIAL SUMMARY + SECTION JUMP BAR ── */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 mb-5 py-2.5 px-3.5 rounded-xl no-print" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>

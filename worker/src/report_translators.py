@@ -217,6 +217,9 @@ _FINDINGS_TRANSLATIONS = [
     (r"POZOR:\s*Pre IČO (\d+) sa našlo (\d+) záznamov v UVO \(zobrazených na (\d+) (strane|stranách)\)\.\s*Odporúčame skontrolovať záznamy vo vygenerovanom PDF\.", "scr_uvo_records_found_warn", {}),
     # Register účtovných závierok
     (r"Účtovná závierka nájdená pre IČO (\d+) v Registri účtovných závierok\.", "scr_registeruz_found", {}),
+    (r"Spoločnosť bola založená (\d{2}\.\d{2}\.\d{4}) \(v tom istom roku.*31\.03\.(\d{4})\)\.", "scr_registeruz_newly_founded_same_year", {}),
+    (r"Spoločnosť bola založená (\d{2}\.\d{2}\.\d{4}) — prvá účtovná závierka za rok (\d{4}).*31\.03\.(\d{4}).*", "scr_registeruz_newly_founded_grace", {}),
+    (r"Spoločnosť je evidovaná v Registri účtovných závierok \(založená (\d{2}\.\d{2}\.\d{4})\), ale nemá uložené žiadne účtovné závierky\.", "scr_registeruz_older_no_statements", {}),
     (r"Spoločnosť je evidovaná v Registri účtovných závierok, ale zatiaľ nemá uložené žiadne účtovné závierky.*", "scr_registeruz_no_statements", {}),
     # Tax reliability rating (with IČO and company name)
     (r"IČO:\s*(\d+)\s*[-—]\s*(.+?)\s*[-—]\s*Hodnotenie:\s*vysoko spoľahlivý", "scr_tax_reliability_high", {}),
@@ -241,6 +244,15 @@ def _translate_scraper_findings(raw: str, i18n: dict) -> str:
                 kwargs["ico"] = groups[0]
             elif i18n_key in ("scr_dph_registered", "scr_dph_excess_found", "scr_income_tax_registered", "scr_rpo_found", "scr_registeruz_found") and groups:
                 kwargs["ico"] = groups[0]
+            elif i18n_key == "scr_registeruz_newly_founded_same_year" and len(groups) >= 2:
+                kwargs["date"] = groups[0]
+                kwargs["next_year"] = groups[1]
+            elif i18n_key == "scr_registeruz_newly_founded_grace" and len(groups) >= 3:
+                kwargs["date"] = groups[0]
+                kwargs["year"] = groups[1]
+                kwargs["current_year"] = groups[2]
+            elif i18n_key == "scr_registeruz_older_no_statements" and groups:
+                kwargs["date"] = groups[0]
             elif i18n_key in ("scr_found_court_decisions", "scr_court_decisions_found") and groups:
                 kwargs["parts"] = groups[0]
             elif i18n_key in ("scr_crz_contracts_found", "scr_crz_contracts_found_warn") and len(groups) >= 6:

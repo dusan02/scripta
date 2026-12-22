@@ -213,6 +213,10 @@ const cz: Dict = {
   "firma.metodologiaLink": "Slovník pojmů →",
   "firma.financneUdajeNedostupne": "Finanční údaje nejsou dostupné",
   "firma.financneUdajeNedostupneDesc": "V RÚZ nemáme dostupnou účetní závěrku pro tuto firmu.",
+  "firma.financneUdajeNovozalozenaTitle": "Účetní závěrky zatím nejsou dostupné (firma vznikla v roce {year})",
+  "firma.financneUdajeNovozalozenaDesc": "Společnost byla založena v roce {year} — první účetní období ještě neskončilo, proto zatím nemá v RÚZ uloženou účetní závěrku (první zákonná lhůta je 31.03.{nextYear}).",
+  "firma.financneUdajeLehotaTitle": "Účetní závěrka za rok {year} zatím není zveřejněna",
+  "firma.financneUdajeLehotaDesc": "Společnost vznikla v roce {year} a zákonná lhůta pro uložení první závěrky do RÚZ (31.03.{currentYear}, příp. 30.06.{currentYear} při odkladu) ještě běží.",
 
   // ── Company page hardcoded strings ──
   "firma.kpiTrzby": "Tržby",

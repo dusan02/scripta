@@ -303,6 +303,10 @@ const hu: Dict = {
   "firma.metodologiaLink": "Szótár →",
   "firma.financneUdajeNedostupne": "Pénzügyi adatok nem érhetők el",
   "firma.financneUdajeNedostupneDesc": "A RÚZ-ban nem áll rendelkezésre pénzügyi beszámoló ehhez a cégnél.",
+  "firma.financneUdajeNovozalozenaTitle": "A pénzügyi beszámolók még nem érhetők el (alapítás: {year})",
+  "firma.financneUdajeNovozalozenaDesc": "A társaságot {year}-ban alapították — az első üzleti év még nem zárult le, így a RÚZ-ban még nem szerepel beszámoló (első törvényes határidő: 31.03.{nextYear}).",
+  "firma.financneUdajeLehotaTitle": "A(z) {year}. évi beszámoló még nem jelent meg",
+  "firma.financneUdajeLehotaDesc": "A társaság {year}-ban alakult, a RÚZ-ba történő benyújtási határidő (31.03.{currentYear}, halasztással 30.06.{currentYear}) még nyitva áll.",
 
   // ── Company page hardcoded strings ──
   "firma.kpiTrzby": "Árbevétel",

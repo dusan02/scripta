@@ -575,7 +575,10 @@ async def process_company(
             downloaded_files = []
 
     if not downloaded_files:
-        if _ruz_sentinel in ("__ENTITY_NOT_FOUND__", "__NO_STATEMENTS__", "__DATA_NOT_PUBLIC__"):
+        if _ruz_sentinel and (
+            _ruz_sentinel in ("__ENTITY_NOT_FOUND__", "__DATA_NOT_PUBLIC__")
+            or _ruz_sentinel.startswith("__NO_STATEMENTS__")
+        ):
             logger.info(f"[PIPELINE] RÚZ pre IČO {ico}: bez finančných výkazov ({_ruz_sentinel}) — pokračujem bez finančnej analýzy")
         else:
             logger.error(f"[PIPELINE] CRITICAL: Žiadne finančné výkazy z RÚZ pre IČO {ico} — report bude bez finančnej analýzy!")
