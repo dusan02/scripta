@@ -1,6 +1,7 @@
 "use client";
 
-import { useT } from "@/components/LanguageProvider";
+import { useT, useLang } from "@/components/LanguageProvider";
+import { fmtDateBratislava } from "@/lib/format";
 
 type SourceInfo = {
   name: string;
@@ -10,6 +11,7 @@ type SourceInfo = {
 
 export function DataSourcesSection({ sources, noHeading }: { sources: SourceInfo[]; noHeading?: boolean }) {
   const t = useT();
+  const { lang } = useLang();
   if (sources.length === 0) return null;
 
   return (
@@ -35,7 +37,7 @@ export function DataSourcesSection({ sources, noHeading }: { sources: SourceInfo
             {src.syncedAt && (
               <div className="text-xs mt-0.5" style={{ color: "var(--text-muted)" }}>
                 {t("firma.aktualizovane") || "Aktualizované"}:{" "}
-                {new Date(src.syncedAt).toLocaleDateString("sk-SK")}
+                {fmtDateBratislava(src.syncedAt, lang)}
               </div>
             )}
           </div>

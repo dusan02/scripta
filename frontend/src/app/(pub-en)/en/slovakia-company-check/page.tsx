@@ -6,7 +6,7 @@ export const revalidate = 86400;
 const SITE_URL = "https://verifa.sk";
 
 export const metadata: Metadata = {
-  title: "Slovakia Company Check in 10 Minutes — Official Registries, Debts & PDF Risk Report | Verifa.sk",
+  title: { absolute: "Slovakia Company Check in 10 Minutes — Official Registries, Debts & PDF Risk Report | Verifa.sk" },
   description:
     "Verify any Slovak company before wiring money or signing a contract. 25 live official Slovak registries, tax/social/health debts, executions, 5-year RÚZ financials & English AI Auditor Verdict in one PDF for €6.90.",
   alternates: {

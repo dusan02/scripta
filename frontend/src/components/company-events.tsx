@@ -1,7 +1,8 @@
 "use client";
 
 import { ChartCard } from "@/components/firma-ui";
-import { useT } from "@/components/LanguageProvider";
+import { useT, useLang } from "@/components/LanguageProvider";
+import { fmtDateBratislava, fmtEurExact } from "@/lib/format";
 
 type CompanyEvent = {
   id: string;
@@ -40,6 +41,7 @@ const SOURCE_LABELS: Record<string, string> = {
 
 export function CompanyEvents({ events, noHeading }: { events: CompanyEvent[]; noHeading?: boolean }) {
   const t = useT();
+  const { lang } = useLang();
   if (events.length === 0) return null;
 
   return (
@@ -77,7 +79,7 @@ export function CompanyEvents({ events, noHeading }: { events: CompanyEvent[]; n
                   </span>
                   {ev.eventDate && (
                     <span className="text-xs whitespace-nowrap" style={{ color: "var(--text-muted)" }}>
-                      {new Date(ev.eventDate).toLocaleDateString("sk-SK")}
+                      {fmtDateBratislava(ev.eventDate, lang)}
                     </span>
                   )}
                 </div>
@@ -87,7 +89,7 @@ export function CompanyEvents({ events, noHeading }: { events: CompanyEvent[]; n
               </p>
               {ev.amount != null && ev.amount > 0 && (
                 <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-                  Suma: {ev.amount.toLocaleString("sk-SK", { style: "currency", currency: "EUR" })}
+                  Suma: {fmtEurExact(ev.amount, lang)} €
                 </p>
               )}
             </div>

@@ -42,7 +42,7 @@ export default function RoiSection() {
         {/* Sliders — side by side on desktop */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           <div>
-            <label className="block text-xs font-semibold mb-2 text-center" style={{ color: "var(--text)" }}>
+            <label htmlFor="roi-hours" className="block text-xs font-semibold mb-2 text-center" style={{ color: "var(--text)" }}>
               {t("home.roiSliderLabel")}
             </label>
             <div className="text-center mb-1">
@@ -51,6 +51,8 @@ export default function RoiSection() {
               </span>
             </div>
             <input
+              id="roi-hours"
+              name="roiHours"
               type="range"
               min="0.5"
               max="6"
@@ -63,7 +65,7 @@ export default function RoiSection() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-2 text-center" style={{ color: "var(--text)" }}>
+            <label htmlFor="roi-rate" className="block text-xs font-semibold mb-2 text-center" style={{ color: "var(--text)" }}>
               {t("home.roiHourlyRate")}
             </label>
             <div className="text-center mb-1">
@@ -72,6 +74,8 @@ export default function RoiSection() {
               </span>
             </div>
             <input
+              id="roi-rate"
+              name="roiRate"
               type="range"
               min="15"
               max="50"

@@ -113,12 +113,16 @@ function CheckoutContent() {
 
         // Paddle.js v2 emits lifecycle events under `data.name` (keep `data.event` fallback).
         const guestLangParam = params.get("lang");
+        const guestIcoParam = (params.get("ico") || "").replace(/\D/g, "").slice(0, 8);
         const safeGuestLang =
           guestLangParam === "en" || guestLangParam === "de" ? guestLangParam : null;
         const guestDonePath = safeGuestLang
           ? `/objednat/hotovo?lang=${safeGuestLang}`
           : "/objednat/hotovo";
-        const guestBackPath = safeGuestLang ? `/objednat?lang=${safeGuestLang}` : "/objednat";
+        const backQs = new URLSearchParams();
+        if (guestIcoParam.length === 8) backQs.set("ico", guestIcoParam);
+        if (safeGuestLang) backQs.set("lang", safeGuestLang);
+        const guestBackPath = backQs.toString() ? `/objednat?${backQs.toString()}` : "/objednat";
 
         const handlePaddleEvent = (data: any) => {
           const eventName = data?.name || data?.event;

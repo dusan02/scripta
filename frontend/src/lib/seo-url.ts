@@ -21,7 +21,7 @@
  */
 
 import { slugify } from "@/lib/slug";
-import { getNaceSections, getKrajLabel, getKrajOptions } from "@/lib/screener";
+import { getNaceSections, getKrajLabel, getKrajOptions } from "@/lib/screener-constants";
 
 // ── NACE section → slug mapping ──────────────────────────────────────
 
@@ -85,8 +85,8 @@ export function getAllNaceSlugs(): Array<{ section: string; slug: string }> {
 const KRAJ_SLUG_MAP: Record<string, string> = {
   SK010: "bratislavsky-kraj",
   SK021: "trnavsky-kraj",
-  SK022: "nitriansky-kraj",
-  SK023: "trenciansky-kraj",
+  SK022: "trenciansky-kraj",
+  SK023: "nitriansky-kraj",
   SK031: "zilinsky-kraj",
   SK032: "banskobystricky-kraj",
   SK041: "presovsky-kraj",

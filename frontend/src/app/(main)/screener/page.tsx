@@ -338,7 +338,7 @@ export default async function ScreenerPage({
               >
                 <p className="text-sm mb-3" style={{ color: "var(--text-secondary)" }}>
                   Zobrazených {resultLimit} z {total.toLocaleString("sk-SK")} firiem.
-                  Prihláste sa pre pagination a až 50 výsledkov na stránku.
+                  Prihláste sa pre stránkovanie a až 50 výsledkov na stránku.
                 </p>
                 <Link
                   href="/login"
@@ -361,7 +361,7 @@ export default async function ScreenerPage({
             {buildSeoText(searchParams, total)}
           </p>
           <p className="text-sm leading-relaxed mt-2">
-            Screener firiem Verifa.sk umožňuje filtrovanie podľa odvetvia (NACE), právnej formy, regiónu, mesta, finančných ukazovateľov (tržby, zisk, aktíva, vlastné imanie) a roku založenia. Dáta pochádzajú z Registru účtovných jednotiek (RÚZ) a Obchodného registra SR (ORSR).
+            Screener firiem Verifa.sk umožňuje filtrovanie podľa odvetvia (NACE), právnej formy, regiónu, mesta, finančných ukazovateľov (tržby, zisk, aktíva, vlastné imanie) a roku založenia. Dáta pochádzajú z Registra účtovných závierok (RÚZ) a Obchodného registra SR (ORSR).
           </p>
         </div>
 

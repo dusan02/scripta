@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
-import { getGlossaryTermsByCategory, glossaryTerms } from "@/lib/glossary";
-import { getLangFromHeaders, generatePageMetadata } from "@/lib/seo";
+import { getGlossaryTermsByCategory } from "@/lib/glossary";
+import { generatePageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const h = await headers();
-  const lang = getLangFromHeaders(h);
-  return generatePageMetadata("slovnik", lang);
+  return generatePageMetadata("slovnik", "sk");
 }
 
 export default function GlossaryPage() {

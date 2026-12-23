@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { glossaryTerms, getGlossaryTerm } from "@/lib/glossary";
-import { getLangFromHeaders, getHreflangAlternates, getOgLocale } from "@/lib/seo";
+import { getHreflangAlternates, getOgLocale } from "@/lib/seo";
 import { safeJsonLd } from "@/lib/seo/safe-json-ld";
 import { GlossaryFeaturedFirms } from "@/components/glossary-featured-firms";
 import { PublicCompanySearch } from "@/components/PublicCompanySearch";
@@ -19,11 +18,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: "Pojem nenájdený" };
   }
 
-  const h = await headers();
-  const lang = getLangFromHeaders(h);
-  const path = `/slovnik/${term.slug}`;
-
   const title = term.seoTitle || `${term.title} — čo to je a ako ho využiť | Verifa.sk`;
+  const ogTitle = title.includes("Verifa") ? title : `${title} | Verifa.sk`;
 
   return {
     title: { absolute: title },
@@ -33,10 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       languages: getHreflangAlternates(path),
     },
     openGraph: {
-      title: `${title} | Verifa.sk`,
+      title: ogTitle,
       description: term.shortDescription,
       type: "article",
-      locale: getOgLocale(lang),
+      locale: getOgLocale("sk"),
     },
   };
 }
@@ -231,7 +227,7 @@ export default function GlossaryTermPage({ params }: { params: { slug: string } 
         </div>
 
         {/* Internal linking: top firms by revenue — helps Google discover company pages */}
-        <GlossaryFeaturedFirms />
+        <GlossaryFeaturedFirms lang="sk" />
 
         <div>
           <h3 style={{ fontSize: 16, fontWeight: 700, marginBottom: 16 }}>Súvisiace pojmy</h3>

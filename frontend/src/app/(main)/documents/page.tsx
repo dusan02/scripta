@@ -2,10 +2,6 @@
 
 import { useT } from "@/components/LanguageProvider";
 import Link from "next/link";
-import { useSession } from "next-auth/react";
-import NavBar from "@/components/NavBar";
-import LandingNav from "@/components/landing/LandingNav";
-import LandingFooter from "@/components/landing/LandingFooter";
 import { FileIcon, DownloadIcon } from "@/components/icons";
 
 function DocCard({
@@ -94,13 +90,10 @@ function ViewButton({ href, label }: { href: string; label: string }) {
 
 export default function DocumentsPage() {
   const t = useT();
-  const { data: session } = useSession();
-  const isAnonymous = !session;
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", color: "var(--text)" }}>
-      {isAnonymous ? <LandingNav /> : <NavBar />}
-      <div className="max-w-[900px] mx-auto px-4 sm:px-6 py-8 sm:py-12" style={{ paddingTop: isAnonymous ? "140px" : "80px" }}>
+    <div style={{ background: "var(--bg)", color: "var(--text)" }}>
+      <div className="max-w-[900px] mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-12 sm:pb-16">
       {/* Header */}
       <div className="mb-8 sm:mb-10">
         <h1 className="text-2xl sm:text-3xl font-bold mb-2" style={{ color: "var(--text)" }}>{t("docs.title")}</h1>
@@ -172,7 +165,6 @@ export default function DocumentsPage() {
         </Link>
       </div>
       </div>
-      {isAnonymous && <LandingFooter />}
     </div>
   );
 }

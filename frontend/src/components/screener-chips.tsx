@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { toURLSearchParams } from "@/lib/url";
-import { getKrajLabel, getNaceSectionLabel, type ScreenerFilterOptions } from "@/lib/screener";
+import { getKrajLabel, getNaceSectionLabel, type ScreenerFilterOptions } from "@/lib/screener-constants";
 
 type Props = {
   searchParams: Record<string, string | string[] | undefined>;

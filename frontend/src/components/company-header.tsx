@@ -4,6 +4,8 @@ import Link from "next/link";
 import { fmtYear, fmtEUR } from "@/lib/format";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { naceSectionToSlug } from "@/lib/seo-url";
+import { okresName } from "@/lib/okres-map";
+import { KRAJ_LABELS } from "@/lib/screener-constants";
 
 type CompanyInfo = {
   ico: string;
@@ -23,44 +25,7 @@ type CompanyInfo = {
   ruzReportingStatus: string | null;
 };
 
-const KRAJ_NAMES: Record<string, string> = {
-  SK010: "Bratislavský kraj",
-  SK021: "Trnavský kraj",
-  SK022: "Nitriansky kraj",
-  SK023: "Trenčiansky kraj",
-  SK031: "Žilinský kraj",
-  SK032: "Banskobystrický kraj",
-  SK041: "Prešovský kraj",
-  SK042: "Košický kraj",
-};
-
-const OKRES_NAMES: Record<string, string> = {
-  SK0101: "Bratislava I", SK0102: "Bratislava II", SK0103: "Bratislava III",
-  SK0104: "Bratislava IV", SK0105: "Bratislava V", SK0106: "Malacky",
-  SK0107: "Pezinok", SK0108: "Senec",
-  SK0201: "Dunajská Streda", SK0202: "Galanta", SK0203: "Hlohovec",
-  SK0204: "Piešťany", SK0205: "Senica", SK0206: "Skalica", SK0207: "Trnava",
-  SK0301: "Komárno", SK0302: "Levice", SK0303: "Nitra", SK0304: "Nové Zámky",
-  SK0305: "Topoľčany", SK0306: "Zlaté Moravce", SK0307: "Šaľa",
-  SK0401: "Bánovce nad Bebravou", SK0402: "Ilava", SK0403: "Myjava",
-  SK0404: "Partizánske", SK0405: "Považská Bystrica", SK0406: "Prievidza",
-  SK0407: "Púchov", SK0408: "Trenčín", SK0409: "Nové Mesto nad Váhom",
-  SK0501: "Bytča", SK0502: "Čadca", SK0503: "Dolný Kubín", SK0504: "Kysucké Nové Mesto",
-  SK0505: "Liptovský Mikuláš", SK0506: "Martin", SK0507: "Namestovo",
-  SK0508: "Ružomberok", SK0509: "Turčianske Teplice", SK0510: "Tvrdošín",
-  SK0511: "Žilina",
-  SK0601: "Banská Štiavnica", SK0602: "Banská Bystrica", SK0603: "Brezno",
-  SK0604: "Detva", SK0605: "Krupina", SK0606: "Lučenec", SK0607: "Poltár",
-  SK0608: "Revúca", SK0609: "Rimavská Sobota", SK0610: "Veľký Krtíš",
-  SK0611: "Zvolen", SK0612: "Žarnovica", SK0613: "Žiar nad Hronom",
-  SK0701: "Bardejov", SK0702: "Humenné", SK0703: "Kežmarok", SK0704: "Levoča",
-  SK0705: "Medzilaborce", SK0706: "Poprad", SK0707: "Prešov", SK0708: "Sabinov",
-  SK0709: "Snina", SK0710: "Stará Ľubovňa", SK0711: "Stropkov", SK0712: "Svidník",
-  SK0713: "Vranov nad Topľou",
-  SK0801: "Gelnica", SK0802: "Košice I", SK0803: "Košice II", SK0804: "Košice III",
-  SK0805: "Košice IV", SK0806: "Košice-okolie", SK0807: "Michalovce", SK0808: "Rožňava",
-  SK0809: "Sobrance", SK0810: "Spišská Nová Ves", SK0811: "Trebišov",
-};
+const KRAJ_NAMES = KRAJ_LABELS;
 
 function slugifyCity(city: string): string {
   return city
@@ -89,7 +54,7 @@ export function CompanyHeader({ company, latestYear, riskCount }: { company: Com
   const latestYearPart = latestYear ? t("company.descLatestYear", { year: String(latestYear) }) : "";
 
   const krajLabel = company.kraj ? KRAJ_NAMES[company.kraj] || company.kraj : null;
-  const okresLabel = company.okres ? OKRES_NAMES[company.okres] || company.okres : null;
+  const okresLabel = company.okres ? okresName(company.okres) : null;
   const naceSection = getNaceSection(company.naceCode);
 
   const legalStatusLabel: Record<string, string> = {

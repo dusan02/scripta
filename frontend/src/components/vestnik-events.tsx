@@ -1,7 +1,8 @@
 "use client";
 
 import { ChartCard } from "@/components/firma-ui";
-import { useT } from "@/components/LanguageProvider";
+import { useT, useLang } from "@/components/LanguageProvider";
+import { fmtDateBratislava } from "@/lib/format";
 
 type VestnikEvent = {
   id: string;
@@ -20,6 +21,7 @@ const SEVERITY_STYLES: Record<string, { color: string; bg: string; labelKey: str
 
 export function VestnikEvents({ events, noHeading }: { events: VestnikEvent[]; noHeading?: boolean }) {
   const t = useT();
+  const { lang } = useLang();
   if (events.length === 0) return null;
 
   return (
@@ -50,7 +52,7 @@ export function VestnikEvents({ events, noHeading }: { events: VestnikEvent[]; n
                     {t(style.labelKey)}
                   </span>
                   <span className="text-xs whitespace-nowrap" style={{ color: "var(--text-muted)" }}>
-                    {new Date(ev.publishedAt).toLocaleDateString("sk-SK")}
+                    {fmtDateBratislava(ev.publishedAt, lang)}
                   </span>
                 </div>
               </div>

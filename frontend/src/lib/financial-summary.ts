@@ -35,12 +35,27 @@ export function generateFinancialSummary(
     parts.push(t("firma.summaryRevFlat", { name }));
   }
 
-  // Profit trend
-  const profTrend = calcTrend(num(latest.netProfitLoss), num(prev?.netProfitLoss));
-  if (profTrend?.direction === "up") {
-    parts.push(t("firma.summaryProfitUp", { pct: profTrend.pct.toFixed(0) }));
-  } else if (profTrend?.direction === "down") {
-    parts.push(t("firma.summaryProfitDown", { pct: Math.abs(profTrend.pct).toFixed(0) }));
+  // Profit / loss trend — distinguish positive profit changes from loss narrowing/deepening
+  const latestProfit = num(latest.netProfitLoss);
+  const prevProfit = num(prev?.netProfitLoss);
+  const profTrend = calcTrend(latestProfit, prevProfit);
+  if (latestProfit != null && prevProfit != null && profTrend) {
+    if (prevProfit < 0 && latestProfit < 0) {
+      // Both years in loss: rising (less negative) means loss narrowed, falling means loss deepened
+      if (profTrend.direction === "up") {
+        parts.push(t("firma.summaryLossDown", { pct: Math.abs(profTrend.pct).toFixed(0) }));
+      } else if (profTrend.direction === "down") {
+        parts.push(t("firma.summaryLossUp", { pct: Math.abs(profTrend.pct).toFixed(0) }));
+      }
+    } else if (prevProfit < 0 && latestProfit > 0) {
+      parts.push(t("firma.summaryToProfit"));
+    } else if (prevProfit > 0 && latestProfit < 0) {
+      parts.push(t("firma.summaryToLoss"));
+    } else if (profTrend.direction === "up") {
+      parts.push(t("firma.summaryProfitUp", { pct: profTrend.pct.toFixed(0) }));
+    } else if (profTrend.direction === "down") {
+      parts.push(t("firma.summaryProfitDown", { pct: Math.abs(profTrend.pct).toFixed(0) }));
+    }
   }
 
   // Margin

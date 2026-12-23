@@ -386,14 +386,16 @@ export function BalanceSankeyChart({ data }: { data: BalanceData }) {
     incomingValue[link.target] = (incomingValue[link.target] || 0) + link.value;
   }
 
+  const chartHeight = isPrint ? 300 : isMobile ? 280 : 350;
+
   return (
-    <ResponsiveContainer width="100%" height={isPrint ? 300 : isMobile ? 280 : 350} minHeight={isPrint ? 300 : isMobile ? 280 : 350}>
+    <ResponsiveContainer width="100%" height={chartHeight} minHeight={chartHeight}>
       <Sankey
         data={sankeyData}
         nodePadding={isPrint ? 8 : isMobile ? 8 : 14}
         nodeWidth={8}
         linkCurvature={0.4}
-        margin={isPrint ? { top: 8, right: 70, bottom: 8, left: 70 } : isMobile ? { top: 8, right: 50, bottom: 8, left: 50 } : { top: 10, right: 90, bottom: 10, left: 90 }}
+        margin={isPrint ? { top: 10, right: 70, bottom: 22, left: 70 } : isMobile ? { top: 10, right: 54, bottom: 22, left: 54 } : { top: 12, right: 94, bottom: 26, left: 94 }}
         node={(props: any) => {
           const { x, y, width, height, index } = props;
           const nodeData = sankeyData.nodes[index] || {};
@@ -434,6 +436,9 @@ export function BalanceSankeyChart({ data }: { data: BalanceData }) {
           // Always show name; show value only if node is tall enough (needs ~22px for both lines)
           const showName = true;
           const showValue = height >= (isPrint ? 16 : isMobile ? 18 : 22);
+          // Clamp label anchor inside SVG bounds so tiny bottom nodes never clip
+          const maxLabelY = chartHeight - (showValue ? (isMultiLine ? 24 : 18) : 12);
+          const centerY = Math.min(Math.max(y + height / 2, 12), maxLabelY);
 
           return (
             <Layer key={`node-${index}`}>
@@ -450,7 +455,7 @@ export function BalanceSankeyChart({ data }: { data: BalanceData }) {
                 <>
                   <text
                     x={labelX}
-                    y={y + height / 2 - (showValue && isMultiLine ? 6 : 0)}
+                    y={centerY - (showValue && isMultiLine ? 6 : 0)}
                     dy=".35em"
                     textAnchor={textAnchor}
                     fontSize={isPrint ? 8 : isMobile ? 9 : 10}
@@ -464,7 +469,7 @@ export function BalanceSankeyChart({ data }: { data: BalanceData }) {
                   {showValue && (
                     <text
                       x={labelX}
-                      y={y + height / 2 + (isMultiLine ? 14 : 11)}
+                      y={centerY + (isMultiLine ? 14 : 11)}
                       dy=".35em"
                       textAnchor={textAnchor}
                       fontSize={isPrint ? 7 : isMobile ? 8 : 9}

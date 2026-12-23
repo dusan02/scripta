@@ -425,7 +425,7 @@ export function generateFirmaMetadata(
       languages: alternates,
     },
     openGraph: {
-      title: `${title} | Verifa.sk`,
+      title: title.includes("| Verifa") ? title.replace(/\|\s*Verifa$/, "| Verifa.sk") : `${title} | Verifa.sk`,
       description,
       url: canonicalUrl,
       type: "website",

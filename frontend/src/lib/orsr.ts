@@ -493,7 +493,7 @@ export async function seedFromOrsr(ico: string): Promise<{
     //    First INSERT ON CONFLICT DO NOTHING to ensure row exists, then SELECT FOR UPDATE
     //    to lock it. This prevents race condition when concurrent requests seed the same IČO.
     await prisma.$transaction(async (tx) => {
-      await tx.$queryRaw`INSERT INTO "Company" (ico) VALUES (${ico}) ON CONFLICT (ico) DO NOTHING`;
+      await tx.$queryRaw`INSERT INTO "Company" (ico, "updatedAt") VALUES (${ico}, NOW()) ON CONFLICT (ico) DO NOTHING`;
       await tx.$queryRaw`SELECT 1 FROM "Company" WHERE ico = ${ico} FOR UPDATE`;
       await tx.company.update({
         where: { ico },

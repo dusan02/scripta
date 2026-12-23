@@ -16,8 +16,8 @@ type RelatedFirm = {
 const KRAJ_NAMES: Record<string, string> = {
   SK010: "Bratislavský kraj",
   SK021: "Trnavský kraj",
-  SK022: "Nitriansky kraj",
-  SK023: "Trenčiansky kraj",
+  SK022: "Trenčiansky kraj",
+  SK023: "Nitriansky kraj",
   SK031: "Žilinský kraj",
   SK032: "Banskobystrický kraj",
   SK041: "Prešovský kraj",

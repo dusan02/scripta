@@ -66,6 +66,18 @@ describe("generateFinancialSummary", () => {
     assert.ok(!s!.includes("marža"));
   });
 
+  it("describes narrowing loss without saying profit rose", () => {
+    const s = generateFinancialSummary(
+      "ZVALSTAV, s.r.o.",
+      { year: 2024, mainActivityRevenue: 500_000, netProfitLoss: -40_900 },
+      { year: 2023, mainActivityRevenue: 450_000, netProfitLoss: -50_600 },
+      "sk"
+    );
+    assert.ok(s);
+    assert.ok(s.includes("strata sa znížila o 19%"), `Got: ${s}`);
+    assert.ok(!s.includes("zisk vzrástol"), `Must not say profit rose on negative loss: ${s}`);
+  });
+
   it("no Slovak narrative leaks into non-SK languages", () => {
     for (const lang of ["en", "de", "cz", "hu", "pl"] as const) {
       const s = generateFinancialSummary(

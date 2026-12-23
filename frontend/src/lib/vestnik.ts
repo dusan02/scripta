@@ -311,8 +311,10 @@ export async function ingestVestnikForAllCompanies(): Promise<IngestResult> {
   });
 
   // Daily cron requires a valid checkpoint from a previous backfill.
-  // If no checkpoint exists, refuse to run — backfill must be done manually first.
-  if (!checkpoint || !checkpoint.lastRunSuccess || checkpoint.lastId == null) {
+  // Allow retrying after a failed run (lastRunSuccess === false) as long as
+  // we still have a valid cursor (lastId + sinceTimestamp) — otherwise a single
+  // transient API timeout permanently deadlocks the daily cron.
+  if (!checkpoint || checkpoint.lastId == null || !checkpoint.sinceTimestamp) {
     throw new Error(
       `[Vestník cron] No valid checkpoint found. Run backfill first: npx tsx src/lib/vestnik-backfill.ts`
     );

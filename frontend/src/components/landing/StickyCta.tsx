@@ -36,7 +36,7 @@ export default function StickyCta() {
             Verifa
           </span>
           <span className="hidden sm:inline text-sm truncate" style={{ color: "var(--text-muted)" }}>
-            · {t("home.heroSubtitle").slice(0, 60)}...
+            · {t("home.heroSubtitle")}
           </span>
         </div>
         <Link

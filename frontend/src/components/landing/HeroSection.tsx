@@ -13,9 +13,11 @@ export default function HeroSection() {
   const isAuthenticated = status === "authenticated";
 
   return (
-    <section className="relative overflow-hidden pt-28 pb-20 hero-pad">
-      <div className="absolute -top-50 -right-25 w-125 h-125 rounded-full opacity-[0.06] blur-[80px]" style={{ background: "var(--accent)" }} />
-      <div className="absolute top-25 -left-38 w-100 h-100 rounded-full opacity-[0.04] blur-[60px]" style={{ background: "var(--accent)" }} />
+    <section className="relative z-20 pt-28 pb-20 hero-pad">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div className="absolute -top-50 -right-25 w-125 h-125 rounded-full opacity-[0.06] blur-[80px]" style={{ background: "var(--accent)" }} />
+        <div className="absolute top-25 -left-38 w-100 h-100 rounded-full opacity-[0.04] blur-[60px]" style={{ background: "var(--accent)" }} />
+      </div>
 
       <div className="relative max-w-[900px] mx-auto text-center px-6">
         <div className="inline-block px-4 py-2 rounded-full text-[12px] font-semibold mb-5" style={{ background: "var(--accent-light)", border: "1px solid var(--accent-border)", color: "var(--accent)" }}>

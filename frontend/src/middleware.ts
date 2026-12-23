@@ -60,8 +60,8 @@ const NACE_SLUG_MAP: Record<string, string> = {
 const KRAJ_SLUG_MAP: Record<string, string> = {
   SK010: "bratislavsky-kraj",
   SK021: "trnavsky-kraj",
-  SK022: "nitriansky-kraj",
-  SK023: "trenciansky-kraj",
+  SK022: "trenciansky-kraj",
+  SK023: "nitriansky-kraj",
   SK031: "zilinsky-kraj",
   SK032: "banskobystricky-kraj",
   SK041: "presovsky-kraj",
@@ -126,6 +126,13 @@ function cacheSlug(ico: string, name: string | null) {
 export async function middleware(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;
   const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
+
+  // --- Step 0: Normalize legacy /cz/... prefix to ISO 639-1 /cs/... (308 permanent) ---
+  if (pathname === "/cz" || pathname.startsWith("/cz/")) {
+    const redirectUrl = req.nextUrl.clone();
+    redirectUrl.pathname = pathname === "/cz" ? "/cs" : `/cs${pathname.slice(3)}`;
+    return NextResponse.redirect(redirectUrl, 308);
+  }
 
   // --- Step 1: Extract language from URL prefix ---
   // /cs/pricing → rewrite to /pricing with x-verifa-lang: cz
@@ -274,18 +281,42 @@ export async function middleware(req: NextRequest) {
   }
 
   // --- Step 3b: Non-firma pages — build response with lang header + cookie ---
+  // Unprefixed public SEO routes are canonically Slovak ("sk") — enforce x-verifa-lang: sk
+  // so a stale verifa-lang=en cookie never serves English titles/SSR content on Slovak URLs.
+  const isUnprefixedPublicSeoPath =
+    !detectedLang &&
+    pathname === realPath &&
+    (realPath === "/" ||
+      realPath === "/pricing" ||
+      realPath === "/documents" ||
+      realPath === "/terms" ||
+      realPath === "/privacy" ||
+      realPath === "/dpa" ||
+      realPath === "/refund" ||
+      realPath === "/slovnik" ||
+      realPath.startsWith("/slovnik/") ||
+      realPath === "/screener" ||
+      realPath.startsWith("/screener/") ||
+      realPath === "/firmy" ||
+      realPath.startsWith("/firmy/") ||
+      realPath.startsWith("/kraj/") ||
+      realPath.startsWith("/okres/") ||
+      realPath.startsWith("/mesto/"));
+
   let langResponse: NextResponse | null = null;
   if (detectedLang) {
+    const reqHeaders = new Headers(req.headers);
+    reqHeaders.set("x-verifa-lang", detectedLang);
     if (realPath !== pathname) {
       // URL prefix detected → rewrite to real path
       const url = req.nextUrl.clone();
       url.pathname = realPath;
       // Remove ?lang= from query if present (avoid duplicate)
       url.searchParams.delete("lang");
-      langResponse = NextResponse.rewrite(url);
+      langResponse = NextResponse.rewrite(url, { request: { headers: reqHeaders } });
     } else {
       // ?lang= detected → no rewrite needed, just pass through
-      langResponse = NextResponse.next();
+      langResponse = NextResponse.next({ request: { headers: reqHeaders } });
     }
     langResponse.headers.set("x-verifa-lang", detectedLang);
     langResponse.cookies.set("verifa-lang", detectedLang, {
@@ -293,6 +324,11 @@ export async function middleware(req: NextRequest) {
       path: "/",
       sameSite: "lax",
     });
+  } else if (isUnprefixedPublicSeoPath) {
+    const reqHeaders = new Headers(req.headers);
+    reqHeaders.set("x-verifa-lang", "sk");
+    langResponse = NextResponse.next({ request: { headers: reqHeaders } });
+    langResponse.headers.set("x-verifa-lang", "sk");
   }
 
   // --- Step 5: Auth checks (on realPath, not the prefixed path) ---

@@ -6,7 +6,7 @@ export const revalidate = 86400;
 const SITE_URL = "https://verifa.sk";
 
 export const metadata: Metadata = {
-  title: "Firmenauskunft Slowakei in 10 Minuten — Handelsregister, Schulden & Bilanzanalyse (PDF) | Verifa.sk",
+  title: { absolute: "Firmenauskunft Slowakei in 10 Minuten — Handelsregister, Schulden & Bilanzanalyse (PDF) | Verifa.sk" },
   description:
     "Prüfen Sie slowakische Unternehmen vor Vorauszahlung oder Vertragsabschluss. 25 amtliche slowakische Register, Steuerschulden, Exekutionen, 5-Jahres-RÚZ-Bilanzen & deutsches Prüfurteil als PDF für 6,90 €.",
   alternates: {

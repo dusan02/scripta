@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import type { ScreenerTier } from "@/lib/screener";
+import type { ScreenerTier } from "@/lib/screener-constants";
 import { toURLSearchParams } from "@/lib/url";
 
 type FilterOption = { value: string; label: string; count?: number };
@@ -74,18 +74,62 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
       .catch(() => {});
   }, [tier]);
 
-  const applyFilter = useCallback(
-    (key: string, value: string) => {
+  // ── Debounced inputs ────────────────────────────────────────────────────────
+  // All text/number inputs use local state + debounce to avoid router.push on
+  // every keystroke, which would cause SSR rerender and scroll-to-top.
+  const DEBOUNCE_MS = 500;
+
+  const [qInput, setQInput] = useState(sp("q"));
+  const qTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const qInputRef = useRef(qInput);
+  qInputRef.current = qInput;
+
+  // Numeric filter inputs — local state, debounced router.push
+  const numericKeys = ["naceCode", "ageMin", "ageMax", "revenueMin", "revenueMax", "profitMin", "profitMax", "assetsMin", "assetsMax", "equityMin", "equityMax", "latestYear"];
+  const [numInputs, setNumInputs] = useState<Record<string, string>>({});
+  const numTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const numInputsRef = useRef(numInputs);
+  numInputsRef.current = numInputs;
+
+  // Preserve any unsubmitted debounced text/numeric inputs when a dropdown or sort changes
+  const buildMergedParams = useCallback(
+    (overrideKey?: string, overrideValue?: string) => {
+      if (qTimer.current) {
+        clearTimeout(qTimer.current);
+        qTimer.current = null;
+      }
+      for (const k of Object.keys(numTimers.current)) {
+        clearTimeout(numTimers.current[k]);
+        delete numTimers.current[k];
+      }
       const params = toURLSearchParams(searchParams);
-      if (value) {
-        params.set(key, value);
-      } else {
-        params.delete(key);
+      const currentQ = qInputRef.current.trim();
+      if (overrideKey !== "q") {
+        if (currentQ) params.set("q", currentQ);
+        else params.delete("q");
+      }
+      for (const k of numericKeys) {
+        if (k === overrideKey) continue;
+        const v = (numInputsRef.current[k] ?? "").trim();
+        if (v) params.set(k, v);
+      }
+      if (overrideKey !== undefined) {
+        if (overrideValue) params.set(overrideKey, overrideValue);
+        else params.delete(overrideKey);
       }
       params.delete("page");
+      return params;
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [searchParams],
+  );
+
+  const applyFilter = useCallback(
+    (key: string, value: string) => {
+      const params = buildMergedParams(key, value);
       router.push(`/screener?${params.toString()}`);
     },
-    [router, searchParams],
+    [buildMergedParams, router],
   );
 
   const applyAuthFilter = useCallback(
@@ -96,22 +140,21 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
         return;
       }
       // Toggle boolean filter
-      const params = toURLSearchParams(searchParams);
+      const params = buildMergedParams();
       if (params.get(key) === "1") {
         params.delete(key);
       } else {
         params.set(key, "1");
       }
-      params.delete("page");
       router.push(`/screener?${params.toString()}`);
     },
-    [router, searchParams, tier],
+    [buildMergedParams, router, tier],
   );
 
   const applySort = useCallback(
     (sortVal: string) => {
       const [field, dir] = sortVal.split("-");
-      const params = toURLSearchParams(searchParams);
+      const params = buildMergedParams();
       if (field === "latestRevenue" && dir === "desc") {
         params.delete("sort");
         params.delete("dir");
@@ -119,10 +162,9 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
         params.set("sort", field);
         params.set("dir", dir);
       }
-      params.delete("page");
       router.push(`/screener?${params.toString()}`);
     },
-    [router, searchParams],
+    [buildMergedParams, router],
   );
 
   const currentSort = sp("sort") || "latestRevenue";
@@ -137,19 +179,6 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
   const filteredCities = selectedKraj
     ? options.cities.filter(c => c.kraj === selectedKraj)
     : options.cities;
-
-  // ── Debounced inputs ────────────────────────────────────────────────────────
-  // All text/number inputs use local state + debounce to avoid router.push on
-  // every keystroke, which would cause SSR rerender and scroll-to-top.
-  const DEBOUNCE_MS = 500;
-
-  const [qInput, setQInput] = useState(sp("q"));
-  const qTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Numeric filter inputs — local state, debounced router.push
-  const numericKeys = ["naceCode", "ageMin", "ageMax", "revenueMin", "revenueMax", "profitMin", "profitMax", "assetsMin", "assetsMax", "equityMin", "equityMax", "latestYear"];
-  const [numInputs, setNumInputs] = useState<Record<string, string>>({});
-  const numTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   // Build a stable string key for searchParams to use as effect dependency
   const spKey = JSON.stringify(searchParams);
@@ -254,10 +283,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 1. Fulltext (debounced) */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-q" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Fulltext (názov / IČO)
         </label>
         <input
+          id="screener-q"
+          name="q"
           type="text"
           className={SELECT_STYLE}
           style={filterStyle(sp("q"))}
@@ -269,10 +300,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 2. NACE section */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-nace-section" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           NACE sekcia
         </label>
         <select
+          id="screener-nace-section"
+          name="naceSection"
           className={SELECT_STYLE}
           style={filterStyle(sp("naceSection"))}
           value={sp("naceSection")}
@@ -289,10 +322,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 3. NACE code */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-nace-code" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           NACE kód
         </label>
         <input
+          id="screener-nace-code"
+          name="naceCode"
           type="text"
           className={SELECT_STYLE}
           style={filterStyle(numInputs.naceCode)}
@@ -304,10 +339,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 4. Legal form */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-legal-form" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Právna forma
         </label>
         <select
+          id="screener-legal-form"
+          name="legalForm"
           className={SELECT_STYLE}
           style={filterStyle(sp("legalForm"))}
           value={sp("legalForm")}
@@ -324,10 +361,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 5. Ownership type */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-ownership-type" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Druh vlastníctva
         </label>
         <select
+          id="screener-ownership-type"
+          name="ownershipType"
           className={SELECT_STYLE}
           style={filterStyle(sp("ownershipType"))}
           value={sp("ownershipType")}
@@ -344,10 +383,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 5b. Veľkosť firmy */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-size-category" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Veľkosť firmy
         </label>
         <select
+          id="screener-size-category"
+          name="sizeCategory"
           className={SELECT_STYLE}
           style={filterStyle(sp("sizeCategory"))}
           value={sp("sizeCategory")}
@@ -364,10 +405,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 5c. Status firmy */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-status" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Status
         </label>
         <select
+          id="screener-status"
+          name="status"
           className={SELECT_STYLE}
           style={filterStyle(sp("status"))}
           value={sp("status")}
@@ -384,18 +427,19 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 6b. Kraj — first, cascades to Okres + Mesto */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-kraj" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Kraj
         </label>
         <select
+          id="screener-kraj"
+          name="kraj"
           className={SELECT_STYLE}
           style={filterStyle(sp("kraj"))}
           value={sp("kraj")}
           onChange={(e) => {
-            const params = toURLSearchParams(searchParams);
             const val = e.target.value;
+            const params = buildMergedParams("kraj", val);
             if (val) {
-              params.set("kraj", val);
               // Clear okres/city if they don't belong to the new kraj
               const curOkres = params.get("okres") || "";
               const curCity = params.get("city") || "";
@@ -405,11 +449,9 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
                 if (cityKraj && cityKraj !== val) params.delete("city");
               }
             } else {
-              params.delete("kraj");
               params.delete("okres");
               params.delete("city");
             }
-            params.delete("page");
             router.push(`/screener?${params.toString()}`);
           }}
         >
@@ -424,10 +466,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 6c. Okres — cascades from Kraj */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-okres" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Okres
         </label>
         <select
+          id="screener-okres"
+          name="okres"
           className={SELECT_STYLE}
           style={filterStyle(sp("okres"))}
           value={sp("okres")}
@@ -444,10 +488,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 6. City — cascades from Kraj */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-city" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Mesto
         </label>
         <select
+          id="screener-city"
+          name="city"
           className={SELECT_STYLE}
           style={filterStyle(sp("city"))}
           value={sp("city")}
@@ -465,10 +511,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
       {/* 7. Age (min/max) */}
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+          <label htmlFor="screener-age-min" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
             Založenie od (rokov)
           </label>
           <input
+            id="screener-age-min"
+            name="ageMin"
             type="number"
             min="0"
             className={SELECT_STYLE}
@@ -479,10 +527,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
           />
         </div>
         <div>
-          <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+          <label htmlFor="screener-age-max" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
             Založenie do (rokov)
           </label>
           <input
+            id="screener-age-max"
+            name="ageMax"
             type="number"
             min="0"
             className={SELECT_STYLE}
@@ -502,10 +552,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* 12. Latest year */}
       <div>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-latest-year" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Posledný rok dát (od)
         </label>
         <input
+          id="screener-latest-year"
+          name="latestYear"
           type="number"
           min="2000"
           max="2030"
@@ -525,10 +577,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
         <div className="space-y-2">
           {/* RÚZ reporting */}
           <div>
-            <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+            <label htmlFor="screener-ruz-reporting" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
               RÚZ závierky
             </label>
             <select
+              id="screener-ruz-reporting"
+              name="ruzReporting"
               className={SELECT_STYLE}
               style={filterStyle(sp("ruzReporting"))}
               value={sp("ruzReporting") ?? ""}
@@ -542,10 +596,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
           </div>
           {/* Has financials */}
           <div>
-            <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+            <label htmlFor="screener-has-financials" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
               Finančné dáta
             </label>
             <select
+              id="screener-has-financials"
+              name="hasFinancials"
               className={SELECT_STYLE}
               style={filterStyle(sp("hasFinancials"))}
               value={sp("hasFinancials") ?? ""}
@@ -581,6 +637,7 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
             return (
               <label
                 key={key}
+                htmlFor={`screener-auth-${key}`}
                 className="flex items-center gap-2 text-sm cursor-pointer"
                 style={{ color: isLocked ? "var(--text-muted)" : "var(--text)" }}
                 onClick={(e) => {
@@ -591,6 +648,8 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
                 }}
               >
                 <input
+                  id={`screener-auth-${key}`}
+                  name={key}
                   type="checkbox"
                   checked={isActive && !isLocked}
                   disabled={isLocked}
@@ -609,10 +668,12 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
 
       {/* Sort */}
       <div className="pt-3 border-t" style={{ borderColor: "var(--border)" }}>
-        <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+        <label htmlFor="screener-sort" className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
           Zoradiť
         </label>
         <select
+          id="screener-sort"
+          name="sort"
           className={SELECT_STYLE}
           style={{ background: "var(--bg)", borderColor: "var(--border)", color: "var(--text)" }}
           value={`${currentSort}-${currentDir}`}
@@ -674,6 +735,9 @@ export function ScreenerFilters({ options, tier, appliedFilters, searchParams }:
               Uložiť vyhľadávanie
             </h4>
             <input
+              id="screener-save-name"
+              name="saveName"
+              aria-label="Názov vyhľadávania"
               type="text"
               autoFocus
               value={saveName}
@@ -759,11 +823,14 @@ function FinancialRange({
   const SELECT_STYLE = "w-full rounded-lg px-3 py-2 text-sm border transition-colors";
   return (
     <div>
-      <label className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
+      <label htmlFor={`screener-${minKey}`} className="text-xs font-medium block mb-1" style={{ color: "var(--text-secondary)" }}>
         {label}
       </label>
       <div className="grid grid-cols-2 gap-2">
         <input
+          id={`screener-${minKey}`}
+          name={minKey}
+          aria-label={`${label} minimum`}
           type="number"
           className={SELECT_STYLE}
           style={numInputs[minKey] ? ACTIVE_FILTER_STYLE : INACTIVE_FILTER_STYLE}
@@ -772,6 +839,9 @@ function FinancialRange({
           onChange={(e) => setNum(minKey, e.target.value)}
         />
         <input
+          id={`screener-${maxKey}`}
+          name={maxKey}
+          aria-label={`${label} maximum`}
           type="number"
           className={SELECT_STYLE}
           style={numInputs[maxKey] ? ACTIVE_FILTER_STYLE : INACTIVE_FILTER_STYLE}

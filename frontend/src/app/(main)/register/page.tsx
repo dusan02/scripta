@@ -226,15 +226,19 @@ function RegisterForm() {
           <div className="flex items-start gap-2" style={{ marginTop: "4px" }}>
             <input
               id="register-consent"
+              name="consent"
               type="checkbox"
               required
               style={{ marginTop: 3, flexShrink: 0 }}
             />
-            <label htmlFor="register-consent" className="text-[12px]" style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}>
-              Súhlasím s{" "}
-              <a href="/terms" style={{ color: "var(--accent)", textDecoration: "none" }}>podmienkami používania</a>,{" "}
-              <a href="/privacy" style={{ color: "var(--accent)", textDecoration: "none" }}>zásadami ochrany osobných údajov</a> a{" "}
-              <a href="/dpa" style={{ color: "var(--accent)", textDecoration: "none" }}>dohodou o spracúvaní údajov (DPA)</a>.
+            <label htmlFor="register-consent" className="text-[12px] block" style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}>
+              {"Súhlasím s "}
+              <a href="/terms" className="inline" style={{ color: "var(--accent)", textDecoration: "none" }}>podmienkami používania</a>
+              {", "}
+              <a href="/privacy" className="inline" style={{ color: "var(--accent)", textDecoration: "none" }}>zásadami ochrany osobných údajov</a>
+              {" a "}
+              <a href="/dpa" className="inline" style={{ color: "var(--accent)", textDecoration: "none" }}>dohodou o spracúvaní údajov (DPA)</a>
+              {"."}
             </label>
           </div>
 

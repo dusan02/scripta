@@ -4,7 +4,34 @@ import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { buildCompanyUrl } from "@/lib/slug";
 import { getLangFromHeaders } from "@/lib/seo";
-import { localizePath } from "@/lib/i18n";
+import { localizePath, type Lang } from "@/lib/i18n";
+
+const FEATURED_COPY: Record<Lang, { title: string; subtitle: string }> = {
+  sk: {
+    title: "Najväčšie slovenské firmy",
+    subtitle: "Preverte finančné údaje a rizikové signály týchto firiem v ich verejných profiloch na Verifa.sk.",
+  },
+  cz: {
+    title: "Největší slovenské firmy",
+    subtitle: "Prověřte finanční údaje a rizikové signály těchto firem v jejich veřejných profilech na Verifa.sk.",
+  },
+  de: {
+    title: "Größte slowakische Unternehmen",
+    subtitle: "Prüfen Sie Finanzdaten und Risikosignale dieser Unternehmen in ihren öffentlichen Profilen auf Verifa.sk.",
+  },
+  en: {
+    title: "Largest Slovak companies",
+    subtitle: "Check financial data and risk signals of these companies in their public profiles on Verifa.sk.",
+  },
+  hu: {
+    title: "Legnagyobb szlovák vállalatok",
+    subtitle: "Tekintse meg e vállalatok pénzügyi adatait és kockázati jeleit nyilvános profiljukban a Verifa.sk oldalon.",
+  },
+  pl: {
+    title: "Największe słowackie firmy",
+    subtitle: "Sprawdź dane finansowe i sygnały ryzyka tych spółek w ich publicznych profilach na Verifa.sk.",
+  },
+};
 
 const getCachedFeaturedFirms = unstable_cache(
   async (limit: number) => {
@@ -40,7 +67,7 @@ const getCachedFeaturedFirms = unstable_cache(
  *
  * Fetches the largest companies by revenue from the DB (cached 1h).
  */
-export async function GlossaryFeaturedFirms({ limit = 12 }: { limit?: number }) {
+export async function GlossaryFeaturedFirms({ limit = 12, lang: propLang }: { limit?: number; lang?: Lang }) {
   let firms: Array<{ ico: string; name: string | null; city: string | null; latestRevenue: string | null }> = [];
   try {
     firms = await getCachedFeaturedFirms(limit);
@@ -50,27 +77,17 @@ export async function GlossaryFeaturedFirms({ limit = 12 }: { limit?: number }) 
 
   if (firms.length === 0) return null;
 
-  let lang = "sk";
-  try {
-    const h = await headers();
-    lang = getLangFromHeaders(h);
-  } catch {
-    // fallback to sk
+  let lang: Lang = propLang || "sk";
+  if (!propLang) {
+    try {
+      const h = await headers();
+      lang = getLangFromHeaders(h);
+    } catch {
+      // fallback to sk
+    }
   }
 
-  const title =
-    lang === "cz"
-      ? "Největší slovenské firmy"
-      : lang === "sk"
-      ? "Najväčšie slovenské firmy"
-      : "Largest Slovak companies";
-
-  const subtitle =
-    lang === "cz"
-      ? "Prověřte finanční údaje a rizikové signály těchto firem v jejich veřejných profilech na Verifa.sk."
-      : lang === "sk"
-      ? "Preverte finančné údaje a rizikové signály týchto firiem v ich verejných profiloch na Verifa.sk."
-      : "Check financial data and risk signals of these companies in their public profiles on Verifa.sk.";
+  const { title, subtitle } = FEATURED_COPY[lang] ?? FEATURED_COPY.sk;
 
   return (
     <div style={{ marginTop: 48, marginBottom: 48 }}>

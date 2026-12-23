@@ -138,6 +138,8 @@ export function PublicCompanySearch({
           <path d="m21 21-4.3-4.3" />
         </svg>
         <input
+          id={isHero ? "hero-company-search" : "header-company-search"}
+          name="q"
           type="search"
           value={query}
           onFocus={() => {
@@ -156,7 +158,19 @@ export function PublicCompanySearch({
             }
           }}
           placeholder={effectivePlaceholder}
-          aria-label={lang === "cz" ? "Vyhledat firmu podle názvu nebo IČO" : lang === "en" ? "Search company by name or ID" : "Vyhľadať firmu podľa názvu alebo IČO"}
+          aria-label={
+            lang === "cz"
+              ? "Vyhledat firmu podle názvu nebo IČO"
+              : lang === "de"
+                ? "Unternehmen nach Name oder IČO suchen"
+                : lang === "en"
+                  ? "Search company by name or ID"
+                  : lang === "hu"
+                    ? "Cég keresése név vagy IČO alapján"
+                    : lang === "pl"
+                      ? "Wyszukaj firmę według nazwy lub IČO"
+                      : "Vyhľadať firmu podľa názvu alebo IČO"
+          }
           style={{
             width: "100%",
             height: isHero ? 52 : 36,
@@ -209,17 +223,47 @@ export function PublicCompanySearch({
         >
           {loading && results.length === 0 ? (
             <div style={{ padding: "12px 16px", fontSize: 13, color: "var(--text-muted)" }}>
-              {lang === "cz" ? "Hledám v ORSR a RÚZ…" : lang === "en" ? "Searching registries…" : "Hľadám v ORSR a RÚZ…"}
+              {lang === "cz"
+                ? "Hledám v ORSR a RÚZ…"
+                : lang === "de"
+                  ? "Suche in slowakischen Registern…"
+                  : lang === "en"
+                    ? "Searching registries…"
+                    : lang === "hu"
+                      ? "Keresés a nyilvántartásokban…"
+                      : lang === "pl"
+                        ? "Wyszukiwanie w rejestrach…"
+                        : "Hľadám v ORSR a RÚZ…"}
             </div>
           ) : results.length === 0 ? (
             <div style={{ padding: "12px 16px", fontSize: 13, color: "var(--text-muted)" }}>
-              {lang === "cz" ? "Žádná firma nebyla nalezena — " : "Žiadna firma sa nenašla — "}
+              {lang === "cz"
+                ? "Žádná firma nebyla nalezena — "
+                : lang === "de"
+                  ? "Kein Unternehmen gefunden — "
+                  : lang === "en"
+                    ? "No company found — "
+                    : lang === "hu"
+                      ? "Nem található cég — "
+                      : lang === "pl"
+                        ? "Nie znaleziono firmy — "
+                        : "Žiadna firma sa nenašla — "}
               <Link
-                href={localizePath(`/screener?q=${encodeURIComponent(query.trim())}`, lang)}
+                href={`/screener?q=${encodeURIComponent(query.trim())}`}
                 onClick={() => setOpen(false)}
                 style={{ color: "var(--accent)", fontWeight: 600 }}
               >
-                {lang === "cz" ? "otevřít rozšířené vyhledávání →" : "otvoriť rozšírené vyhľadávanie →"}
+                {lang === "cz"
+                  ? "otevřít rozšířené vyhledávání →"
+                  : lang === "de"
+                    ? "erweiterte Suche öffnen →"
+                    : lang === "en"
+                      ? "open advanced search →"
+                      : lang === "hu"
+                        ? "részletes keresés megnyitása →"
+                        : lang === "pl"
+                          ? "otwórz zaawansowane wyszukiwanie →"
+                          : "otvoriť rozšírené vyhľadávanie →"}
               </Link>
             </div>
           ) : (
@@ -280,7 +324,7 @@ export function PublicCompanySearch({
                 })}
               </ul>
               <Link
-                href={localizePath(`/screener?q=${encodeURIComponent(query.trim())}`, lang)}
+                href={`/screener?q=${encodeURIComponent(query.trim())}`}
                 onClick={() => setOpen(false)}
                 style={{
                   display: "block",
@@ -295,7 +339,15 @@ export function PublicCompanySearch({
               >
                 {lang === "cz"
                   ? `Zobrazit všechny výsledky pro „${query.trim()}“ ve screeneru →`
-                  : `Zobraziť všetky výsledky pre „${query.trim()}“ v screeneri →`}
+                  : lang === "de"
+                    ? `Alle Ergebnisse für „${query.trim()}“ im Screener anzeigen →`
+                    : lang === "en"
+                      ? `View all results for “${query.trim()}” in screener →`
+                      : lang === "hu"
+                        ? `Összes találat megtekintése: „${query.trim()}” →`
+                        : lang === "pl"
+                          ? `Pokaż wszystkie wyniki dla „${query.trim()}” →`
+                          : `Zobraziť všetky výsledky pre „${query.trim()}“ v screeneri →`}
               </Link>
             </>
           )}

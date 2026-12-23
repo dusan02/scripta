@@ -114,8 +114,10 @@ export function buildLiveCheckSummary(
     amount: any;
     metadata?: any;
     createdAt: Date | string;
-  }> = []
+  }> = [],
+  options: { lockDebtDetails?: boolean } = {}
 ): LiveCheckSummary {
+  const lockDebtDetails = options.lockDebtDetails ?? LOCK_DEBT_DETAILS;
   const checkEvents = events.filter((e) => e.eventType === "LIVE_REGISTRY_CHECK");
   const bySource = new Map<string, (typeof checkEvents)[number]>();
   for (const ev of checkEvents) {
@@ -173,9 +175,19 @@ export function buildLiveCheckSummary(
 
     const amt = ev.amount != null ? Number(ev.amount) : null;
     const validAmt = amt != null && Number.isFinite(amt) && amt > 0 ? amt : null;
-    if (rawState === "DEBT" && validAmt) {
+    const isRedactedDebt = lockDebtDetails && rawState === "DEBT";
+
+    if (rawState === "DEBT" && validAmt && !isRedactedDebt) {
       totalDebtEur += validAmt;
     }
+
+    // Never ship raw debtor records or exact euro sums in SSR HTML / RSC payload / API JSON
+    // when LOCK_DEBT_DETAILS is active — otherwise visitors can read them in DevTools or modals.
+    const safeDescription = isRedactedDebt
+      ? reg.source === "INSOLVENCY"
+        ? "Zistený záznam v insolvenčnom registri — detaily konania sú v PDF reporte."
+        : "Evidovaný záznam v registri dlžníkov — presná suma a detaily sú v PDF reporte."
+      : ev.description || reg.description;
 
     return {
       source: reg.source,
@@ -183,8 +195,8 @@ export function buildLiveCheckSummary(
       fullLabel: reg.fullLabel,
       authority: reg.authority,
       state: rawState,
-      description: ev.description || reg.description,
-      amount: validAmt,
+      description: safeDescription,
+      amount: isRedactedDebt ? null : validAmt,
       checkedAt: meta.checkedAt || new Date(ev.createdAt).toISOString(),
     };
   });

@@ -9,7 +9,7 @@ import {
   LOCK_DEBT_DETAILS,
 } from "@/lib/liveRegistryCheck";
 import { useT, useLang } from "@/components/LanguageProvider";
-import { LOCALE_MAP } from "@/lib/i18n";
+import { fmtDateTimeBratislava, fmtEurExact } from "@/lib/format";
 import {
   trackLiveCheckClick,
   trackLiveCheckStarted,
@@ -146,16 +146,36 @@ export function LiveRegistryCheck({
     : effectiveLang === "en" || effectiveLang === "de"
       ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
       : `/objednat?ico=${ico}`;
-  const locale = LOCALE_MAP[ctxLang] ?? "sk-SK";
   const getRegistryLabel = (item: LiveCheckItem): string => {
     const key = `liveCheck.reg.${item.source}`;
     const translated = t(key);
     return translated === key ? item.label : translated;
   };
 
+  const getLockedInsolvencyText = (): string => {
+    if (effectiveLang === "en") return "Insolvency proceeding detected — details in PDF report";
+    if (effectiveLang === "de") return "Insolvenzverfahren festgestellt — Details im PDF-Bericht";
+    if (effectiveLang === "cz") return "Zjištěno insolvenční řízení — detaily v PDF reportu";
+    if (effectiveLang === "hu") return "Fizetésképtelenségi eljárás észlelve — részletek a PDF jelentésben";
+    if (effectiveLang === "pl") return "Wykryto postępowanie upadłościowe — szczegóły w raporcie PDF";
+    return "Zistené insolvenčné konanie — detaily v PDF reporte";
+  };
+
+  const getLockedDebtText = (): string => {
+    if (effectiveLang === "en") return "Recorded arrears — exact amount & details in PDF report";
+    if (effectiveLang === "de") return "Rückstand festgestellt — genauer Betrag & Details im PDF-Bericht";
+    if (effectiveLang === "cz") return "Evidovaný nedoplatek — přesná částka a detaily v PDF reportu";
+    if (effectiveLang === "hu") return "Nyilvántartott tartozás — pontos összeg és részletek a PDF jelentésben";
+    if (effectiveLang === "pl") return "Stwierdzono zaległość — dokładna kwota i szczegóły w raporcie PDF";
+    return "Evidovaný nedoplatok — presná suma a detaily v PDF reporte";
+  };
+
   const getRegistryDescription = (item: LiveCheckItem): string => {
     if (item.state === "UNAVAILABLE") return "—";
     if (item.state === "RUNNING") return t("liveCheck.rowChecking");
+    if (LOCK_DEBT_DETAILS && item.state === "DEBT") {
+      return item.source === "INSOLVENCY" ? getLockedInsolvencyText() : getLockedDebtText();
+    }
     if (!isSlovak && item.state === "CLEAN") {
       const key = `liveCheck.cleanDesc.${item.source}`;
       const translated = t(key);
@@ -316,18 +336,10 @@ export function LiveRegistryCheck({
   const progressPct = Math.round((completedCount / totalCount) * 100);
 
   const formattedCheckedAt = summary.lastCheckedAt
-    ? new Date(summary.lastCheckedAt).toLocaleString(locale, {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: "Europe/Bratislava",
-      })
+    ? fmtDateTimeBratislava(summary.lastCheckedAt, effectiveLang)
     : null;
 
-  const eur = (n: number) =>
-    n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const eur = (n: number) => fmtEurExact(n, effectiveLang);
 
   const reportPriceLabel = effectiveLang === "en" ? "€6.90" : "6,90 €";
 
@@ -533,9 +545,15 @@ export function LiveRegistryCheck({
                   <div className="mt-2 text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                     {isLockedDebt ? (
                       <div className="flex flex-col gap-2">
-                        <span className="select-none blur-[4px]">
-                          {t("liveCheck.lockedDebt")}
-                        </span>
+                        {item.source === "INSOLVENCY" ? (
+                          <span className="font-medium" style={{ color: "var(--danger, #dc2626)" }}>
+                            {getLockedInsolvencyText()}
+                          </span>
+                        ) : (
+                          <span className="select-none blur-[4px]">
+                            {t("liveCheck.lockedDebt")}
+                          </span>
+                        )}
                         <Link
                           href={orderHref}
                           className="w-full inline-flex items-center justify-center min-h-[40px] text-xs font-bold px-3 py-2 rounded-lg bg-[var(--danger)] text-white no-underline text-center"
@@ -605,9 +623,15 @@ export function LiveRegistryCheck({
                       <td className="px-3.5 py-3 text-sm" style={{ color: "var(--text-secondary)" }}>
                         {isLockedDebt ? (
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="select-none blur-[4px]">
-                              {t("liveCheck.lockedDebt")}
-                            </span>
+                            {item.source === "INSOLVENCY" ? (
+                              <span className="text-xs font-medium" style={{ color: "var(--danger, #dc2626)" }}>
+                                {getLockedInsolvencyText()}
+                              </span>
+                            ) : (
+                              <span className="select-none blur-[4px]">
+                                {t("liveCheck.lockedDebt")}
+                              </span>
+                            )}
                             <Link
                               href={orderHref}
                               className="text-xs font-bold px-2.5 py-1 rounded bg-[var(--danger)] text-white no-underline"

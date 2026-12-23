@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChartCard } from "@/components/firma-ui";
 import { useT } from "@/components/LanguageProvider";
+import { fmtMonthYearBratislava } from "@/lib/format";
 
 type Person = {
   id: string;
@@ -17,8 +18,7 @@ type Person = {
 };
 
 function fmtDate(d: Date | null): string {
-  if (!d) return "";
-  return new Date(d).toLocaleDateString("sk-SK", { year: "numeric", month: "numeric" });
+  return fmtMonthYearBratislava(d);
 }
 
 function fmtFunctionPeriod(p: { functionStart: Date | null; functionEnd: Date | null }): string {

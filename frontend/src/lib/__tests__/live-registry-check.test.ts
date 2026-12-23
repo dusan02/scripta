@@ -89,17 +89,37 @@ describe("buildLiveCheckSummary", () => {
     assert.equal(s.isRunning, false);
   });
 
-  it("DEBT items sum into totalDebtEur; UNAVAILABLE never counts as clean", () => {
+  it("DEBT items sum into totalDebtEur when unlocked; UNAVAILABLE never counts as clean", () => {
     const events = [
-      makeEvent("SP_DLZNICI", { state: "DEBT", severity: "HIGH", amount: 1250.5 }),
+      makeEvent("SP_DLZNICI", { state: "DEBT", severity: "HIGH", amount: 1250.5, description: "Dlžná suma: 1 250,50 €" }),
       makeEvent("VSZP_DLZNICI", { state: "CLEAN", severity: "INFO" }),
       makeEvent("DOVERA_DLZNICI", { state: "UNAVAILABLE", severity: "LOW" }),
     ];
-    const s = buildLiveCheckSummary(ICO, events);
+    const s = buildLiveCheckSummary(ICO, events, { lockDebtDetails: false });
     assert.equal(s.debtCount, 1);
     assert.equal(s.cleanCount, 1);
     assert.equal(s.unavailableCount, 1);
     assert.equal(s.totalDebtEur, 1250.5);
+  });
+
+  it("redacts DEBT amounts and raw descriptions when lockDebtDetails is enabled (default)", () => {
+    const events = [
+      makeEvent("SP_DLZNICI", { state: "DEBT", severity: "HIGH", amount: 797.8, description: "Dlžná suma: 797,80 €" }),
+      makeEvent("UNION_DLZNICI", { state: "DEBT", severity: "HIGH", amount: 1129.71, description: "ZVALSTAV | 1129.71 | OPONICE" }),
+      makeEvent("INSOLVENCY", { state: "DEBT", severity: "CRITICAL", amount: null, description: "POZOR! Subjekt je v konkurze — sp. zn. 2K/12/2025" }),
+    ];
+    const s = buildLiveCheckSummary(ICO, events);
+    assert.equal(s.debtCount, 3);
+    assert.equal(s.totalDebtEur, 0);
+    const serialized = JSON.stringify(s);
+    assert.ok(!serialized.includes("797"), "Must not leak SP debt amount");
+    assert.ok(!serialized.includes("1129"), "Must not leak Union debt amount");
+    assert.ok(!serialized.includes("2K/12/2025"), "Must not leak raw insolvency detail");
+    for (const src of ["SP_DLZNICI", "UNION_DLZNICI", "INSOLVENCY"]) {
+      const item = s.items.find((i) => i.source === src)!;
+      assert.equal(item.state, "DEBT");
+      assert.equal(item.amount, null);
+    }
   });
 
   it("picks newest event per source", () => {

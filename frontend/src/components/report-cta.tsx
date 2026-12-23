@@ -155,18 +155,22 @@ export function CompactReportCTA({
       ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
       : localizePath(`/objednat?ico=${ico}`, ctxLang);
 
-  const label = isAuthenticated
+  const fullLabel = isAuthenticated
     ? t("firma.ctaButtonLoggedIn")
     : `${t("firma.objednatReport")} · ${priceDisplay}`;
+  const shortMobileLabel = isAuthenticated
+    ? t("firma.ctaButtonLoggedIn")
+    : `Report · ${priceDisplay}`;
 
   return (
     <Link
       href={ctaHref}
       onClick={() => fireCtaAnalytics(ico, effectiveLang, source)}
-      className="text-[11px] sm:text-xs font-bold px-3 sm:px-4 py-2.5 sm:py-2 rounded-lg transition-all hover:scale-105 whitespace-nowrap no-underline"
+      className="text-[11px] sm:text-xs font-bold px-2.5 sm:px-4 py-2 rounded-lg transition-all hover:scale-105 whitespace-nowrap no-underline"
       style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}
     >
-      {label}
+      <span className="sm:hidden">{shortMobileLabel}</span>
+      <span className="hidden sm:inline">{fullLabel}</span>
     </Link>
   );
 }

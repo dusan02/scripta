@@ -387,9 +387,9 @@ const KRAJ_INTRO: Record<string, string> = {
   SK021:
     "Región s výrazným zastúpením výrobných firiem — automobilový priemysel, priemyselné zóny a pestovanie. Kľúčové je overiť väzby firiem na dodávateľské reťazce a sezónnosť poľnohospodárskych podnikov.",
   SK022:
-    "Západoslovenský región s bohatým obchodným a priemyselným zázemím — mesta ako Trnava, Senica či Galanta majú vysokú koncentráciu výrobných a logistických firiem.",
+    "Región s tradíciou strojárstva, gumárenstva a energetiky — Trenčín, Prievidza, Považská Bystrica a Dubnica nad Váhom sústredia výrobné podniky a dodávateľov pre priemysel.",
   SK023:
-    "Región s tradíciou baníctva a energetiky, doplnený modernými výrobnými firmami v okolí Nitry a Levíc. Poľnohospodárske družstvá tu patria medzi najväčších zamestnávateľov.",
+    "Západoslovenský región so silným priemyselným a poľnohospodárskym zázemím — Nitra, Komárno, Nové Zámky, Levice a Topoľčany spájajú automobilovú výrobu, logistiku a agropotravinárstvo.",
   SK031:
     "Stredoslovenský región so silným priemyselným jadrom — strojárstvo, spracovanie kovov a dopravná infraštruktúra. Pre overovanie dodávateľov tu typicky hrajú úlohu dlhodobé kontraktové väzby.",
   SK032:
@@ -736,33 +736,33 @@ const HUB_SEO_TEMPLATES: Record<HubLang, {
 // Locative forms of kraj per language (for "in {region}" phrases)
 const KRAJ_LOCATIVE_I18N: Record<HubLang, Record<string, string>> = {
   sk: {
-    "SK010": "Bratislavskom kraji", "SK021": "Trnavskom kraji", "SK022": "Nitrianskom kraji",
-    "SK023": "Trenčianskom kraji", "SK031": "Žilinskom kraji", "SK032": "Banskobystrickom kraji",
+    "SK010": "Bratislavskom kraji", "SK021": "Trnavskom kraji", "SK022": "Trenčianskom kraji",
+    "SK023": "Nitrianskom kraji", "SK031": "Žilinskom kraji", "SK032": "Banskobystrickom kraji",
     "SK041": "Prešovskom kraji", "SK042": "Košickom kraji",
   },
   en: {
-    "SK010": "Bratislava region", "SK021": "Trnava region", "SK022": "Nitra region",
-    "SK023": "Trenčín region", "SK031": "Žilina region", "SK032": "Banská Bystrica region",
+    "SK010": "Bratislava region", "SK021": "Trnava region", "SK022": "Trenčín region",
+    "SK023": "Nitra region", "SK031": "Žilina region", "SK032": "Banská Bystrica region",
     "SK041": "Prešov region", "SK042": "Košice region",
   },
   de: {
-    "SK010": "der Bratislava-Region", "SK021": "der Trnava-Region", "SK022": "der Nitra-Region",
-    "SK023": "der Trenčín-Region", "SK031": "der Žilina-Region", "SK032": "der Banská Bystrica-Region",
+    "SK010": "der Bratislava-Region", "SK021": "der Trnava-Region", "SK022": "der Trenčín-Region",
+    "SK023": "der Nitra-Region", "SK031": "der Žilina-Region", "SK032": "der Banská Bystrica-Region",
     "SK041": "der Prešov-Region", "SK042": "der Košice-Region",
   },
   cz: {
-    "SK010": "Bratislavském kraji", "SK021": "Trnavském kraji", "SK022": "Nitrianském kraji",
-    "SK023": "Trenčianském kraji", "SK031": "Žilinském kraji", "SK032": "Banskobystrickém kraji",
+    "SK010": "Bratislavském kraji", "SK021": "Trnavském kraji", "SK022": "Trenčianském kraji",
+    "SK023": "Nitrianském kraji", "SK031": "Žilinském kraji", "SK032": "Banskobystrickém kraji",
     "SK041": "Prešovském kraji", "SK042": "Košickém kraji",
   },
   hu: {
-    "SK010": "Pozsony kerületben", "SK021": "Nagyszombat kerületben", "SK022": "Nyitra kerületben",
-    "SK023": "Trencsén kerületben", "SK031": "Zsolna kerületben", "SK032": "Besztercebánya kerületben",
+    "SK010": "Pozsony kerületben", "SK021": "Nagyszombat kerületben", "SK022": "Trencsén kerületben",
+    "SK023": "Nyitra kerületben", "SK031": "Zsolna kerületben", "SK032": "Besztercebánya kerületben",
     "SK041": "Eperjes kerületben", "SK042": "Kassa kerületben",
   },
   pl: {
-    "SK010": "kraju bratysławskim", "SK021": "kraju trnawskim", "SK022": "kraju nitrzańskim",
-    "SK023": "kraju trenczyńskim", "SK031": "kraju żylińskim", "SK032": "kraju bańskobystrzyckim",
+    "SK010": "kraju bratysławskim", "SK021": "kraju trnawskim", "SK022": "kraju trenczyńskim",
+    "SK023": "kraju nitrzańskim", "SK031": "kraju żylińskim", "SK032": "kraju bańskobystrzyckim",
     "SK041": "kraju preszowskim", "SK042": "kraju koszyckim",
   },
 };

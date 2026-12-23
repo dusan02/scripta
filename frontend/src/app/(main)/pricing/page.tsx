@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { useSession } from "next-auth/react";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
@@ -63,10 +64,16 @@ export default function PricingPage() {
   const t = useT();
   const { lang } = useLang();
   const router = useRouter();
+  const { status: sessionStatus } = useSession();
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const isIntl = lang === "en" || lang === "de";
 
   const handleCheckout = useCallback(async (planId: string) => {
+    // Anonymous visitors go straight to guest checkout — avoids firing an unauthenticated 401 POST
+    if (sessionStatus !== "authenticated") {
+      router.push(isIntl ? `/objednat?lang=${lang}&plan=intl1` : `/objednat?plan=${planId}`);
+      return;
+    }
     setCheckoutLoading(true);
     try {
       const res = await fetch("/api/billing/checkout", {
@@ -78,7 +85,6 @@ export default function PricingPage() {
       if (res.ok && data.url) {
         router.push(data.url);
       } else if (res.status === 401) {
-        // Anonymous visitor — guest checkout (ICO + email + pay, no registration)
         router.push(isIntl ? `/objednat?lang=${lang}&plan=intl1` : `/objednat?plan=${planId}`);
       } else {
         toast.error(t("pricing.checkoutChyba"));
@@ -88,7 +94,7 @@ export default function PricingPage() {
     } finally {
       setCheckoutLoading(false);
     }
-  }, [isIntl, lang, router, t]);
+  }, [isIntl, lang, router, sessionStatus, t]);
 
   return (
     <div className="max-w-[900px] mx-auto px-4 sm:px-6 pt-8 pb-8 animate-fade-in">

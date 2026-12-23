@@ -103,7 +103,7 @@ export async function POST(req: NextRequest) {
     }
 
     const response = NextResponse.json({
-      url: `/credits/checkout?planId=${encodeURIComponent(planId)}&guest=1${lang && lang !== "sk" ? `&lang=${encodeURIComponent(lang)}` : ""}`,
+      url: `/credits/checkout?planId=${encodeURIComponent(planId)}&guest=1&ico=${encodeURIComponent(ico)}${lang && lang !== "sk" ? `&lang=${encodeURIComponent(lang)}` : ""}`,
     });
     // Opaque reference only — the authoritative data (ico, email, plan) lives
     // server-side in the GuestCheckout row, so cookie tampering is harmless.

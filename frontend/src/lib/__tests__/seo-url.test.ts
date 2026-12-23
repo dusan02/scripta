@@ -82,6 +82,18 @@ function testKrajSlugMapping() {
   }
   console.log('  PASS: "bratislavsky-kraj" → SK010');
 
+  // Eurostat NUTS3 regression guard: SK022 = Trenčiansky kraj, SK023 = Nitriansky kraj
+  if (krajToSlug("SK022") !== "trenciansky-kraj") {
+    throw new Error(`FAIL: SK022 should be "trenciansky-kraj", got "${krajToSlug("SK022")}"`);
+  }
+  if (krajToSlug("SK023") !== "nitriansky-kraj") {
+    throw new Error(`FAIL: SK023 should be "nitriansky-kraj", got "${krajToSlug("SK023")}"`);
+  }
+  if (slugToKraj("trenciansky-kraj") !== "SK022" || slugToKraj("nitriansky-kraj") !== "SK023") {
+    throw new Error("FAIL: reverse NUTS3 mapping for SK022/SK023 is swapped");
+  }
+  console.log("  PASS: SK022 = trenciansky-kraj, SK023 = nitriansky-kraj");
+
   // All 8 kraje have slugs
   const allKrajSlugs = getAllKrajSlugs();
   if (allKrajSlugs.length !== 8) {

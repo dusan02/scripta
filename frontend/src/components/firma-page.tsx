@@ -24,12 +24,12 @@ import { RiskSignals } from "@/components/risk-signals";
 import { DataSourcesSection } from "@/components/data-sources";
 import { ReportCTA, CompanyFAQ } from "@/components/report-cta";
 import { parseCompanySlug } from "@/lib/slug";
-import { fmtEUR, num } from "@/lib/format";
+import { fmtEUR, fmtDateBratislava, num } from "@/lib/format";
 import { calcTrend } from "@/lib/trend";
 import { getCompanyData } from "@/lib/ruz";
 import { generateFirmaMetadata, getCanonicalUrl } from "@/lib/seo";
 import { safeJsonLd } from "@/lib/seo/safe-json-ld";
-import { translate, LOCALE_MAP, type Lang } from "@/lib/i18n";
+import { translate, type Lang } from "@/lib/i18n";
 import { RelatedFirms } from "@/components/related-firms";
 import { CrossFirmPersons, getCrossFirmPersons } from "@/components/cross-firm-persons";
 import { VestnikEvents } from "@/components/vestnik-events";
@@ -378,7 +378,7 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
                       <><span>·</span><span>{t("firma.provenanceObdobie")}: {stmts[stmts.length - 1]?.year}–{latest?.year}</span></>
                     )}
                     {company.ruzSyncedAt && (
-                      <><span>·</span><span>{t("firma.aktualizovane")}: {new Date(company.ruzSyncedAt).toLocaleDateString(LOCALE_MAP[lang])}</span></>
+                      <><span>·</span><span>{t("firma.aktualizovane")}: {fmtDateBratislava(company.ruzSyncedAt, lang)}</span></>
                     )}
                   </div>
                 </div>
