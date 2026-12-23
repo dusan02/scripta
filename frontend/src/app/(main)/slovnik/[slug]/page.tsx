@@ -18,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     return { title: "Pojem nenájdený" };
   }
 
+  const path = `/slovnik/${term.slug}`;
   const title = term.seoTitle || `${term.title} — čo to je a ako ho využiť | Verifa.sk`;
   const ogTitle = title.includes("Verifa") ? title : `${title} | Verifa.sk`;
 
