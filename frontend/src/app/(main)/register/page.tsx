@@ -169,7 +169,7 @@ function RegisterForm() {
               marginBottom: 20,
             }}
           >
-            IČO {prefilledIco} · 1. report zadarmo po aktivácii účtu
+            IČO {prefilledIco} · pripravené na preverenie po aktivácii účtu
           </div>
         )}
 

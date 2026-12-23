@@ -34,8 +34,8 @@ const en: Dict = {
   // ── Home / SearchSection ──
   "home.overenieSubjektu": "Entity Verification",
   "home.zadajteIco": "Enter a company name or IČO and we'll verify it across all available registries",
-  "home.welcomeTitle": "Welcome to Verifa! You have 1 credit to verify a company.",
-  "home.welcomeDesc": "Enter the company's IČO in the search field — we'll check it across 24+ registries and prepare a Business Risk Report.",
+  "home.welcomeTitle": "Welcome to Verifa.sk!",
+  "home.welcomeDesc": "Enter a company name or 8-digit IČO in the search box — we'll check 25+ official Slovak registries and prepare a complete Business Risk Report for €19.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Enter company name or IČO...",
@@ -48,7 +48,7 @@ const en: Dict = {
   "form.hladamFirmu": "Searching company in ORSR...",
   "form.firmaNenajdena": "Company with this VAT number was not found in ORSR.",
   "form.noCreditsTitle": "You need 1 credit for this report.",
-  "form.noCreditsDesc": "Choose a credit package to continue verifying companies.",
+  "form.noCreditsDesc": "Purchase a single report credit to generate the full PDF risk report. One-time payment, no subscription.",
   "form.buy1Report": "Buy 1 report",
   "form.buy10Reports": "Buy 10 reports",
   "form.skryt": "Hide",
@@ -214,13 +214,13 @@ const en: Dict = {
 
   // ── Report CTA ──
   "firma.ctaTrust": "Data from public Slovak registries · financial statements · legal records · corporate events",
-  "firma.ctaTrust2": "With registration · no credit card required",
-  "firma.ctaFreeTitle": "1st report free",
-  "firma.ctaFreeButton": "Get 1st report free →",
-  "firma.ctaPaidAlt": "Or order without registration ({price}) →",
+  "firma.ctaTrust2": "One-time payment · no subscription",
+  "firma.ctaFreeTitle": "Complete PDF Report",
+  "firma.ctaFreeButton": "Order PDF Report →",
+  "firma.ctaPaidAlt": "Order without registration ({price}) →",
   "firma.ctaButtonLoggedIn": "Generate PDF report →",
   "firma.ctaLoggedInNote": "Starts directly in your Verifa dashboard",
-  "firma.ctaTrustIntl": "One-time payment · no subscription · EU VAT invoice",
+  "firma.ctaTrustIntl": "One-time payment · no registration · EU VAT invoice",
 
   // ── FAQ ──
   "firma.faqTitle": "Frequently asked questions",
@@ -435,7 +435,7 @@ const en: Dict = {
 
   // ── Pricing ──
   "pricing.cennik": "Pricing",
-  "pricing.vyberteBalik": "Choose a plan that suits you. You can change or cancel anytime.",
+  "pricing.vyberteBalik": "One simple flat price for a complete Slovak company PDF report — no subscription, no registration required.",
   "pricing.najoblubenejsi": "Most popular",
   "pricing.eurMesiac": "€ / month",
   "pricing.eur": "€",
@@ -449,7 +449,7 @@ const en: Dict = {
   "pricing.platbaUspesna": "Payment successful! Credits have been added.",
   "pricing.platbaZrusena": "Payment was canceled.",
   "pricing.reportZaReport": "1 report · {price} € / report",
-  "pricing.payg1": "1× Report",
+  "pricing.payg1": "Business Risk Report",
   "pricing.payg10": "10× Report",
   "pricing.payg50": "50× Report",
   "pricing.freelance": "Freelance",
@@ -480,7 +480,7 @@ const en: Dict = {
   "pricing.incAiOdporucania": "Recommendations and proposed actions",
   "pricing.incPdfShare": "PDF report ready for sharing",
   // ── Plan subtitles ──
-  "pricing.payg1Subtitle": "One-time company verification",
+  "pricing.payg1Subtitle": "One-time complete Slovak company verification (1 PDF)",
   "pricing.payg10Subtitle": "10 reports with discount",
   "pricing.payg50Subtitle": "For accounting and audit firms",
   "pricing.freelanceSubtitle": "For freelancers and small projects",
@@ -895,8 +895,8 @@ const en: Dict = {
   "plan.expiraciaSubscription": "Subscription credits expire 60 days from allocation.",
   "plan.expiraciaAddon": "One-time credits are permanent (no expiry).",
   "plan.expiraciaRollover": "Rolled-over credits expire 60 days from rollover.",
-  "plan.jednorazoveBaliky": "One-time packages",
-  "plan.kupitKredity": "Buy credits",
+  "plan.jednorazoveBaliky": "Buy report credit",
+  "plan.kupitKredity": "Buy 1 report",
 
   // ── AI status (worker → frontend) ──
   "ai.queued": "Processing report",
@@ -928,11 +928,11 @@ const en: Dict = {
   "home.heroTitle1": "Company verification",
   "home.heroTitle2": "in one report",
   "home.heroSubtitle": "Verify a Slovak company in minutes — enter the company ID and get a PDF report from the commercial register and 24+ registries: debts, insolvency, financial analysis and Verifa Score.",
-  "home.heroCtaRegister": "Try for free → 1 free report, no card required",
-  "home.heroHintGuest": "No commitment · Get a credit to verify 1 company on sign-up",
+  "home.heroCtaRegister": "Order PDF report — €19 · no account required",
+  "home.heroHintGuest": "No registration · One-time €19 payment for a complete PDF report",
   "home.trustGdpr": "GDPR compliant",
   "home.trustNoCommitment": "No commitment",
-  "home.trustFreeReport": "1 free report",
+  "home.trustFreeReport": "No account required",
   "home.howItWorks": "How it works",
   "home.roiTitle": "Verifa vs manual verification",
   "home.roiSubtitle": "Calculate how much time and money you save.",
@@ -994,8 +994,8 @@ const en: Dict = {
   "home.faq15a": "A company is in insolvency when it is listed in the Insolvency Register (bankruptcy or restructuring). A Verifa report checks both registers automatically and also predicts bankruptcy risk via the Insolvency Score — before the company formally enters insolvency.",
   "home.navFeatures": "Features",
   "home.navPricing": "Pricing",
-  "home.ctaStart": "Start free →",
-  "home.ctaStartNow": "Get started →",
+  "home.ctaStart": "Order report — €19 →",
+  "home.ctaStartNow": "Order PDF report — €19 →",
   "checkout.loading": "Opening payment gateway...",
   "checkout.error": "Failed to load payment gateway",
   "checkout.back": "Back to credits",
@@ -1067,7 +1067,7 @@ const en: Dict = {
 
   // ── Landing page: Pricing ──
   "home.popular": "Most popular",
-  "home.startVerifying": "Start verifying",
+  "home.startVerifying": "Order PDF report →",
   "home.guaranteeLabel": "Guarantee:",
   "home.guaranteeText": "If a report cannot be generated due to a registry outage, we will refund the full amount or credit your account.",
   "home.creditsValid": "Credits",
@@ -1076,7 +1076,7 @@ const en: Dict = {
 
   // ── Landing page: CTA ──
   "home.ctaTitle": "Ready to verify a company?",
-  "home.ctaDesc": "Register and get a credit for your first report free.",
+  "home.ctaDesc": "Enter a company name or 8-digit IČO and get a complete English PDF report in 10–15 minutes for €19 — no subscription required.",
 
   // ── Landing page: Footer ──
   "home.footerContact": "Contact",
@@ -1349,7 +1349,7 @@ const en: Dict = {
   "liveCheck.colFinding": "Registry finding",
   "liveCheck.debtAmount": "Debt: {sum} €",
   "liveCheck.lockedDebt": "Recorded arrears in registry: €4,280.00",
-  "liveCheck.unlock": "🔓 Unlock amount and PDF evidence",
+  "liveCheck.unlock": "🔓 Unlock exact amount & PDF report (€19)",
   "liveCheck.modalRunning": "Live verification in official registries",
   "liveCheck.modalDone": "Check completed",
   "liveCheck.step1": "1. Request received ✓",

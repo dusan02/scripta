@@ -5,7 +5,6 @@ import bcrypt from "bcryptjs";
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { addCreditBatch } from "@/lib/credits";
 import { rateLimitByKey } from "@/lib/rateLimit";
 import { sendEmail } from "@/lib/email";
 import { escapeHtml } from "@/lib/sanitize";
@@ -202,40 +201,18 @@ export const authOptions: NextAuthOptions = {
         token.role = dbUser?.role;
       }
       // For OAuth sign-in, create/link user if not exists.
-      // Uses create + catch(P2002) to handle race conditions atomically:
-      //   - New user: create succeeds → grant trial credit
-      //   - Race condition (two tabs): second create fails with P2002 → find existing → no double credit
-      //   - Existing unverified: create fails → updateMany claims verification atomically → grant credit
-      //   - Existing verified: create fails → emailVerified already set → no credit
+      // Uses create + catch(P2002) to handle concurrent OAuth sign-ins atomically.
+      // New accounts start with 0 credits; reports are purchased pay-per-report.
       if (account && account.provider !== "credentials" && user) {
-        const trialEndsAt = new Date();
-        trialEndsAt.setDate(trialEndsAt.getDate() + 30);
-
         try {
-          // Try to create — succeeds only for genuinely new users
           const newUser = await prisma.user.create({
             data: {
               email: user.email!,
               name: user.name || null,
               emailVerified: new Date(),
-              trialEndsAt,
             },
             select: { id: true, tokenVersion: true },
           });
-          // Create succeeded → new user → grant 1 trial credit.
-          // Idempotency: check if user already has a trial batch (handles
-          // crash-recovery scenario where user was created but credit grant failed).
-          try {
-            const existingTrial = await prisma.creditBatch.findFirst({
-              where: { userId: newUser.id, source: "trial" },
-              select: { id: true },
-            });
-            if (!existingTrial) {
-              await addCreditBatch(newUser.id, 1, "trial");
-            }
-          } catch (err) {
-            console.error(`[auth] Failed to grant trial credit to ${newUser.id}:`, err);
-          }
           token.id = newUser.id;
           token.tokenVersion = newUser.tokenVersion;
 
@@ -272,17 +249,12 @@ export const authOptions: NextAuthOptions = {
           });
           if (!existingUser || existingUser.deletedAt) throw createErr;
 
-          // For existing unverified users, atomically claim verification.
-          // updateMany with where: { emailVerified: null } ensures only one
-          // concurrent request can set it — preventing double trial credits.
+          // For existing unverified users, mark email as verified on OAuth sign-in.
           if (!existingUser.emailVerified) {
-            const claimResult = await prisma.user.updateMany({
+            await prisma.user.updateMany({
               where: { id: existingUser.id, emailVerified: null },
               data: { emailVerified: new Date() },
             });
-            if (claimResult.count > 0) {
-              await addCreditBatch(existingUser.id, 1, "trial");
-            }
           }
 
           token.id = existingUser.id;

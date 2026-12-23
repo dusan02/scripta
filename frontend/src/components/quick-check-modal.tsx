@@ -293,7 +293,7 @@ export function QuickCheckModal({
                 color: "var(--text)",
               }}
             >
-              Potrebujete overenie hneď teraz? Objednať kompletný forenzný posudok (14 €) →
+              Potrebujete overenie hneď teraz? Objednať kompletný forenzný posudok (6,90 €) →
             </Link>
           </div>
         </div>

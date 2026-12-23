@@ -89,9 +89,9 @@ export interface LiveCheckSummary {
  * - false (Phase 1 — habit & traffic growth): show all parsed registry results
  *   and debt amounts for free on the page.
  * - true (Phase 2 — conversion): keep CLEAN statuses visible, but blur exact
- *   debt amounts/details on DEBT findings behind registration / 3.90 € unlock.
+ *   debt amounts/details on DEBT findings behind the 6,90 € / €19 PDF report unlock.
  */
-export const LOCK_DEBT_DETAILS = false;
+export const LOCK_DEBT_DETAILS = true;
 
 /** Results stay fresh for 7 days before allowing a new Playwright run. */
 export const LIVE_CHECK_TTL_MS = 7 * 24 * 60 * 60 * 1000;

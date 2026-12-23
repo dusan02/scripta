@@ -5,37 +5,26 @@ import Link from "next/link";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { localizePath } from "@/lib/i18n";
 
-const PACKAGES = [
-  { id: "1x", reports: 1, totalPrice: 14, perReport: 14.0 },
-  { id: "10x", reports: 10, totalPrice: 89, perReport: 8.9 },
-  { id: "50x", reports: 50, totalPrice: 349, perReport: 6.98 },
-];
-
 const VERIFA_MINUTES = 12;
 
 export default function RoiSection() {
   const t = useT();
   const { lang } = useLang();
+  const isIntl = lang === "en" || lang === "de";
+  const verifaPerReport = isIntl ? 19.0 : 6.9;
+  const formattedPrice = isIntl ? "19" : "6,90";
   const [hours, setHours] = useState(2.5);
   const [rate, setRate] = useState(35);
-  const [pkgIdx, setPkgIdx] = useState(1); // default 10× — best value
-
-  const pkg = PACKAGES[pkgIdx];
-  const verifaPerReport = pkg.perReport;
 
   const manualCostPerReport = hours * rate;
   const savingsPerReport = manualCostPerReport - verifaPerReport;
   const savingsPct = manualCostPerReport > 0 ? Math.round((savingsPerReport / manualCostPerReport) * 100) : 0;
   const manualMinutes = Math.round(hours * 60);
 
-  const totalManualCost = manualCostPerReport * pkg.reports;
-  const totalVerifaCost = pkg.totalPrice;
-  const totalSavings = totalManualCost - totalVerifaCost;
-  const totalSavingsPct = totalManualCost > 0 ? Math.round((totalSavings / totalManualCost) * 100) : 0;
-
-  const ctaLabel = pkg.reports === 1
-    ? t("home.roiCtaSingle", { price: pkg.totalPrice })
-    : t("home.roiCtaMulti", { reports: pkg.reports, price: pkg.totalPrice });
+  const ctaLabel = t("home.roiCtaSingle", { price: formattedPrice });
+  const ctaHref = isIntl
+    ? `/objednat?lang=${lang}&plan=intl1`
+    : localizePath("/objednat", lang);
 
   return (
     <section id="roi" style={{ padding: "80px 24px", maxWidth: 1000, margin: "0 auto" }} className="section-pad">
@@ -50,35 +39,8 @@ export default function RoiSection() {
 
       {/* Calculator */}
       <div className="card p-4 sm:p-5 mb-6" style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16 }}>
-        {/* Package selector */}
-        <div className="mb-4">
-          <label className="block text-xs font-semibold mb-2" style={{ color: "var(--text)" }}>
-            {t("home.roiPackage")}
-          </label>
-          <div className="grid grid-cols-3 gap-2">
-            {PACKAGES.map((p, i) => (
-              <button
-                key={p.id}
-                onClick={() => setPkgIdx(i)}
-                className="rounded-lg p-2 text-center transition-all"
-                style={{
-                  background: i === pkgIdx ? "var(--accent-light)" : "var(--bg-muted)",
-                  border: i === pkgIdx ? "2px solid var(--accent)" : "1px solid var(--border)",
-                }}
-              >
-                <p className="text-xs font-bold" style={{ color: i === pkgIdx ? "var(--accent)" : "var(--text)" }}>
-                  {p.reports}× report
-                </p>
-                <p className="text-[10px] mt-0.5" style={{ color: "var(--text-muted)" }}>
-                  {p.totalPrice} € ({p.perReport.toFixed(2).replace(".", ",")} €/ks)
-                </p>
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Sliders — side by side on desktop */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           <div>
             <label className="block text-xs font-semibold mb-2 text-center" style={{ color: "var(--text)" }}>
               {t("home.roiSliderLabel")}
@@ -131,7 +93,7 @@ export default function RoiSection() {
           </div>
           <div className="p-3 text-center" style={{ background: "var(--accent-light)" }}>
             <p className="text-[10px] sm:text-[11px]" style={{ color: "var(--accent)" }}>{t("home.roiVerifa")}</p>
-            <p className="text-base sm:text-xl font-black" style={{ color: "var(--accent)" }}>{verifaPerReport.toFixed(2).replace(".", ",")} €</p>
+            <p className="text-base sm:text-xl font-black" style={{ color: "var(--accent)" }}>{formattedPrice} €</p>
             <p className="text-[10px] sm:text-[11px]" style={{ color: "var(--accent)" }}>~{VERIFA_MINUTES} min</p>
           </div>
           <div className="p-3 text-center" style={{ background: "var(--accent-light)" }}>
@@ -142,22 +104,6 @@ export default function RoiSection() {
             <p className="text-[10px] sm:text-[11px]" style={{ color: "var(--accent)" }}>({savingsPct}%)</p>
           </div>
         </div>
-
-        {/* Total package savings — only for multi-report packages */}
-        {pkg.reports > 1 && (
-          <div className="mt-3 rounded-xl p-4 text-center" style={{ background: "var(--accent-light)", border: "1px solid var(--accent)" }}>
-            <p className="text-xs" style={{ color: "var(--accent)" }}>
-              {t("home.roiTotalSavings", { reports: pkg.reports })}
-            </p>
-            <p className="text-2xl font-black mt-1" style={{ color: "var(--accent)" }}>
-              {totalSavings > 0 ? `${totalSavings.toFixed(0)} €` : "0 €"}
-              <span className="text-sm font-semibold ml-2">({totalSavingsPct}%)</span>
-            </p>
-            <p className="text-[11px] mt-1" style={{ color: "var(--text-muted)" }}>
-              {t("home.roiTotalVsVerifa", { manual: totalManualCost.toFixed(0), verifa: totalVerifaCost })}
-            </p>
-          </div>
-        )}
       </div>
 
       {/* Comparison table */}
@@ -173,7 +119,7 @@ export default function RoiSection() {
           <tbody>
             {[
               { label: t("home.roiTime"), manual: `${manualMinutes} min`, verifa: `~${VERIFA_MINUTES} min` },
-              { label: t("home.roiCost"), manual: `${manualCostPerReport.toFixed(0)} €`, verifa: `${verifaPerReport.toFixed(2).replace(".", ",")} €` },
+              { label: t("home.roiCost"), manual: `${manualCostPerReport.toFixed(0)} €`, verifa: `${formattedPrice} €` },
               { label: t("home.roiRegistre"), manual: t("home.roiRegistreManual"), verifa: t("home.roiRegistreVerifa") },
               { label: t("home.roiAnalysis"), manual: t("home.roiAnalysisManual"), verifa: t("home.roiAnalysisVerifa") },
               { label: t("home.roiPdf"), manual: "✗", verifa: "✓" },
@@ -190,7 +136,7 @@ export default function RoiSection() {
 
       <div className="text-center mt-8">
         <Link
-          href={localizePath("/register", lang)}
+          href={ctaHref}
           className="inline-block px-8 py-4 rounded-xl no-underline font-bold text-[16px] transition-all hover:opacity-90"
           style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--shadow-lg)" }}
         >

@@ -34,8 +34,8 @@ const de: Dict = {
   // ── Home / SearchSection ──
   "home.overenieSubjektu": "Unternehmensprüfung",
   "home.zadajteIco": "Geben Sie den Firmennamen oder die IČO ein und wir prüfen das Unternehmen in allen verfügbaren Registern",
-  "home.welcomeTitle": "Willkommen bei Verifa! Sie haben 1 Guthaben zur Unternehmensprüfung.",
-  "home.welcomeDesc": "Geben Sie die IČO des Unternehmens in das Suchfeld ein — wir prüfen es in 24+ Registern und erstellen einen Business Risk Report.",
+  "home.welcomeTitle": "Willkommen bei Verifa.sk!",
+  "home.welcomeDesc": "Geben Sie den Firmennamen oder die 8-stellige IČO ein — wir prüfen 25+ amtliche slowakische Register und erstellen einen Business Risk Report für 19 €.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Firmennamen oder IČO eingeben...",
@@ -48,7 +48,7 @@ const de: Dict = {
   "form.hladamFirmu": "Suche Firma im ORSR...",
   "form.firmaNenajdena": "Firma mit dieser IČO wurde im ORSR nicht gefunden.",
   "form.noCreditsTitle": "Sie benötigen 1 Guthaben für diesen Bericht.",
-  "form.noCreditsDesc": "Wählen Sie ein Guthaben-Paket, um Unternehmen weiter zu prüfen.",
+  "form.noCreditsDesc": "Kaufen Sie 1 Credit für einen vollständigen PDF-Bericht. Einmalzahlung ohne Abo.",
   "form.buy1Report": "1 Bericht kaufen",
   "form.buy10Reports": "10 Berichte kaufen",
   "form.skryt": "Verbergen",
@@ -214,13 +214,13 @@ const de: Dict = {
 
   // ── Report CTA ──
   "firma.ctaTrust": "Daten aus öffentlichen slowakischen Registern · Jahresabschlüsse · Rechtsdaten · Unternehmensereignisse",
-  "firma.ctaTrust2": "Bei Registrierung · keine Kreditkarte erforderlich",
-  "firma.ctaFreeTitle": "1. Bericht kostenlos",
-  "firma.ctaFreeButton": "1. Bericht kostenlos sichern →",
-  "firma.ctaPaidAlt": "Oder ohne Registrierung bestellen ({price}) →",
+  "firma.ctaTrust2": "Einmalzahlung · kein Abo",
+  "firma.ctaFreeTitle": "Vollständiger PDF-Bericht",
+  "firma.ctaFreeButton": "PDF-Bericht bestellen →",
+  "firma.ctaPaidAlt": "Ohne Registrierung bestellen ({price}) →",
   "firma.ctaButtonLoggedIn": "PDF-Bericht erstellen →",
   "firma.ctaLoggedInNote": "Startet direkt in Ihrem Verifa-Konto",
-  "firma.ctaTrustIntl": "Einmalzahlung · kein Abo · EU-MwSt.-Rechnung",
+  "firma.ctaTrustIntl": "Einmalzahlung · ohne Registrierung · EU-MwSt.-Rechnung",
 
   // ── FAQ ──
   "firma.faqTitle": "Häufig gestellte Fragen",
@@ -435,7 +435,7 @@ const de: Dict = {
 
   // ── Pricing ──
   "pricing.cennik": "Preise",
-  "pricing.vyberteBalik": "Wählen Sie einen Plan, der zu Ihnen passt. Sie können jederzeit ändern oder kündigen.",
+  "pricing.vyberteBalik": "Ein transparenter Einmalpreis für einen vollständigen PDF-Bericht — ohne Abo und ohne Registrierung.",
   "pricing.najoblubenejsi": "Beliebteste",
   "pricing.eurMesiac": "€ / Monat",
   "pricing.eur": "€",
@@ -449,7 +449,7 @@ const de: Dict = {
   "pricing.platbaUspesna": "Zahlung erfolgreich! Credits wurden gutgeschrieben.",
   "pricing.platbaZrusena": "Zahlung wurde abgebrochen.",
   "pricing.reportZaReport": "1 Bericht · {price} € / Bericht",
-  "pricing.payg1": "1× Report",
+  "pricing.payg1": "Business Risk Report",
   "pricing.payg10": "10× Report",
   "pricing.payg50": "50× Report",
   "pricing.freelance": "Freelance",
@@ -480,7 +480,7 @@ const de: Dict = {
   "pricing.incAiOdporucania": "Empfehlungen und Maßnahmen",
   "pricing.incPdfShare": "PDF-Bericht zum Teilen bereit",
   // ── Plan subtitles ──
-  "pricing.payg1Subtitle": "Einmalige Unternehmensprüfung",
+  "pricing.payg1Subtitle": "Einmalige vollständige Firmenprüfung (1 PDF)",
   "pricing.payg10Subtitle": "10 Berichte mit Rabatt",
   "pricing.payg50Subtitle": "Für Buchhaltung und Wirtschaftsprüfung",
   "pricing.freelanceSubtitle": "Für Freelancer und kleine Projekte",
@@ -895,8 +895,8 @@ const de: Dict = {
   "plan.expiraciaSubscription": "Abonnement-Credits verfallen 60 Tage nach Zuweisung.",
   "plan.expiraciaAddon": "Einmalige Credits sind dauerhaft (kein Ablauf).",
   "plan.expiraciaRollover": "Übertragene Credits verfallen 60 Tage nach Übertragung.",
-  "plan.jednorazoveBaliky": "Einmalige Pakete",
-  "plan.kupitKredity": "Credits kaufen",
+  "plan.jednorazoveBaliky": "Bericht-Credit kaufen",
+  "plan.kupitKredity": "1 Bericht kaufen",
 
   // ── AI status (worker → frontend) ──
   "ai.queued": "Verarbeite Bericht",
@@ -928,11 +928,11 @@ const de: Dict = {
   "home.heroTitle1": "Unternehmensprüfung",
   "home.heroTitle2": "in einem Bericht",
   "home.heroSubtitle": "Verifizieren Sie ein slowakisches Unternehmen in Minuten — Firmen-ID eingeben und PDF-Bericht aus dem Handelsregister und 24+ Registern erhalten: Schulden, Insolvenz, Finanzanalyse und Verifa Score.",
-  "home.heroCtaRegister": "Registrieren und kostenlos prüfen →",
-  "home.heroHintGuest": "Ohne Verpflichtung · Bei Registrierung erhalten Sie ein Guthaben zur Prüfung von 1 Firma",
+  "home.heroCtaRegister": "PDF-Bericht für 19 € bestellen · ohne Registrierung",
+  "home.heroHintGuest": "Ohne Registrierung · Einmalzahlung 19 € für einen vollständigen PDF-Bericht",
   "home.trustGdpr": "DSGVO-konform",
   "home.trustNoCommitment": "Ohne Verpflichtung",
-  "home.trustFreeReport": "1 kostenloser Bericht",
+  "home.trustFreeReport": "Ohne Registrierung",
   "home.howItWorks": "So funktioniert's",
   "home.roiTitle": "Verifa vs manuelle Prüfung",
   "home.roiSubtitle": "Berechnen Sie, wie viel Zeit und Geld Sie sparen.",
@@ -994,8 +994,8 @@ const de: Dict = {
   "home.faq15a": "Ein Unternehmen ist insolvent, wenn es im Insolvenzregister eingetragen ist (Konkurs, Restrukturalisierung). Ein Verifa-Bericht prüft beide Register automatisch und prognostiziert das Insolvenzrisiko zusätzlich über den Insolvency Score — noch bevor das Unternehmen formal insolvent wird.",
   "home.navFeatures": "Funktionen",
   "home.navPricing": "Preise",
-  "home.ctaStart": "Kostenlos starten →",
-  "home.ctaStartNow": "Jetzt starten →",
+  "home.ctaStart": "Bericht bestellen — 19 € →",
+  "home.ctaStartNow": "PDF-Bericht bestellen — 19 € →",
   "checkout.loading": "Zahlungsgateway wird geöffnet...",
   "checkout.error": "Fehler beim Laden des Zahlungsgateways",
   "checkout.back": "Zurück zu Credits",
@@ -1067,7 +1067,7 @@ const de: Dict = {
 
   // ── Landing page: Pricing ──
   "home.popular": "Beliebteste",
-  "home.startVerifying": "Verifizierung starten",
+  "home.startVerifying": "PDF-Bericht bestellen →",
   "home.guaranteeLabel": "Garantie:",
   "home.guaranteeText": "Wenn ein Bericht aufgrund eines Registerausfalls nicht generiert werden kann, erstatten wir den vollen Betrag oder schreiben ein Guthaben gut.",
   "home.creditsValid": "Guthaben",
@@ -1076,7 +1076,7 @@ const de: Dict = {
 
   // ── Landing page: CTA ──
   "home.ctaTitle": "Bereit, ein Unternehmen zu prüfen?",
-  "home.ctaDesc": "Registrieren Sie sich und erhalten Sie ein Guthaben für Ihren ersten Bericht kostenlos.",
+  "home.ctaDesc": "Geben Sie Firmennamen oder 8-stellige IČO ein und erhalten Sie in 10–15 Minuten den vollständigen PDF-Bericht für 19 € — ohne Abo.",
 
   // ── Landing page: Footer ──
   "home.footerContact": "Kontakt",
@@ -1349,7 +1349,7 @@ const de: Dict = {
   "liveCheck.colFinding": "Registerbefund",
   "liveCheck.debtAmount": "Schuld: {sum} €",
   "liveCheck.lockedDebt": "Erfasster Rückstand im Register: 4.280,00 €",
-  "liveCheck.unlock": "🔓 Betrag und PDF-Nachweis freischalten",
+  "liveCheck.unlock": "🔓 Betrag & PDF-Bericht freischalten (19 €)",
   "liveCheck.modalRunning": "Live-Prüfung in staatlichen Registern",
   "liveCheck.modalDone": "Prüfung abgeschlossen",
   "liveCheck.step1": "1. Anfrage erhalten ✓",

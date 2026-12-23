@@ -201,7 +201,7 @@ export default function LandingNav() {
             </Link>
           ) : (
             <Link
-              href={lhref("/register")}
+              href={lang === "en" || lang === "de" ? `/objednat?lang=${lang}&plan=intl1` : lhref("/objednat")}
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center text-sm font-bold py-4 min-h-[48px] rounded-lg mt-3 transition-all hover:opacity-90"
               style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}

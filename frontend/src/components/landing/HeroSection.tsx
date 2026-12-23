@@ -37,7 +37,13 @@ export default function HeroSection() {
 
         <div className="mb-4 flex items-center justify-center hero-cta">
           <Link
-            href={isAuthenticated ? localizePath("/dashboard", lang) : localizePath("/register", lang)}
+            href={
+              isAuthenticated
+                ? localizePath("/dashboard", lang)
+                : lang === "en" || lang === "de"
+                  ? `/objednat?lang=${lang}&plan=intl1`
+                  : localizePath("/objednat", lang)
+            }
             className="inline-block px-8 py-4 rounded-xl no-underline font-bold text-[16px] transition-all hover:opacity-90"
             style={{ background: "var(--accent)", color: "var(--accent-button-text)", boxShadow: "var(--shadow-lg)" }}
           >

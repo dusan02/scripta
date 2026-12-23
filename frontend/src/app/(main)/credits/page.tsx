@@ -113,7 +113,7 @@ export default function CreditsPage() {
       router.replace("/credits");
     } else if (
       planParam &&
-      PRICING_PLANS.some((p) => p.id === planParam && !p.isSubscription) &&
+      (planParam === "payg1" || planParam === "intl1") &&
       autoCheckoutPlanRef.current !== planParam
     ) {
       autoCheckoutPlanRef.current = planParam;
@@ -347,48 +347,51 @@ export default function CreditsPage() {
         </div>
       )}
 
-      {/* One-time packages */}
+      {/* One-time report purchase */}
       <div className="card p-6" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
         <h2 className="text-sm font-semibold text-center mb-5" style={{ color: "var(--text)" }}>
           {t("plan.jednorazoveBaliky")}
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {PRICING_PLANS.filter((p) => !p.isSubscription).map((pkg) => (
-            <div
-              key={pkg.id}
-              className="rounded-xl p-5 flex flex-col items-center text-center"
-              style={{
-                border: pkg.highlight ? "2px solid var(--accent)" : "1px solid var(--border)",
-                background: "var(--bg-subtle, var(--bg))",
-              }}
-            >
-              <h3 className="text-base font-bold mb-1" style={{ color: "var(--text)" }}>{t(pkg.nameKey)}</h3>
-              <p className="text-[11px] mb-3" style={{ color: "var(--text-muted)" }}>{t(pkg.subtitleKey)}</p>
-              <div className="flex items-baseline justify-center gap-1 mb-1">
-                <span className="text-2xl font-bold" style={{ color: "var(--text)" }}>{pkg.price}</span>
-                <span className="text-sm" style={{ color: "var(--text-muted)" }}>€</span>
-              </div>
-              <p className="text-[11px] mb-4" style={{ color: "var(--text-muted)" }}>
-                {pkg.reports === 1
-                  ? t("pricing.reportZaReport", { price: pkg.pricePerReport })
-                  : t("pricing.reportovZaReport", { n: pkg.reports, price: pkg.pricePerReport })}
-              </p>
-              <button
-                onClick={() => handleCheckout(pkg.id)}
-                disabled={checkoutLoading}
-                className="w-full py-3 rounded-lg text-xs font-semibold transition-all"
+        <div className="max-w-[340px] mx-auto">
+          {PRICING_PLANS.filter((p) => !p.isSubscription).map((pkg) => {
+            const isIntl = lang === "en" || lang === "de";
+            const effectivePlanId = isIntl ? "intl1" : pkg.id;
+            const displayPrice = isIntl ? (lang === "en" ? "€19" : "19 €") : `${pkg.price} €`;
+            const displayUnitPrice = isIntl ? "19" : pkg.pricePerReport;
+            return (
+              <div
+                key={pkg.id}
+                className="rounded-xl p-5 flex flex-col items-center text-center"
                 style={{
-                  background: pkg.highlight ? "var(--accent)" : "transparent",
-                  color: pkg.highlight ? "var(--accent-button-text)" : "var(--text)",
-                  border: pkg.highlight ? "none" : "1px solid var(--border)",
-                  cursor: checkoutLoading ? "not-allowed" : "pointer",
-                  opacity: checkoutLoading ? 0.6 : 1,
+                  border: "2px solid var(--accent)",
+                  background: "var(--bg-subtle, var(--bg))",
                 }}
               >
-                {checkoutLoading ? t("pricing.presmerovanie") : t("plan.kupitKredity")}
-              </button>
-            </div>
-          ))}
+                <h3 className="text-base font-bold mb-1" style={{ color: "var(--text)" }}>{t(pkg.nameKey)}</h3>
+                <p className="text-[11px] mb-3" style={{ color: "var(--text-muted)" }}>{t(pkg.subtitleKey)}</p>
+                <div className="flex items-baseline justify-center gap-1 mb-1">
+                  <span className="text-3xl font-bold" style={{ color: "var(--text)" }}>{displayPrice}</span>
+                </div>
+                <p className="text-[11px] mb-4" style={{ color: "var(--text-muted)" }}>
+                  {t("pricing.reportZaReport", { price: displayUnitPrice })}
+                </p>
+                <button
+                  onClick={() => handleCheckout(effectivePlanId)}
+                  disabled={checkoutLoading}
+                  className="w-full py-3 rounded-lg text-xs font-semibold transition-all hover:opacity-90"
+                  style={{
+                    background: "var(--accent)",
+                    color: "var(--accent-button-text)",
+                    border: "none",
+                    cursor: checkoutLoading ? "not-allowed" : "pointer",
+                    opacity: checkoutLoading ? 0.6 : 1,
+                  }}
+                >
+                  {checkoutLoading ? t("pricing.presmerovanie") : `${t("plan.kupitKredity")} — ${displayPrice}`}
+                </button>
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>

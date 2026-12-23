@@ -60,13 +60,12 @@ export default async function DashboardPage() {
   if (!session?.user) redirect("/login");
   const _t1 = Date.now();
 
-  // Check trial/credits status — redirect to pricing if expired or no credits
   // Run user fetch, reports fetch, and watched companies fetch in parallel
   // since they all only depend on session.user.id
   const [user, reports, watchedCompaniesRaw] = await Promise.all([
     prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { trialEndsAt: true, planName: true, createdAt: true },
+      select: { planName: true, createdAt: true },
     }),
     getRecentReports(session.user.id),
     prisma.watchedCompany.findMany({
@@ -88,7 +87,6 @@ export default async function DashboardPage() {
 
   if (user) {
     const now = new Date();
-    const hasPlan = !!user.planName;
     userPlanName = user.planName;
 
     // Use CreditBatch SUM (non-expired) instead of Wallet.balance for consistency
@@ -104,20 +102,6 @@ export default async function DashboardPage() {
       _sum: { remaining: true },
     });
     userBalance = validBatches._sum.remaining ?? 0;
-    const hasCredits = userBalance > 0;
-
-    // Only redirect brand-new accounts (no plan, no credits, no history) to pricing.
-    // PAYG / trial customers who spent their last credit must keep access to
-    // their purchased reports and watched companies.
-    if (!hasPlan && !hasCredits) {
-      const [reportCount, watchedCount] = await Promise.all([
-        prisma.reportRequest.count({ where: { userId: session.user.id, deletedAt: null } }),
-        prisma.watchedCompany.count({ where: { userId: session.user.id } }),
-      ]);
-      if (reportCount === 0 && watchedCount === 0) {
-        redirect("/pricing");
-      }
-    }
   }
   const _t3 = Date.now();
 

@@ -153,9 +153,7 @@ export async function POST(req: NextRequest) {
       data: { email, passwordHash: await hashPassword(password) },
     });
 
-    // Trial credit is granted upon email verification via addCreditBatch
-    // (which also updates the wallet balance). Do NOT create a CreditBatch here —
-    // it would bypass the wallet and leave a phantom batch with remaining=1.
+    // New accounts start with 0 credits; reports are purchased pay-per-report.
 
     const token = await createVerificationToken(email);
     await sendVerificationEmail(email, token, true);

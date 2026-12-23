@@ -40,7 +40,7 @@ export default function StickyCta() {
           </span>
         </div>
         <Link
-          href={localizePath("/register", lang)}
+          href={lang === "en" || lang === "de" ? `/objednat?lang=${lang}&plan=intl1` : localizePath("/objednat", lang)}
           className="flex-shrink-0 px-5 py-2.5 rounded-lg no-underline font-bold text-sm transition-all hover:opacity-90"
           style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}
         >

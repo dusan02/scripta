@@ -18,7 +18,6 @@ import {
   trackReportCtaClick,
 } from "@/lib/analytics";
 import type { DirectorRiskSummary } from "@/lib/director-risk";
-import { QuickCheckModal } from "@/components/quick-check-modal";
 
 interface Props {
   ico: string;
@@ -172,7 +171,6 @@ export function LiveRegistryCheck({
 
   const [summary, setSummary] = useState<LiveCheckSummary>(initialSummary);
   const [modalOpen, setModalOpen] = useState(false);
-  const [quickCheckOpen, setQuickCheckOpen] = useState(false);
   const [minimizedMonitor, setMinimizedMonitor] = useState(initialSummary.isRunning);
   const [starting, setStarting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -331,34 +329,8 @@ export function LiveRegistryCheck({
   const eur = (n: number) =>
     n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  const handleQuickCheckClick = () => {
-    const device =
-      typeof window !== "undefined" && window.innerWidth < 640 ? "mobile" : "desktop";
-    const payload = {
-      event: "quick_check_390_click",
-      ico,
-      source: "live_check_card",
-      hasDebt: summary.debtCount > 0,
-      debtCount: summary.debtCount,
-      directorRiskCount: directorRisk?.troubledFirmsCount ?? 0,
-      device,
-    };
-    try {
-      fetch("/api/analytics/event", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        keepalive: true,
-      }).catch(() => {});
-      if (typeof window !== "undefined" && window.gtag) {
-        const { event, ...rest } = payload;
-        window.gtag("event", event, rest);
-      }
-    } catch {
-      // ignore analytics error
-    }
-    setQuickCheckOpen(true);
-  };
+  const reportPriceLabel =
+    effectiveLang === "en" ? "€19" : effectiveLang === "de" ? "19 €" : "6,90 €";
 
   return (
     <section
@@ -670,146 +642,46 @@ export function LiveRegistryCheck({
         </>
       )}
 
-      {/* Track B: 3,90 € Expresný semafor locked teaser card (Slovak only) */}
-      {isSlovak && (
+      {/* Director risk warning — shown only when linked distressed entities exist */}
+      {directorRisk && directorRisk.troubledFirmsCount > 0 && (
         <div
-          className="mt-4 rounded-xl p-4 sm:p-5 no-print"
+          className="mt-4 rounded-xl p-4 no-print flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           style={{
-            background: "linear-gradient(135deg, var(--accent-light), var(--bg))",
-            border:
-              directorRisk && directorRisk.troubledFirmsCount > 0
-                ? "1.5px solid var(--danger-border, rgba(239,68,68,0.45))"
-                : "1px solid var(--accent-border, var(--border))",
+            background: "var(--danger-bg, rgba(239,68,68,0.08))",
+            border: "1.5px solid var(--danger-border, rgba(239,68,68,0.4))",
           }}
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2 flex-wrap mb-1.5">
-                <span
-                  className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full"
-                  style={{
-                    background: "var(--surface)",
-                    color: "var(--accent)",
-                    border: "1px solid var(--accent-border, var(--border))",
-                  }}
-                >
-                  Expresný semafor · 3,90 €
-                </span>
-                <span className="text-xs font-medium" style={{ color: "var(--text-muted)" }}>
-                  Bez registrácie · do 60 s
-                </span>
-              </div>
-
-              <h3 className="text-sm sm:text-base font-bold leading-snug" style={{ color: "var(--text)" }}>
-                Expresný semafor pred platbou / zálohou — 3,90 € (do 60 s)
-              </h3>
-              <p className="text-xs mt-0.5 mb-3" style={{ color: "var(--text-secondary)" }}>
-                Čo nie je súčasťou bezplatnej kontroly 7 registrov:
-              </p>
-
-              <ul className="space-y-2 text-xs sm:text-[13px]">
-                {/* 1. Exekúcie & súdne rozhodnutia */}
-                <li className="flex items-start sm:items-center justify-between gap-2 flex-wrap">
-                  <span className="font-medium" style={{ color: "var(--text)" }}>
-                    🔒 Exekučné poverenia (<code>POVERENIA</code>) &amp; súdne rozhodnutia
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap"
-                    style={{
-                      background: "var(--bg-muted)",
-                      color: "var(--text-muted)",
-                      border: "1px solid var(--border)",
-                    }}
-                  >
-                    Zamknuté
-                  </span>
-                </li>
-
-                {/* 2. Reputácia konateľa / signál bielych koňov */}
-                <li className="flex items-start sm:items-center justify-between gap-2 flex-wrap">
-                  <span className="font-medium" style={{ color: "var(--text)" }}>
-                    👤 Reputácia konateľa / signál bielych koňov
-                  </span>
-                  {directorRisk && directorRisk.troubledFirmsCount > 0 ? (
-                    <span
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold"
-                      style={{
-                        background: "var(--danger-bg, rgba(239,68,68,0.12))",
-                        color: "var(--danger, #dc2626)",
-                        border: "1px solid var(--danger-border, rgba(239,68,68,0.35))",
-                      }}
-                    >
-                      ⚠️ Konateľ figuruje v {directorRisk.totalLinkedFirms} ďalších firmách (
-                      {directorRisk.troubledFirmsCount} v likvidácii/konkurze/zrušených)
-                    </span>
-                  ) : directorRisk && directorRisk.totalLinkedFirms > 0 ? (
-                    <span
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold"
-                      style={{
-                        background: "var(--warning-bg, rgba(245,158,11,0.12))",
-                        color: "var(--warning, #d97706)",
-                        border: "1px solid rgba(245,158,11,0.3)",
-                      }}
-                    >
-                      Prepojené firmy: {directorRisk.totalLinkedFirms} — overiť riziko
-                    </span>
-                  ) : (
-                    <span
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium whitespace-nowrap"
-                      style={{
-                        background: "var(--bg-muted)",
-                        color: "var(--text-muted)",
-                        border: "1px solid var(--border)",
-                      }}
-                    >
-                      Overenie histórie štatutárov
-                    </span>
-                  )}
-                </li>
-
-                {/* 3. 1-stranové PDF potvrdenie */}
-                <li className="flex items-start sm:items-center justify-between gap-2 flex-wrap">
-                  <span className="font-medium" style={{ color: "var(--text)" }}>
-                    📄 1-stranové PDF potvrdenie s časovou pečiatkou
-                  </span>
-                  <span className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-                    bez registrácie
-                  </span>
-                </li>
-              </ul>
+          <div className="min-w-0 flex-1">
+            <div className="text-xs sm:text-sm font-bold" style={{ color: "var(--danger, #dc2626)" }}>
+              ⚠️{" "}
+              {effectiveLang === "en"
+                ? `Director linked to ${directorRisk.totalLinkedFirms} other companies (${directorRisk.troubledFirmsCount} liquidated, bankrupt, or dissolved)`
+                : effectiveLang === "de"
+                  ? `Geschäftsführer mit ${directorRisk.totalLinkedFirms} weiteren Firmen verknüpft (${directorRisk.troubledFirmsCount} in Liquidation/Insolvenz/gelöscht)`
+                  : `Konateľ figuruje v ${directorRisk.totalLinkedFirms} ďalších firmách (${directorRisk.troubledFirmsCount} v likvidácii/konkurze/zrušených)`}
             </div>
-
-            <div className="flex flex-col items-stretch lg:items-end gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={handleQuickCheckClick}
-                className="w-full lg:w-auto min-h-[44px] inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold transition-all hover:opacity-90 cursor-pointer whitespace-nowrap"
-                style={{
-                  background: "var(--accent)",
-                  color: "var(--accent-button-text)",
-                  boxShadow: "var(--shadow-md)",
-                }}
-              >
-                Overiť pred zálohou — 3,90 €
-              </button>
-              <span className="text-[11px] text-center lg:text-right" style={{ color: "var(--text-muted)" }}>
-                Jednorazovo · bez predplatného
-              </span>
-            </div>
+            <p className="text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>
+              {effectiveLang === "en"
+                ? "Full ownership network, executions (CRPE) & forensic risk audit included in the PDF report."
+                : effectiveLang === "de"
+                  ? "Vollständiges Eigentümernetzwerk, Exekutionen (CRPE) & forensisches Prüfurteil im PDF-Bericht."
+                  : "Kompletné prepojenia konateľov, exekúcie a forenzný posudok nájdete v PDF reporte."}
+            </p>
           </div>
+          <Link
+            href={orderHref}
+            onClick={() => trackReportCtaClick(ico, "live_check_director_risk")}
+            className="w-full sm:w-auto min-h-[44px] sm:min-h-0 inline-flex items-center justify-center px-4 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-xs font-bold whitespace-nowrap no-underline shrink-0 text-center"
+            style={{
+              background: "var(--accent)",
+              color: "var(--accent-button-text)",
+            }}
+          >
+            {isAuthenticated
+              ? t("firma.ctaButtonLoggedIn")
+              : `${t("firma.objednatReport")} — ${reportPriceLabel} →`}
+          </Link>
         </div>
-      )}
-
-      {isSlovak && (
-        <QuickCheckModal
-          open={quickCheckOpen}
-          onClose={() => setQuickCheckOpen(false)}
-          ico={ico}
-          companyName={companyName}
-          hasDebt={summary.debtCount > 0}
-          debtCount={summary.debtCount}
-          directorRiskCount={directorRisk?.troubledFirmsCount ?? 0}
-        />
       )}
 
       {/* Floating background progress / completion pill when modal is minimized */}

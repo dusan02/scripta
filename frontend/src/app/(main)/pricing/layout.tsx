@@ -19,7 +19,7 @@ const PRICING_FAQ_JSONLD = {
       name: "Koľko stojí Business Risk Report?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Jeden report stojí 14 €. Pri balíku 10 reportov zaplatíte 89 € (8,90 € za report) a pri balíku 50 reportov 349 € (6,98 € za report). Každý report je jedno PDF preverenie konkrétnej firmy podľa IČO.",
+        text: "Jeden kompletný Business Risk Report v PDF stojí 6,90 € (jednorazová platba bez predplatného a bez registrácie). Každý report je kompletné preverenie konkrétnej slovenskej firmy podľa IČO z 25 oficiálnych registrov.",
       },
     },
     {

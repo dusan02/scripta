@@ -34,8 +34,8 @@ const sk: Dict = {
   // ── Home / SearchSection ──
   "home.overenieSubjektu": "Overenie subjektu",
   "home.zadajteIco": "Zadajte názov firmy alebo IČO a my ju preveríme vo všetkých dostupných registroch",
-  "home.welcomeTitle": "Vitajte vo Verifa! Máte 1 kredit na overenie firmy.",
-  "home.welcomeDesc": "Zadajte IČO spoločnosti do vyhľadávacieho poľa — skontrolujeme ju v 24+ registroch a pripravíme Business Risk Report.",
+  "home.welcomeTitle": "Vitajte vo Verifa.sk!",
+  "home.welcomeDesc": "Zadajte názov alebo IČO spoločnosti do vyhľadávacieho poľa — preveríme ju v 25 oficiálnych registroch a pripravíme Business Risk Report za 6,90 €.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Zadajte názov firmy alebo IČO...",
@@ -48,7 +48,7 @@ const sk: Dict = {
   "form.hladamFirmu": "Hľadám firmu v ORSR...",
   "form.firmaNenajdena": "Firma s týmto IČO sa v ORSR nenašla.",
   "form.noCreditsTitle": "Na tento report potrebujete 1 kredit.",
-  "form.noCreditsDesc": "Vyberte si balíček kreditov a pokračujte v preverovaní firiem.",
+  "form.noCreditsDesc": "Dokúpte si kredit na vygenerovanie kompletného PDF reportu. Jednorazová platba bez predplatného.",
   "form.buy1Report": "Kúpiť 1 report",
   "form.buy10Reports": "Kúpiť 10 reportov",
   "form.skryt": "Skryť",
@@ -214,13 +214,13 @@ const sk: Dict = {
 
   // ── Report CTA ──
   "firma.ctaTrust": "Dáta z verejných registrov SR · finančné výkazy · právne údaje · firemné udalosti",
-  "firma.ctaTrust2": "Po registrácii · bez platobnej karty",
-  "firma.ctaFreeTitle": "1. report zadarmo",
-  "firma.ctaFreeButton": "Získať 1. report zadarmo →",
-  "firma.ctaPaidAlt": "Alebo kúpiť bez registrácie ({price}) →",
+  "firma.ctaTrust2": "Jednorazová platba · bez predplatného",
+  "firma.ctaFreeTitle": "Kompletný PDF report",
+  "firma.ctaFreeButton": "Objednať PDF report →",
+  "firma.ctaPaidAlt": "Objednať bez registrácie ({price}) →",
   "firma.ctaButtonLoggedIn": "Vygenerovať PDF report →",
   "firma.ctaLoggedInNote": "Preverenie sa spustí priamo vo vašom účte",
-  "firma.ctaTrustIntl": "Jednorazová platba · bez predplatného · faktúra s DPH",
+  "firma.ctaTrustIntl": "Jednorazová platba · bez registrácie · bez predplatného",
 
   // ── FAQ ──
   "firma.faqTitle": "Často hľadané informácie",
@@ -435,7 +435,7 @@ const sk: Dict = {
 
   // ── Pricing ──
   "pricing.cennik": "Cenník",
-  "pricing.vyberteBalik": "Vyberte si balíček, ktorý vám vyhovuje. Môžete kedykoľvek zmeniť alebo zrušiť.",
+  "pricing.vyberteBalik": "Jednoduchá jednorazová cena za kompletný PDF report — bez predplatného a bez registrácie.",
   "pricing.najoblubenejsi": "Najobľúbenejší",
   "pricing.eurMesiac": "€ / mesiac",
   "pricing.eur": "€",
@@ -449,7 +449,7 @@ const sk: Dict = {
   "pricing.checkoutChyba": "Chyba pri platobnom procese.",
   "pricing.platbaUspesna": "Platba prebehla úspešne! Kredity boli pripísané.",
   "pricing.platbaZrusena": "Platba bola zrušená.",
-  "pricing.payg1": "1× Report",
+  "pricing.payg1": "Business Risk Report",
   "pricing.payg10": "10× Report",
   "pricing.payg50": "50× Report",
   "pricing.freelance": "Freelance",
@@ -480,7 +480,7 @@ const sk: Dict = {
   "pricing.incAiOdporucania": "Odporúčania a návrh opatrení",
   "pricing.incPdfShare": "PDF report pripravený na zdieľanie",
   // ── Plan subtitles ──
-  "pricing.payg1Subtitle": "Jednorazové preverenie firmy",
+  "pricing.payg1Subtitle": "Jednorazové kompletné preverenie firmy (1 PDF)",
   "pricing.payg10Subtitle": "10 reportov so zľavou",
   "pricing.payg50Subtitle": "Pre účtovné a audítorské firmy",
   "pricing.freelanceSubtitle": "Pre freelancerov a malé projekty",
@@ -895,8 +895,8 @@ const sk: Dict = {
   "plan.expiraciaSubscription": "Kredity z paušálu expirujú 60 dní od pridelenia.",
   "plan.expiraciaAddon": "Jednorazové kredity sú trvalé (bez expirácie).",
   "plan.expiraciaRollover": "Prenesené kredity expirujú 60 dní od prenesenia.",
-  "plan.jednorazoveBaliky": "Jednorazové balíky",
-  "plan.kupitKredity": "Kúpiť kredity",
+  "plan.jednorazoveBaliky": "Dokúpiť kredit na report",
+  "plan.kupitKredity": "Kúpiť 1 report",
 
   // ── AI status (worker → frontend) ──
   "ai.queued": "Spracujem report",
@@ -928,11 +928,11 @@ const sk: Dict = {
   "home.heroTitle1": "Preverenie firmy",
   "home.heroTitle2": "jedným reportom",
   "home.heroSubtitle": "Overenie firmy za minúty — zadajte IČO a dostanete PDF report z obchodného registra SR a 24+ registrov: dlhy, insolvencia, finančná analýza a Verifa Score.",
-  "home.heroCtaRegister": "Vyskúšať zadarmo → 1 report zdarma bez karty",
-  "home.heroHintGuest": "Bez záväzkov · Pri registrácii dostanete kredit na overenie 1 firmy",
+  "home.heroCtaRegister": "Objednať report za 6,90 € → bez registrácie",
+  "home.heroHintGuest": "Bez registrácie · Jednorazová platba 6,90 € za kompletný PDF report",
   "home.trustGdpr": "GDPR compliant",
   "home.trustNoCommitment": "Bez záväzkov",
-  "home.trustFreeReport": "1 report zadarmo",
+  "home.trustFreeReport": "Bez registrácie",
   "home.howItWorks": "Ako to funguje",
   "home.roiTitle": "Verifa vs manuálne preverenie",
   "home.roiSubtitle": "Spočítajte si, koľko času a peňazí ušetríte.",
@@ -994,8 +994,8 @@ const sk: Dict = {
   "home.faq15a": "Firma je v insolvencii, ak je zapísaná v Registri úpadcov (konkurz, reštrukturalizácia) alebo v insolvenčnom registri. Verifa report kontroluje oba registre automaticky a riziko úpadku predpovedá aj pomocou Insolvency Score — ešte predtým, než sa firma formálne dostane do úpadku.",
   "home.navFeatures": "Funkcie",
   "home.navPricing": "Cenník",
-  "home.ctaStart": "Začať bez záväzkov →",
-  "home.ctaStartNow": "Začať teraz →",
+  "home.ctaStart": "Objednať report — 6,90 € →",
+  "home.ctaStartNow": "Objednať report za 6,90 € →",
   "checkout.loading": "Otváram platobnú bránu...",
   "checkout.error": "Chyba pri načítaní platobnej brány",
   "checkout.back": "Späť na kredity",
@@ -1067,7 +1067,7 @@ const sk: Dict = {
 
   // ── Landing page: Pricing ──
   "home.popular": "Najobľúbenejšie",
-  "home.startVerifying": "Začať overovať",
+  "home.startVerifying": "Objednať report →",
   "home.guaranteeLabel": "Garancia:",
   "home.guaranteeText": "Ak report nemožno vygenerovať z dôvodu výpadku registrov, vrátime vám plnú sumu alebo pripíšeme kredit.",
   "home.creditsValid": "Kredity",
@@ -1076,7 +1076,7 @@ const sk: Dict = {
 
   // ── Landing page: CTA ──
   "home.ctaTitle": "Pripravený preveriť firmu?",
-  "home.ctaDesc": "Zaregistrujte sa a dostanete kredit na prvý report zadarmo.",
+  "home.ctaDesc": "Zadajte IČO alebo názov firmy a do 10–15 minút získate kompletný PDF report za 6,90 € — bez registrácie a predplatného.",
 
   // ── Landing page: Footer ──
   "home.footerContact": "Kontakt",
@@ -1352,7 +1352,7 @@ const sk: Dict = {
   "liveCheck.colFinding": "Zistenie v registri",
   "liveCheck.debtAmount": "Dlh: {sum} €",
   "liveCheck.lockedDebt": "Evidovaný nedoplatok v registri: 4 280,00 €",
-  "liveCheck.unlock": "🔓 Odomknúť sumu a PDF dôkaz",
+  "liveCheck.unlock": "🔓 Odomknúť presnú sumu a PDF report (6,90 €)",
   "liveCheck.modalRunning": "Živé overovanie v štátnych registroch",
   "liveCheck.modalDone": "Overenie dokončené",
   "liveCheck.step1": "1. Požiadavka prijatá ✓",

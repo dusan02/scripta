@@ -209,7 +209,7 @@ export default function GlossaryTermPage({ params }: { params: { slug: string } 
                 fontSize: 15,
               }}
             >
-              Objednať report — 14 € →
+              Objednať report — 6,90 € →
             </Link>
             <Link
               href="/screener"

@@ -10,48 +10,53 @@ export default function PricingSection() {
   const t = useT();
   const { lang } = useLang();
   const { data: session } = useSession();
+  const isIntl = lang === "en" || lang === "de";
 
   return (
     <section id="pricing" style={{ padding: "80px 24px", background: "var(--bg-subtle)", scrollMarginTop: 80 }} className="section-pad">
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div style={{ textAlign: "center", marginBottom: 56 }}>
+        <div style={{ textAlign: "center", marginBottom: 40 }}>
           <h2 style={{ fontSize: "clamp(24px, 3.5vw, 34px)", fontWeight: 800, letterSpacing: "-0.02em", marginBottom: 14 }}>{t("home.navPricing")}</h2>
+          <p style={{ fontSize: 15, color: "var(--text-secondary)", maxWidth: 520, margin: "0 auto" }}>
+            {t("pricing.vyberteBalik")}
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pricing-grid" style={{ alignItems: "stretch" }}>
-          {PRICING_PLANS.map((plan) => (
-            <div key={plan.id} style={{ background: "var(--surface)", border: plan.highlight ? "2px solid var(--accent)" : "1px solid var(--border)", borderRadius: 16, padding: 26, position: "relative", boxShadow: plan.highlight ? "var(--shadow-lg)" : "var(--shadow-sm)" }}>
-              {plan.highlight && (
-                <div style={{ position: "absolute", top: -12, left: "50%", transform: "translateX(-50%)", background: "var(--accent)", color: "var(--accent-button-text)", padding: "4px 14px", borderRadius: 999, fontSize: 11, fontWeight: 700 }}>
-                  {t("home.popular")}
+        <div className="max-w-[440px] mx-auto pricing-grid">
+          {PRICING_PLANS.map((plan) => {
+            const effectivePlanId = isIntl ? "intl1" : plan.id;
+            const displayPrice = isIntl ? (lang === "en" ? "€19" : "19 €") : `${plan.price} €`;
+            const displayUnitPrice = isIntl ? "19" : plan.pricePerReport;
+            const orderHref = session
+              ? localizePath(`/credits?plan=${effectivePlanId}`, lang)
+              : isIntl
+                ? `/objednat?lang=${lang}&plan=intl1`
+                : localizePath(`/objednat?plan=${plan.id}`, lang);
+
+            return (
+              <div key={plan.id} style={{ background: "var(--surface)", border: "2px solid var(--accent)", borderRadius: 16, padding: 28, position: "relative", boxShadow: "var(--shadow-lg)" }}>
+                <h3 style={{ fontSize: 19, fontWeight: 800, marginBottom: 4, textAlign: "center" }}>{t(plan.nameKey)}</h3>
+                <p style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 16, textAlign: "center" }}>{t(plan.subtitleKey)}</p>
+                <div style={{ fontSize: 38, fontWeight: 900, marginBottom: 4, textAlign: "center", letterSpacing: "-0.02em" }}>
+                  {displayPrice}
                 </div>
-              )}
-              <h3 style={{ fontSize: 17, fontWeight: 800, marginBottom: 2 }}>{t(plan.nameKey)}</h3>
-              <p style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 14 }}>{t(plan.subtitleKey)}</p>
-              <div style={{ fontSize: 28, fontWeight: 900, marginBottom: 4 }}>
-                {plan.price} €{plan.isSubscription ? (lang === "cz" ? " / měsíc" : lang === "de" ? " / Monat" : lang === "pl" ? " / miesiąc" : lang === "hu" ? " / hó" : lang === "en" ? " / month" : " / mesiac") : ""}
+                <p style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 20, textAlign: "center" }}>
+                  {t("pricing.reportZaReport", { price: displayUnitPrice })}
+                </p>
+                <Link href={orderHref} style={{ textAlign: "center", background: "var(--accent)", color: "var(--accent-button-text)", border: "none", padding: "13px 16px", borderRadius: 12, textDecoration: "none", fontWeight: 700, fontSize: 14, marginBottom: 22, minHeight: 46, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  {t("home.startVerifying")}
+                </Link>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 9 }}>
+                  {plan.featureKeys.map((featKey) => (
+                    <li key={featKey} style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 13, color: "var(--text-secondary)" }}>
+                      <span style={{ color: "var(--accent)", fontWeight: 900, flexShrink: 0, fontSize: 12 }}>✓</span>
+                      <span>{t(featKey)}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 2 }}>
-                {plan.isSubscription
-                  ? t("pricing.mesiacne", { n: plan.reports, price: plan.pricePerReport })
-                  : plan.reports === 1
-                    ? t("pricing.reportZaReport", { price: plan.pricePerReport })
-                    : t("pricing.reportovZaReport", { n: plan.reports, price: plan.pricePerReport })}
-              </p>
-              <p style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 18 }}>&nbsp;</p>
-              <Link href={session ? localizePath("/credits", lang) : localizePath(`/objednat?plan=${plan.id}`, lang)} style={{ textAlign: "center", background: plan.highlight ? "var(--accent)" : "var(--surface-hover)", color: plan.highlight ? "var(--accent-button-text)" : "var(--text)", border: plan.highlight ? "none" : "1px solid var(--border)", padding: "12px 10px", borderRadius: 12, textDecoration: "none", fontWeight: 600, fontSize: 13, marginBottom: 18, minHeight: 44, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {t("home.startVerifying")}
-              </Link>
-              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                {plan.featureKeys.map((featKey) => (
-                  <li key={featKey} style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 13, color: "var(--text-secondary)" }}>
-                    <span style={{ color: "var(--accent)", fontWeight: 900, flexShrink: 0, fontSize: 12 }}>✓</span>
-                    <span>{t(featKey)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Čo obsahuje každý report — po cenových balíkoch */}

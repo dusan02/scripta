@@ -63,8 +63,8 @@ export default function PricingPage() {
   const t = useT();
   const { lang } = useLang();
   const router = useRouter();
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const isIntl = lang === "en" || lang === "de";
 
   const handleCheckout = useCallback(async (planId: string) => {
     setCheckoutLoading(true);
@@ -79,7 +79,7 @@ export default function PricingPage() {
         router.push(data.url);
       } else if (res.status === 401) {
         // Anonymous visitor — guest checkout (ICO + email + pay, no registration)
-        router.push(`/objednat?plan=${planId}`);
+        router.push(isIntl ? `/objednat?lang=${lang}&plan=intl1` : `/objednat?plan=${planId}`);
       } else {
         toast.error(t("pricing.checkoutChyba"));
       }
@@ -88,11 +88,11 @@ export default function PricingPage() {
     } finally {
       setCheckoutLoading(false);
     }
-  }, [router, t]);
+  }, [isIntl, lang, router, t]);
 
   return (
     <div className="max-w-[900px] mx-auto px-4 sm:px-6 pt-8 pb-8 animate-fade-in">
-      <div className="text-center mb-10">
+      <div className="text-center mb-8">
         <h1
           className="text-2xl font-bold tracking-tight mb-1"
           style={{ color: "var(--text)", letterSpacing: "-0.02em" }}
@@ -104,50 +104,23 @@ export default function PricingPage() {
         </p>
       </div>
 
-      {/* Čo obsahuje každý report */}
-      <div className="card p-6 mb-8" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
-        <h2 className="text-lg font-bold text-center mb-5" style={{ color: "var(--text)" }}>
-          {t("pricing.coObsahuje")}
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-          {REPORT_INCLUDES_KEYS.map((key) => (
-            <div key={key} className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
-              <svg width="14" height="14" viewBox="0 0 12 12" fill="none" className="flex-shrink-0">
-                <path d="M2 6l3 3 5-5" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              {t(key)}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Single centered pricing card */}
+      <div className="max-w-[440px] mx-auto mb-8">
         {PRICING_PLANS.map((pkg) => {
-          const isSelected = selectedPlan === pkg.id;
+          const effectivePlanId = isIntl ? "intl1" : pkg.id;
+          const displayPrice = isIntl ? (lang === "en" ? "€19" : "19 €") : `${pkg.price} €`;
+          const displayUnitPrice = isIntl ? "19" : pkg.pricePerReport;
+
           return (
             <div
               key={pkg.id}
-              className="card p-6 flex flex-col transition-all"
+              className="card p-6 sm:p-7 flex flex-col transition-all"
               style={{
-                border: isSelected
-                  ? "2px solid var(--accent)"
-                  : "1px solid var(--border)",
+                border: "2px solid var(--accent)",
                 background: "var(--surface)",
                 position: "relative",
               }}
             >
-              {pkg.highlight && (
-                <div
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-semibold"
-                  style={{
-                    background: "var(--accent)",
-                    color: "white",
-                  }}
-                >
-                  {t("pricing.najoblubenejsi")}
-                </div>
-              )}
-
               <div className="text-center mb-5">
                 <h2
                   className="text-lg font-bold mb-1"
@@ -155,26 +128,23 @@ export default function PricingPage() {
                 >
                   {t(pkg.nameKey)}
                 </h2>
-                <p className="text-xs mb-2" style={{ color: "var(--text-muted)" }}>
+                <p className="text-xs mb-3" style={{ color: "var(--text-muted)" }}>
                   {t(pkg.subtitleKey)}
                 </p>
                 <div className="flex items-baseline justify-center gap-1">
                   <span
-                    className="text-3xl font-bold"
+                    className="text-4xl font-extrabold tracking-tight"
                     style={{ color: "var(--text)" }}
                   >
-                    {pkg.price}
-                  </span>
-                  <span className="text-sm" style={{ color: "var(--text-muted)" }}>
-                    €
+                    {displayPrice}
                   </span>
                 </div>
-                <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-                  {pkg.isSubscription ? t("pricing.mesiacne", { n: pkg.reports, price: pkg.pricePerReport }) : t("pricing.reportovZaReport", { n: pkg.reports, price: pkg.pricePerReport })}
+                <p className="text-xs mt-1.5" style={{ color: "var(--text-muted)" }}>
+                  {t("pricing.reportZaReport", { price: displayUnitPrice })}
                 </p>
               </div>
 
-              <ul className="flex-1 flex flex-col gap-2 mb-6">
+              <ul className="flex-1 flex flex-col gap-2.5 mb-6">
                 {pkg.featureKeys.map((featureKey, i) => {
                   const tooltipKey = (FEATURE_TOOLTIP_KEYS[pkg.id] || [])[i];
                   const tooltip = tooltipKey ? FEATURE_TOOLTIPS[tooltipKey] : null;
@@ -221,25 +191,39 @@ export default function PricingPage() {
               </ul>
 
               <button
-                onClick={() => {
-                  setSelectedPlan(pkg.id);
-                  handleCheckout(pkg.id);
-                }}
+                onClick={() => handleCheckout(effectivePlanId)}
                 disabled={checkoutLoading}
-                className="w-full py-3 rounded-lg text-sm font-semibold transition-all"
+                className="w-full py-3 rounded-xl text-sm font-bold transition-all hover:opacity-90"
                 style={{
-                  background: isSelected ? "var(--accent)" : "transparent",
-                  color: isSelected ? "white" : "var(--text)",
-                  border: isSelected ? "none" : "1px solid var(--border)",
+                  background: "var(--accent)",
+                  color: "var(--accent-button-text)",
+                  border: "none",
                   cursor: checkoutLoading ? "not-allowed" : "pointer",
                   opacity: checkoutLoading ? 0.6 : 1,
                 }}
               >
-                {checkoutLoading ? t("pricing.presmerovanie") : t("pricing.kupit")}
+                {checkoutLoading ? t("pricing.presmerovanie") : `${t("pricing.kupit")} — ${displayPrice}`}
               </button>
             </div>
           );
         })}
+      </div>
+
+      {/* Čo obsahuje každý report */}
+      <div className="card p-6 mb-8" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
+        <h2 className="text-lg font-bold text-center mb-5" style={{ color: "var(--text)" }}>
+          {t("pricing.coObsahuje")}
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          {REPORT_INCLUDES_KEYS.map((key) => (
+            <div key={key} className="flex items-center gap-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+              <svg width="14" height="14" viewBox="0 0 12 12" fill="none" className="flex-shrink-0">
+                <path d="M2 6l3 3 5-5" stroke="var(--accent)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {t(key)}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="text-center mt-8">

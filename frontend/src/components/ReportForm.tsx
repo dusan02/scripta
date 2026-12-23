@@ -442,7 +442,7 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
         </div>
       )}
 
-      {/* ── No credits — buy credits CTA ─────────── */}
+      {/* ── No credits — buy credit CTA ─────────── */}
       {noCredits && (
         <div className="mt-4 p-5 rounded-xl fade-in" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           <p className="text-sm font-semibold mb-1" style={{ color: "var(--text)" }}>
@@ -451,24 +451,14 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
           <p className="text-xs mb-4" style={{ color: "var(--text-secondary)" }}>
             {t("form.noCreditsDesc")}
           </p>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <button
-              type="button"
-              onClick={() => router.push("/credits?plan=payg1")}
-              className="px-4 py-2.5 rounded-lg font-bold text-sm transition-all hover:scale-105"
-              style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}
-            >
-              {t("form.buy1Report")} — 14 €
-            </button>
-            <button
-              type="button"
-              onClick={() => router.push("/credits?plan=payg10")}
-              className="px-4 py-2.5 rounded-lg font-semibold text-sm transition-all hover:scale-105"
-              style={{ background: "var(--surface-hover)", color: "var(--text)", border: "1px solid var(--border)" }}
-            >
-              {t("form.buy10Reports")} — 89 €
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => router.push(lang === "en" || lang === "de" ? "/credits?plan=intl1" : "/credits?plan=payg1")}
+            className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all hover:scale-105"
+            style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}
+          >
+            {t("form.buy1Report")} — {lang === "en" ? "€19" : lang === "de" ? "19 €" : "6,90 €"}
+          </button>
         </div>
       )}
     </form>

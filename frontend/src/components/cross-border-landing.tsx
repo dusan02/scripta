@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 
 type IntlLang = "en" | "de";
-type IntlPlanId = "intl1" | "intl_expert1" | "intl6";
+type IntlPlanId = "intl1";
 
 interface SearchResult {
   ico: string;
@@ -137,53 +137,26 @@ const COPY: Record<
     changeCompany: "Change",
     emailLabel: "Work Email (PDF delivery & invoice)",
     emailPlaceholder: "name@company.com",
-    tierLabel: "Select Report Tier",
+    tierLabel: "Order Summary",
     tiers: [
       {
         id: "intl1",
-        name: "Standard Report",
-        price: "€29",
-        unit: "1 PDF report",
-        shortDesc: "27 official registries, 5-year financials & English AI Auditor Verdict",
+        name: "Complete Risk Report (PDF)",
+        price: "€19",
+        unit: "one-time · 1 PDF report",
+        badge: "All-in-one",
+        shortDesc: "27 official registries, 5-year financials, debts, executions & English AI Auditor Verdict",
         features: [
           "All 27 live Slovak state registries (ORSR, RPO, RPVS, VAT)",
           "Tax, Social & Health Insurance debt checks",
           "Court executions (CRPE) & insolvency registers",
-          "5-year RÚZ financials, Altman Z-Score & Piotroski F-Score",
-          "Executive Auditor Verdict in English (PDF)",
-        ],
-      },
-      {
-        id: "intl_expert1",
-        name: "Expert Report",
-        price: "€49",
-        unit: "1 PDF report",
-        badge: "Recommended",
-        shortDesc: "Deep forensic audit, ownership network risks & priority processing",
-        features: [
-          "Everything in Standard Report",
-          "Deep forensic accounting & manipulation indicators (Beneish M-Score)",
-          "Extended director & beneficial owner (UBO) network check",
-          "Linked distressed entities & historical red-flag timeline",
-          "Priority generation & full English PDF + VAT invoice",
-        ],
-      },
-      {
-        id: "intl6",
-        name: "Pack of 6 Reports",
-        price: "€149",
-        unit: "€24.83 / report",
-        shortDesc: "For procurement, logistics & compliance teams screening multiple suppliers",
-        features: [
-          "6 full English PDF reports (1st generated immediately)",
-          "Remaining 5 credits stay on your account (never expire)",
-          "Full 27-registry & 5-year financial coverage per company",
-          "Single consolidated Paddle EU VAT invoice",
+          "5-year RÚZ financials, Altman Z-Score, Piotroski F & Beneish M-Score",
+          "Director & beneficial owner (UBO) network check",
+          "Executive Auditor Verdict in English (PDF) + EU VAT invoice",
         ],
       },
     ],
-    multiCreditNote:
-      "Your first PDF report is generated immediately for the selected IČO. The remaining 5 credits are saved to your account.",
+    multiCreditNote: "",
     submitLabel: (price) => `Order PDF Report — ${price}`,
     submittingLabel: "Redirecting to secure checkout...",
     trustFooter: "One-time payment via Paddle · No subscription · EU VAT / reverse-charge invoice included",
@@ -200,7 +173,7 @@ const COPY: Record<
     comparisonRows: [
       {
         feature: "Price per report",
-        verifa: "€29 – €49 (or €24.83 in 6-pack)",
+        verifa: "€19 flat (one-time, all features included)",
         brokers: "€40 – €100+ per company",
       },
       {
@@ -351,53 +324,26 @@ const COPY: Record<
     changeCompany: "Ändern",
     emailLabel: "Geschäftliche E-Mail (PDF-Zustellung & Rechnung)",
     emailPlaceholder: "name@firma.de",
-    tierLabel: "Berichtspaket wählen",
+    tierLabel: "Bestellübersicht",
     tiers: [
       {
         id: "intl1",
-        name: "Standard-Bericht",
-        price: "29 €",
-        unit: "1 PDF-Bericht",
-        shortDesc: "27 amtliche Register, 5-Jahres-Bilanzen & deutsches KI-Prüfurteil",
+        name: "Kompletter Risikobericht (PDF)",
+        price: "19 €",
+        unit: "einmalig · 1 PDF-Bericht",
+        badge: "Alles inklusive",
+        shortDesc: "27 amtliche Register, 5-Jahres-Bilanzen, Schulden, Exekutionen & deutsches Prüfurteil",
         features: [
           "Alle 27 amtlichen slowakischen Register (ORSR, RPO, RPVS, USt.)",
           "Prüfung auf Steuer-, Sozial- und Krankenkassenschulden",
           "Zwangsvollstreckungen (CRPE) & Insolvenzregister",
-          "5-Jahres-RÚZ-Bilanzanalyse, Altman Z-Score & Piotroski F-Score",
-          "Management-Risikourteil auf Deutsch (PDF)",
-        ],
-      },
-      {
-        id: "intl_expert1",
-        name: "Experten-Bericht",
-        price: "49 €",
-        unit: "1 PDF-Bericht",
-        badge: "Empfohlen",
-        shortDesc: "Forensische Tiefenprüfung, Eigentümernetzwerk & Prioritätsverarbeitung",
-        features: [
-          "Alle Inhalte des Standard-Berichts",
-          "Forensische Bilanzprüfung & Manipulationsindikatoren (Beneish M-Score)",
-          "Erweiterte Prüfung der Geschäftsführer & wirtschaftlich Berechtigten (UBO)",
-          "Verknüpfte Problemfirmen & historische Warnsignale",
-          "Priorisierte Erstellung, deutsches PDF & EU-MwSt.-Rechnung",
-        ],
-      },
-      {
-        id: "intl6",
-        name: "6er-Paket Berichte",
-        price: "149 €",
-        unit: "24,83 € / Bericht",
-        shortDesc: "Für Einkauf, Speditionen & Compliance-Teams mit laufender Lieferantenprüfung",
-        features: [
-          "6 vollständige deutsche PDF-Berichte (1. Bericht startet sofort)",
-          "5 verbleibende Credits im Konto (unbegrenzt gültig)",
-          "Voller Umfang aus 27 Registern & 5-Jahres-Finanzdaten je Firma",
-          "Eine gebündelte Paddle EU-MwSt.-Rechnung",
+          "5-Jahres-RÚZ-Bilanzanalyse, Altman Z, Piotroski F & Beneish M-Score",
+          "Prüfung der Geschäftsführer & wirtschaftlich Berechtigten (UBO)",
+          "Management-Risikourteil auf Deutsch (PDF) + EU-MwSt.-Rechnung",
         ],
       },
     ],
-    multiCreditNote:
-      "Ihr erster PDF-Bericht wird sofort für die gewählte IČO erstellt. Die übrigen 5 Credits bleiben auf Ihrem Konto gespeichert.",
+    multiCreditNote: "",
     submitLabel: (price) => `PDF-Bericht bestellen — ${price}`,
     submittingLabel: "Weiterleitung zum sicheren Checkout...",
     trustFooter: "Einmalzahlung über Paddle · Kein Abo · EU-MwSt.- / Reverse-Charge-Rechnung inklusive",
@@ -414,7 +360,7 @@ const COPY: Record<
     comparisonRows: [
       {
         feature: "Preis pro Auskunft",
-        verifa: "29 € – 49 € (bzw. 24,83 € im 6er-Paket)",
+        verifa: "19 € Festpreis (einmalig, alles inklusive)",
         brokers: "40 € – 100 €+ pro Firma",
       },
       {
@@ -1036,7 +982,7 @@ export function CrossBorderLanding({ lang }: { lang: IntlLang }) {
                   />
                 </div>
 
-                {/* Tier Picker */}
+                {/* Order Summary Box */}
                 <div>
                   <span
                     className="block text-xs font-semibold mb-1.5"
@@ -1044,79 +990,42 @@ export function CrossBorderLanding({ lang }: { lang: IntlLang }) {
                   >
                     {t.tierLabel}
                   </span>
-                  <div className="space-y-2">
-                    {t.tiers.map((tier) => {
-                      const active = planId === tier.id;
-                      return (
-                        <label
-                          key={tier.id}
-                          className="flex items-start gap-2.5 rounded-xl px-3 py-2.5 cursor-pointer transition-colors"
-                          style={{
-                            background: active ? "var(--accent-light)" : "var(--bg)",
-                            border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
-                          }}
-                        >
-                          <input
-                            type="radio"
-                            name="intl-plan"
-                            value={tier.id}
-                            checked={active}
-                            onChange={() => handleTierSelect(tier.id, "hero_form")}
-                            className="mt-1 shrink-0"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span
-                                className="text-sm font-semibold"
-                                style={{ color: "var(--text)" }}
-                              >
-                                {tier.name}
-                              </span>
-                              {tier.badge && (
-                                <span
-                                  className="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded"
-                                  style={{
-                                    background: "var(--accent)",
-                                    color: "var(--accent-button-text)",
-                                  }}
-                                >
-                                  {tier.badge}
-                                </span>
-                              )}
-                            </div>
-                            <p
-                              className="text-xs mt-0.5 leading-snug"
-                              style={{ color: "var(--text-secondary)" }}
-                            >
-                              {tier.shortDesc}
-                            </p>
-                          </div>
-                          <div className="text-right shrink-0">
-                            <div
-                              className="text-sm font-bold"
-                              style={{ color: "var(--text)" }}
-                            >
-                              {tier.price}
-                            </div>
-                            <div
-                              className="text-[11px]"
-                              style={{ color: "var(--text-muted)" }}
-                            >
-                              {tier.unit}
-                            </div>
-                          </div>
-                        </label>
-                      );
-                    })}
+                  <div
+                    className="flex items-start justify-between gap-3 rounded-xl px-3.5 py-3"
+                    style={{
+                      background: "var(--accent-light)",
+                      border: "1px solid var(--accent-border)",
+                    }}
+                  >
+                    <div className="flex-1 min-w-0">
+                      <span
+                        className="text-sm font-semibold block"
+                        style={{ color: "var(--text)" }}
+                      >
+                        {activeTier.name}
+                      </span>
+                      <p
+                        className="text-xs mt-0.5 leading-snug"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {activeTier.shortDesc}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <div
+                        className="text-base font-extrabold"
+                        style={{ color: "var(--accent)" }}
+                      >
+                        {activeTier.price}
+                      </div>
+                      <div
+                        className="text-[11px]"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        {activeTier.unit}
+                      </div>
+                    </div>
                   </div>
-                  {planId === "intl6" && (
-                    <p
-                      className="text-xs mt-2 leading-snug"
-                      style={{ color: "var(--text-muted)" }}
-                    >
-                      {t.multiCreditNote}
-                    </p>
-                  )}
                 </div>
 
                 {error && (
@@ -1315,7 +1224,7 @@ export function CrossBorderLanding({ lang }: { lang: IntlLang }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="max-w-lg mx-auto">
           {t.tiers.map((tier) => {
             const highlighted = Boolean(tier.badge);
             return (

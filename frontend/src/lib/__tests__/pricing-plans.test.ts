@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { PRICING_PLANS, REPORT_INCLUDES_KEYS } from "../pricing-plans";
 
 describe("pricing-plans.ts — PRICING_PLANS structure", () => {
-  it("has exactly 3 plans", () => {
-    assert.equal(PRICING_PLANS.length, 3);
+  it("has a single simplified pay-per-report plan", () => {
+    assert.equal(PRICING_PLANS.length, 1);
   });
 
   it("all plans have unique IDs", () => {
@@ -32,7 +32,7 @@ describe("pricing-plans.ts — PRICING_PLANS structure", () => {
   it("all plans are pay-as-you-go (no subscriptions)", () => {
     for (const plan of PRICING_PLANS) {
       assert.equal(plan.isSubscription, false, `${plan.id} should not be a subscription`);
-      assert.ok(["payg1", "payg10", "payg50"].includes(plan.id));
+      assert.equal(plan.id, "payg1");
     }
   });
 
@@ -41,30 +41,11 @@ describe("pricing-plans.ts — PRICING_PLANS structure", () => {
     assert.ok(highlighted.length >= 1, "At least one plan should be highlighted");
   });
 
-  it("payg1 has 1 report", () => {
+  it("payg1 has 1 report at 6,90 €", () => {
     const payg1 = PRICING_PLANS.find((p) => p.id === "payg1");
     assert.equal(payg1?.reports, 1);
-  });
-
-  it("payg10 has 10 reports", () => {
-    const payg10 = PRICING_PLANS.find((p) => p.id === "payg10");
-    assert.equal(payg10?.reports, 10);
-  });
-
-  it("payg50 has 50 reports", () => {
-    const payg50 = PRICING_PLANS.find((p) => p.id === "payg50");
-    assert.equal(payg50?.reports, 50);
-  });
-
-  it("price per report decreases with volume", () => {
-    const payg1 = PRICING_PLANS.find((p) => p.id === "payg1")!;
-    const payg10 = PRICING_PLANS.find((p) => p.id === "payg10")!;
-    const payg50 = PRICING_PLANS.find((p) => p.id === "payg50")!;
-    const p1 = parseFloat(payg1.pricePerReport.replace(",", "."));
-    const p10 = parseFloat(payg10.pricePerReport.replace(",", "."));
-    const p50 = parseFloat(payg50.pricePerReport.replace(",", "."));
-    assert.ok(p1 > p10, "payg1 should be more expensive per report than payg10");
-    assert.ok(p10 > p50, "payg10 should be more expensive per report than payg50");
+    assert.equal(payg1?.price, "6,90");
+    assert.equal(payg1?.pricePerReport, "6,90");
   });
 
   it("all featureKeys are non-empty strings", () => {

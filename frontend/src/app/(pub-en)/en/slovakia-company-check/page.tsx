@@ -8,7 +8,7 @@ const SITE_URL = "https://verifa.sk";
 export const metadata: Metadata = {
   title: "Slovakia Company Check in 10 Minutes — Official Registries, Debts & PDF Risk Report | Verifa.sk",
   description:
-    "Verify any Slovak company before wiring money or signing a contract. 27 live official Slovak registries, tax/social/health debts, executions, 5-year RÚZ financials & English AI Auditor Verdict in one PDF from €29.",
+    "Verify any Slovak company before wiring money or signing a contract. 27 live official Slovak registries, tax/social/health debts, executions, 5-year RÚZ financials & English AI Auditor Verdict in one PDF for €19.",
   alternates: {
     canonical: `${SITE_URL}/en/slovakia-company-check`,
     languages: {
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     siteName: "Verifa.sk",
     title: "Verify Any Slovak Company in 10 Minutes — Official Risk Report (PDF)",
     description:
-      "27 live Slovak state registries, tax & insurance debts, court executions, 5-year RÚZ financials and an English executive verdict. From €29, no subscription required.",
+      "27 live Slovak state registries, tax & insurance debts, court executions, 5-year RÚZ financials and an English executive verdict. €19 one-time, no subscription required.",
     images: [{ url: `${SITE_URL}/og-verifa.png`, width: 1200, height: 630, alt: "Verifa.sk Slovakia Company Check" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Verify Any Slovak Company in 10 Minutes — Official Risk Report (PDF)",
     description:
-      "27 live Slovak official registries, state debts, executions & 5-year RÚZ financial analysis in English PDF. From €29.",
+      "27 live Slovak official registries, state debts, executions & 5-year RÚZ financial analysis in English PDF for €19.",
     images: [`${SITE_URL}/og-verifa.png`],
   },
 };

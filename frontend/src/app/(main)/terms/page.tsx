@@ -125,10 +125,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         body: (
           <>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-              <strong>Skúšobný kredit.</strong> Pri registrácii používateľ dostáva 1 skúšobný kredit na overenie firmy. Skúšobný kredit neexpiruje — použite ho kedykoľvek.
-            </p>
-            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
-              <strong>Jednorazové balíky.</strong> Služba ponúka jednorazové nákupy kreditov (1×, 10×, 50× Report). Platenie prebieha cez Paddle (Merchant of Record), ktorý zabezpečuje fakturáciu a odvod DPH. Kredity zakúpené jednorazovo <strong>neexpirujú</strong> — použite ich kedykoľvek.
+              <strong>Jednorazové reporty.</strong> Služba ponúka jednorazový nákup PDF reportov (pay-per-report) bez predplatného. Platenie prebieha cez Paddle (Merchant of Record), ktorý zabezpečuje fakturáciu a odvod DPH. Kredity zakúpené jednorazovo <strong>neexpirujú</strong> — použite ich kedykoľvek.
             </p>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
               <strong>Čerpanie.</strong> Kredity sa čerpajú v poradí FIFO (najstaršie kredity sa minú ako prvé). Jeden kredit = jeden vygenerovaný report.
@@ -287,10 +284,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         body: (
           <>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-              <strong>Trial credit.</strong> Upon registration, the User receives 1 trial credit to verify a company. The trial credit does not expire — use it at any time.
-            </p>
-            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
-              <strong>One-time packages.</strong> The Service offers one-time credit purchases (1×, 10×, 50× Report). Payment is processed via Paddle (Merchant of Record), which handles invoicing and VAT remittance. Credits purchased on a one-time basis <strong>do not expire</strong> — use them at any time.
+              <strong>One-time reports.</strong> The Service offers one-time pay-per-report PDF purchases without a subscription. Payment is processed via Paddle (Merchant of Record), which handles invoicing and VAT remittance. Credits purchased on a one-time basis <strong>do not expire</strong> — use them at any time.
             </p>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
               <strong>Consumption.</strong> Credits are consumed on a FIFO basis (oldest credits are used first). One credit = one generated report.
@@ -409,10 +403,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         body: (
           <>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-              <strong>Test-Credit.</strong> Bei der Registrierung erhält der Nutzer 1 Test-Credit zur Überprüfung eines Unternehmens. Der Test-Credit verfällt nicht — verwenden Sie ihn jederzeit.
-            </p>
-            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
-              <strong>Einmalige Pakete.</strong> Der Dienst bietet einmalige Credit-Käufe (1×, 10×, 50× Report) an. Die Zahlung erfolgt über Paddle (Merchant of Record), der die Rechnungsstellung und die Umsatzsteuerabführung übernimmt. Einmalig gekaufte Credits <strong>verfallen nicht</strong> — verwenden Sie sie jederzeit.
+              <strong>Einmalige Berichte.</strong> Der Dienst bietet einmalige PDF-Berichtskäufe (Pay-per-Report) ohne Abonnement an. Die Zahlung erfolgt über Paddle (Merchant of Record), der die Rechnungsstellung und die Umsatzsteuerabführung übernimmt. Einmalig gekaufte Credits <strong>verfallen nicht</strong> — verwenden Sie sie jederzeit.
             </p>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
               <strong>Verbrauch.</strong> Credits werden nach dem FIFO-Prinzip verbraucht (die ältesten Credits werden zuerst verwendet). Ein Credit = ein generierter Bericht.
@@ -531,10 +522,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         body: (
           <>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-              <strong>Zkušební kredit.</strong> Při registraci uživatel dostává 1 zkušební kredit k ověření firmy. Zkušební kredit neexpiruje — použijte ho kdykoli.
-            </p>
-            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
-              <strong>Jednorázové balíčky.</strong> Služba nabízí jednorázové nákupy kreditů (1×, 10×, 50× Report). Platba probíhá přes Paddle (Merchant of Record), který zabezpečuje fakturaci a odvod DPH. Kredity zakoupené jednorázově <strong>neexpirují</strong> — použijte je kdykoli.
+              <strong>Jednorázové reporty.</strong> Služba nabízí jednorázový nákup PDF reportů (pay-per-report) bez předplatného. Platba probíhá přes Paddle (Merchant of Record), který zabezpečuje fakturaci a odvod DPH. Kredity zakoupené jednorázově <strong>neexpirují</strong> — použijte je kdykoli.
             </p>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
               <strong>Čerpání.</strong> Kredity se čerpají v pořadí FIFO (nejstarší kredity se minou jako první). Jeden kredit = jeden vygenerovaný report.
@@ -653,10 +641,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         body: (
           <>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-              <strong>Próbakredit.</strong> Regisztrációkor a Felhasználó 1 próbakreditet kap egy cég ellenőrzésére. A próbakredit nem jár le — használja bármikor.
-            </p>
-            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
-              <strong>Egyszeri csomagok.</strong> A Szolgáltatás egyszeri kreditvásárlásokat kínál (1×, 10×, 50× Report). A fizetés a Paddle-en (Merchant of Record) keresztül történik, amely a számlázást és az áfa befizetését kezeli. Az egyszeri vásárlású kreditek <strong>nem járnak le</strong> — használja őket bármikor.
+              <strong>Egyszeri jelentések.</strong> A Szolgáltatás egyszeri PDF-jelentésvásárlást (pay-per-report) kínál előfizetés nélkül. A fizetés a Paddle-en (Merchant of Record) keresztül történik, amely a számlázást és az áfa befizetését kezeli. Az egyszeri vásárlású kreditek <strong>nem járnak le</strong> — használja őket bármikor.
             </p>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
               <strong>Felhasználás.</strong> A kreditek FIFO elv szerint kerülnek felhasználásra (a legrégebbi kreditek kerülnek először felhasználásra). Egy kredit = egy generált jelentés.
@@ -775,10 +760,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
         body: (
           <>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7 }}>
-              <strong>Kredyt próbny.</strong> Po rejestracji Użytkownik otrzymuje 1 kredyt próbny do weryfikacji firmy. Kredyt próbny nie wygasa — użyj go w dowolnym czasie.
-            </p>
-            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
-              <strong>Pakiety jednorazowe.</strong> Usługa oferuje jednorazowe zakupy kredytów (1×, 10×, 50× Report). Płatność odbywa się przez Paddle (Merchant of Record), który zajmuje się fakturowaniem i odprowadzaniem VAT. Kredyty kupione jednorazowo <strong>nie wygasają</strong> — użyj ich w dowolnym czasie.
+              <strong>Raporty jednorazowe.</strong> Usługa oferuje jednorazowy zakup raportów PDF (pay-per-report) bez abonamentu. Płatność odbywa się przez Paddle (Merchant of Record), który zajmuje się fakturowaniem i odprowadzaniem VAT. Kredyty kupione jednorazowo <strong>nie wygasają</strong> — użyj ich w dowolnym czasie.
             </p>
             <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginTop: 12 }}>
               <strong>Zużycie.</strong> Kredyty są zużywane w kolejności FIFO (najstarsze kredyty są zużywane jako pierwsze). Jeden kredyt = jeden wygenerowany raport.

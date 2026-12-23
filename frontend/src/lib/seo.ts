@@ -105,12 +105,12 @@ const SEO_DATA: Record<Lang, {
 /** Page-specific SEO titles/descriptions per language */
 const PAGE_SEO: Record<string, Record<Lang, { title: string; description: string }>> = {
   pricing: {
-    sk: { title: "Cenník", description: "Cenník Verifa.sk — 1 report za 14 €, 10 reportov za 89 €, 50 reportov za 349 €. Kredity neexpirujú. 1 skúšobný kredit zadarmo pri registrácii." },
-    en: { title: "Pricing", description: "Verifa.sk pricing — 1 report for €14, 10 reports for €89, 50 reports for €349. Credits never expire. 1 free trial credit on registration." },
-    de: { title: "Preise", description: "Verifa.sk Preise — 1 Bericht für 14 €, 10 Berichte für 89 €, 50 Berichte für 349 €. Guthaben verfällt nicht. 1 Gratis-Testguthaben bei Registrierung." },
-    cz: { title: "Ceník", description: "Ceník Verifa.sk — 1 report za 14 €, 10 reportů za 89 €, 50 reportů za 349 €. Kredity neexpirují. 1 zkušební kredit zdarma při registraci." },
-    hu: { title: "Árazás", description: "Verifa.sk árazás — 1 jelentés 14 €, 10 jelentés 89 €, 50 jelentés 349 €. A kreditek nem járnak le. 1 ingyenes próbakredit regisztrációkor." },
-    pl: { title: "Cennik", description: "Cennik Verifa.sk — 1 raport za 14 €, 10 raportów za 89 €, 50 raportów za 349 €. Kredity nie wygasają. 1 darmowy kredyt próbny przy rejestracji." },
+    sk: { title: "Cenník", description: "Cenník Verifa.sk — 1 kompletný PDF report za 6,90 € jednorazovo, bez registrácie a predplatného. Kredity neexpirujú." },
+    en: { title: "Pricing", description: "Verifa.sk pricing — 1 complete Slovak company PDF report for €19 one-time, no registration or subscription required. Credits never expire." },
+    de: { title: "Preise", description: "Verifa.sk Preise — 1 vollständiger PDF-Bericht für 19 € einmalig, ohne Registrierung und ohne Abo. Guthaben verfällt nicht." },
+    cz: { title: "Ceník", description: "Ceník Verifa.sk — 1 kompletní PDF report za 6,90 € jednorázově, bez registrace a předplatného. Kredity neexpirují." },
+    hu: { title: "Árazás", description: "Verifa.sk árazás — 1 teljes PDF jelentés 6,90 € egyszeri díjért, regisztráció és előfizetés nélkül. A kreditek nem járnak le." },
+    pl: { title: "Cennik", description: "Cennik Verifa.sk — 1 pełny raport PDF za 6,90 € jednorazowo, bez rejestracji i abonamentu. Kredyty nie wygasają." },
   },
   slovnik: {
     sk: { title: "Slovník pojmov", description: "Slovník finančných a forenzných pojmov — Altman Z-Score, Piotroski F-Score, Beneish M-Score, due diligence a ďalšie." },
@@ -541,6 +541,7 @@ export function getServiceJsonLd(lang: Lang) {
   };
 
   const services = serviceNames[lang] || serviceNames.sk;
+  const offerPrice = lang === "en" || lang === "de" ? "19.00" : "6.90";
 
   return [
     {
@@ -552,9 +553,7 @@ export function getServiceJsonLd(lang: Lang) {
       description: seo.description,
       url: "https://verifa.sk",
       offers: [
-        { "@type": "Offer", price: "14.00", priceCurrency: "EUR", description: "1× Report" },
-        { "@type": "Offer", price: "89.00", priceCurrency: "EUR", description: "10× Report" },
-        { "@type": "Offer", price: "349.00", priceCurrency: "EUR", description: "50× Report" },
+        { "@type": "Offer", price: offerPrice, priceCurrency: "EUR", description: "1× Business Risk Report (PDF)" },
       ],
       provider: { "@type": "Organization", name: "Verifa.sk", url: "https://verifa.sk" },
     },

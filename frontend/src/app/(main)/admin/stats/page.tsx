@@ -45,7 +45,7 @@ const TRACK_B_EVENTS: Array<{ key: string; label: string }> = [
   { key: "quick_check_390_click", label: "quick_check_390_click (Klik 3,90 €)" },
   { key: "quick_check_390_waitlist", label: "quick_check_390_waitlist (Waitlist e-mail)" },
   { key: "quick_check_390_upsell_14_click", label: "quick_check_390_upsell_14_click (Upsell 14 €)" },
-  { key: "report_cta_click", label: "report_cta_click (CTA 14 € report)" },
+  { key: "report_cta_click", label: "report_cta_click (CTA report 6,90 €)" },
 ];
 
 const TRACK_A_EVENTS: Array<{ key: string; label: string }> = [
@@ -353,9 +353,9 @@ function ExperimentsSection({ experiments }: { experiments: ExperimentsData }) {
         </div>
       </div>
 
-      {/* Track A table (EN/DE 29-49 €) */}
+      {/* Track A table (EN/DE 19 €) */}
       <div>
-        <h3 className="text-sm font-semibold mb-2">Track A — Cross-border EN / DE (29–49 €)</h3>
+        <h3 className="text-sm font-semibold mb-2">Track A — Cross-border EN / DE (19 €)</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

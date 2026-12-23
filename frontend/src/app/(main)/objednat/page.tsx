@@ -15,21 +15,30 @@ interface PlanOption {
 }
 
 const GUEST_PLANS_SK: PlanOption[] = [
-  { id: "payg1", label: "1 report", price: "14 €" },
-  { id: "payg10", label: "10 reportov", price: "89 €" },
-  { id: "payg50", label: "50 reportov", price: "349 €" },
+  {
+    id: "payg1",
+    label: "Business Risk Report (1 PDF)",
+    price: "6,90 €",
+    description: "25 oficiálnych registrov SR, 5-ročné závierky RÚZ, dlhy, exekúcie a AI posudok",
+  },
 ];
 
 const GUEST_PLANS_EN: PlanOption[] = [
-  { id: "intl1", label: "Standard Report (1 PDF)", price: "€29", description: "27 official SK registries, 5-year financials & English AI Verdict" },
-  { id: "intl_expert1", label: "Expert Report (1 PDF)", price: "€49", description: "Deep forensic audit, ownership network risks & priority processing" },
-  { id: "intl6", label: "Pack of 6 Reports", price: "€149", description: "€24.83 / report — remaining 5 credits stay on your account" },
+  {
+    id: "intl1",
+    label: "Slovak Company Risk Report (1 PDF)",
+    price: "€19",
+    description: "27 official SK registries, 5-year financials, debts, executions & English AI Verdict",
+  },
 ];
 
 const GUEST_PLANS_DE: PlanOption[] = [
-  { id: "intl1", label: "Standard-Bericht (1 PDF)", price: "29 €", description: "27 amtliche SK-Register, 5-Jahres-Bilanzen & deutsches Prüfurteil" },
-  { id: "intl_expert1", label: "Experten-Bericht (1 PDF)", price: "49 €", description: "Forensische Tiefenprüfung, Eigentümernetzwerk & Priorität" },
-  { id: "intl6", label: "6er-Paket Berichte", price: "149 €", description: "24,83 € / Bericht — 5 verbleibende Credits im Konto" },
+  {
+    id: "intl1",
+    label: "Firmenauskunft Slowakei (1 PDF)",
+    price: "19 €",
+    description: "27 amtliche SK-Register, 5-Jahres-Bilanzen, Schulden, Exekutionen & deutsches Prüfurteil",
+  },
 ];
 
 const ORDER_COPY: Record<
@@ -68,11 +77,10 @@ const ORDER_COPY: Record<
     icoError: "Vyberte firmu zo zoznamu alebo zadajte presné 8-miestne IČO.",
     emailLabel: "E-mail na doručenie reportu",
     emailPlaceholder: "vas@email.sk",
-    planLabel: "Balík",
-    multiCreditNote:
-      "Prvý report sa vygeneruje pre zadané IČO, zvyšné kredity ostanú na vašom účte.",
+    planLabel: "Objednávka",
+    multiCreditNote: "",
     genericError: "Objednávku sa nepodarilo vytvoriť. Skúste to znova.",
-    submitIdle: "Pokračovať na platbu",
+    submitIdle: "Pokračovať na platbu — 6,90 €",
     submitLoading: "Presmerúvam do platobnej brány…",
     paddleNote: "Platba cez Paddle — bezpečná platobná brána. Registrácia nie je potrebná.",
     hasAccount: "Máte už účet?",
@@ -82,20 +90,19 @@ const ORDER_COPY: Record<
   en: {
     plans: GUEST_PLANS_EN,
     defaultPlanId: "intl1",
-    singlePlanIds: ["intl1", "intl_expert1"],
+    singlePlanIds: ["intl1"],
     title: "Order Slovak Company Risk Report (PDF)",
     subtitle:
-      "No registration required — enter the 8-digit Slovak IČO and your work email, pay securely via Paddle, and receive the English PDF report within 10–15 minutes.",
+      "No registration required — enter the company name or 8-digit Slovak IČO and your work email, pay securely via Paddle, and receive the English PDF report within 10–15 minutes.",
     icoLabel: "Company name or Slovak IČO (8 digits)",
     icoPlaceholder: "e.g. Alza.sk or 35707442",
     icoError: "Select a company from the list or enter a valid 8-digit IČO.",
     emailLabel: "Work email for PDF delivery & invoice",
     emailPlaceholder: "name@company.com",
-    planLabel: "Report tier",
-    multiCreditNote:
-      "The first report is generated immediately for the entered IČO; the remaining 5 credits stay on your account.",
+    planLabel: "Order summary",
+    multiCreditNote: "",
     genericError: "Could not create order. Please verify the IČO and try again.",
-    submitIdle: "Continue to secure payment",
+    submitIdle: "Continue to secure payment — €19",
     submitLoading: "Redirecting to checkout…",
     paddleNote: "Secure one-time payment via Paddle · EU VAT / reverse-charge invoice included · No account required.",
     hasAccount: "Already have an account?",
@@ -105,20 +112,19 @@ const ORDER_COPY: Record<
   de: {
     plans: GUEST_PLANS_DE,
     defaultPlanId: "intl1",
-    singlePlanIds: ["intl1", "intl_expert1"],
+    singlePlanIds: ["intl1"],
     title: "Firmenauskunft Slowakei bestellen (PDF)",
     subtitle:
-      "Ohne Registrierung — geben Sie die 8-stellige slowakische IČO und Ihre geschäftliche E-Mail ein, zahlen Sie sicher über Paddle und erhalten Sie das deutsche PDF innerhalb von 10–15 Minuten.",
+      "Ohne Registrierung — geben Sie den Firmennamen oder die 8-stellige slowakische IČO und Ihre geschäftliche E-Mail ein, zahlen Sie sicher über Paddle und erhalten Sie das deutsche PDF innerhalb von 10–15 Minuten.",
     icoLabel: "Firmenname oder slowakische IČO (8 Ziffern)",
     icoPlaceholder: "z. B. Alza.sk oder 35707442",
     icoError: "Wählen Sie eine Firma aus oder geben Sie eine 8-stellige IČO ein.",
     emailLabel: "Geschäftliche E-Mail für PDF-Zustellung & Rechnung",
     emailPlaceholder: "name@firma.de",
-    planLabel: "Berichtspaket",
-    multiCreditNote:
-      "Der erste Bericht wird sofort für die angegebene IČO erstellt; die übrigen 5 Credits bleiben auf Ihrem Konto.",
+    planLabel: "Bestellübersicht",
+    multiCreditNote: "",
     genericError: "Bestellung konnte nicht erstellt werden. Bitte prüfen Sie die IČO und versuchen Sie es erneut.",
-    submitIdle: "Weiter zur sicheren Zahlung",
+    submitIdle: "Weiter zur sicheren Zahlung — 19 €",
     submitLoading: "Weiterleitung zum Checkout…",
     paddleNote: "Sichere Einmalzahlung über Paddle · EU-MwSt.- / Reverse-Charge-Rechnung inklusive · Keine Registrierung nötig.",
     hasAccount: "Haben Sie bereits ein Konto?",
@@ -278,29 +284,9 @@ function ObjednatForm() {
       <h1 className="text-2xl font-bold tracking-tight mb-2" style={{ color: "var(--text)" }}>
         {copy.title}
       </h1>
-      <p className="text-sm mb-4" style={{ color: "var(--text-secondary)" }}>
+      <p className="text-sm mb-6" style={{ color: "var(--text-secondary)" }}>
         {copy.subtitle}
       </p>
-
-      {!isIntl && (
-        <div
-          className="rounded-xl px-3.5 py-2.5 mb-5 text-xs flex flex-wrap items-center justify-between gap-2"
-          style={{
-            background: "var(--accent-light)",
-            border: "1px solid var(--accent-border)",
-            color: "var(--text-secondary)",
-          }}
-        >
-          <span>Nový používateľ? Prvý report máte zadarmo po registrácii.</span>
-          <Link
-            href={ico ? `/register?ico=${ico}` : "/register"}
-            className="font-bold hover:underline whitespace-nowrap"
-            style={{ color: "var(--accent)" }}
-          >
-            Získať zadarmo →
-          </Link>
-        </div>
-      )}
 
       <form onSubmit={submit} className="space-y-4">
         <div ref={searchWrapRef} className="relative">
@@ -425,41 +411,59 @@ function ObjednatForm() {
           <span className="block text-sm font-medium mb-1" style={{ color: "var(--text)" }}>
             {copy.planLabel}
           </span>
-          <div className="space-y-2">
-            {copy.plans.map((p) => (
-              <label
-                key={p.id}
-                className="flex items-start gap-3 rounded-lg px-3 py-2.5 cursor-pointer text-sm"
-                style={{
-                  background: "var(--surface)",
-                  border: `1px solid ${planId === p.id ? "var(--accent)" : "var(--border)"}`,
-                  color: "var(--text)",
-                }}
-              >
-                <input
-                  type="radio"
-                  name="plan"
-                  value={p.id}
-                  checked={planId === p.id}
-                  onChange={() => setPlanId(p.id)}
-                  className="mt-1 shrink-0"
-                />
-                <span className="flex-1">
-                  <span className="block font-medium">{p.label}</span>
-                  {p.description && (
-                    <span className="block text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>
-                      {p.description}
-                    </span>
-                  )}
-                </span>
-                <span className="font-bold shrink-0">{p.price}</span>
-              </label>
-            ))}
-          </div>
-          {!copy.singlePlanIds.includes(planId) && (
-            <p className="text-xs mt-2" style={{ color: "var(--text-muted)" }}>
-              {copy.multiCreditNote}
-            </p>
+          {copy.plans.length === 1 ? (
+            <div
+              className="flex items-start justify-between gap-3 rounded-xl px-3.5 py-3 text-sm"
+              style={{
+                background: "var(--accent-light)",
+                border: "1px solid var(--accent-border)",
+                color: "var(--text)",
+              }}
+            >
+              <div className="flex-1 min-w-0">
+                <span className="block font-semibold">{copy.plans[0].label}</span>
+                {copy.plans[0].description && (
+                  <span className="block text-xs mt-0.5 leading-snug" style={{ color: "var(--text-secondary)" }}>
+                    {copy.plans[0].description}
+                  </span>
+                )}
+              </div>
+              <span className="text-base font-extrabold shrink-0" style={{ color: "var(--accent)" }}>
+                {copy.plans[0].price}
+              </span>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {copy.plans.map((p) => (
+                <label
+                  key={p.id}
+                  className="flex items-start gap-3 rounded-lg px-3 py-2.5 cursor-pointer text-sm"
+                  style={{
+                    background: "var(--surface)",
+                    border: `1px solid ${planId === p.id ? "var(--accent)" : "var(--border)"}`,
+                    color: "var(--text)",
+                  }}
+                >
+                  <input
+                    type="radio"
+                    name="plan"
+                    value={p.id}
+                    checked={planId === p.id}
+                    onChange={() => setPlanId(p.id)}
+                    className="mt-1 shrink-0"
+                  />
+                  <span className="flex-1">
+                    <span className="block font-medium">{p.label}</span>
+                    {p.description && (
+                      <span className="block text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>
+                        {p.description}
+                      </span>
+                    )}
+                  </span>
+                  <span className="font-bold shrink-0">{p.price}</span>
+                </label>
+              ))}
+            </div>
           )}
         </div>
 

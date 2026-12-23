@@ -537,7 +537,7 @@ Najrýchlejšia cesta je zadať IČO do nástroja, ktorý skontroluje všetky re
 
 ## Verifa.sk — overenie firmy za minúty
 
-Verifa.sk z jedného zadania IČO skontroluje 24+ registrov naraz a vygeneruje Business Risk Report: finančná analýza, dlhy, insolvencia, [Verifa Score](/slovnik/verifa-score) a [Insolvency Score](/slovnik/insolvency-score). [Report v PDF stojí 14 € a je hotový do pár minút — bez registrácie](/objednat).`,
+Verifa.sk z jedného zadania IČO skontroluje 24+ registrov naraz a vygeneruje Business Risk Report: finančná analýza, dlhy, insolvencia, [Verifa Score](/slovnik/verifa-score) a [Insolvency Score](/slovnik/insolvency-score). [Report v PDF stojí 6,90 € a je hotový do pár minút — bez registrácie](/objednat).`,
     category: "Risk Assessment",
   },
   {
@@ -638,7 +638,7 @@ Manuálne: prejsť každý zoznam zvlášť a hľadať podľa [IČO](/slovnik/ic
 
 ## Čo Verifa.sk robí inak
 
-- **Pay-per-report** — zaplatíte len za report, ktorý potrebujete (14 €/report), bez abonentu
+- **Pay-per-report** — zaplatíte len za report, ktorý potrebujete (6,90 €/report), bez abonentu
 - **AI analýza** — okrem surových dát z registrov report obsahuje vyhodnotenie rizík a skóre
 - **24+ registrov naraz** — [ORSR](/slovnik/orsr), [RÚZ](/slovnik/ruz), [register úpadcov](/slovnik/register-upadcov), daňové a poisťovňové dlhy, RPVS, vestník, súdne rozhodnutia a ďalšie
 - **PDF za minúty** — report pripravený do ~5–15 minút, doručený e-mailom
