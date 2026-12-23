@@ -31,6 +31,7 @@ const SK_PUBLIC_PREFIXES = [
   "/mesto",
   "/screener",
   "/pricing",
+  "/objednat",
   "/documents",
   "/terms",
   "/privacy",

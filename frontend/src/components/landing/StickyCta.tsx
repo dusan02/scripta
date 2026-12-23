@@ -32,7 +32,7 @@ export default function StickyCta() {
     >
       <div className="max-w-[1000px] mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="text-sm font-semibold truncate" style={{ color: "var(--text)" }}>
+          <span className="text-sm font-semibold shrink-0 whitespace-nowrap" style={{ color: "var(--text)" }}>
             Verifa
           </span>
           <span className="hidden sm:inline text-sm truncate" style={{ color: "var(--text-muted)" }}>

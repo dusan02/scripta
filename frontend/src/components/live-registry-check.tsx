@@ -161,6 +161,15 @@ export function LiveRegistryCheck({
     return "Zistené insolvenčné konanie — detaily v PDF reporte";
   };
 
+  const getLockedInsolvencyCta = (): string => {
+    if (effectiveLang === "en") return "🔓 Unlock proceeding details & PDF report (€6.90)";
+    if (effectiveLang === "de") return "🔓 Verfahrensdetails & PDF-Bericht freischalten (6,90 €)";
+    if (effectiveLang === "cz") return "🔓 Odemknout detail řízení a PDF report (6,90 €)";
+    if (effectiveLang === "hu") return "🔓 Eljárás részletei és PDF jelentés (6,90 €)";
+    if (effectiveLang === "pl") return "🔓 Odblokuj szczegóły postępowania i raport PDF (6,90 €)";
+    return "🔓 Odomknúť detail konania a PDF report (6,90 €)";
+  };
+
   const getLockedDebtText = (): string => {
     if (effectiveLang === "en") return "Recorded arrears — exact amount & details in PDF report";
     if (effectiveLang === "de") return "Rückstand festgestellt — genauer Betrag & Details im PDF-Bericht";
@@ -558,7 +567,7 @@ export function LiveRegistryCheck({
                           href={orderHref}
                           className="w-full inline-flex items-center justify-center min-h-[40px] text-xs font-bold px-3 py-2 rounded-lg bg-[var(--danger)] text-white no-underline text-center"
                         >
-                          {t("liveCheck.unlock")}
+                          {item.source === "INSOLVENCY" ? getLockedInsolvencyCta() : t("liveCheck.unlock")}
                         </Link>
                       </div>
                     ) : (
@@ -636,7 +645,7 @@ export function LiveRegistryCheck({
                               href={orderHref}
                               className="text-xs font-bold px-2.5 py-1 rounded bg-[var(--danger)] text-white no-underline"
                             >
-                              {t("liveCheck.unlock")}
+                              {item.source === "INSOLVENCY" ? getLockedInsolvencyCta() : t("liveCheck.unlock")}
                             </Link>
                           </div>
                         ) : (

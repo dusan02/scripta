@@ -288,6 +288,8 @@ export async function middleware(req: NextRequest) {
     pathname === realPath &&
     (realPath === "/" ||
       realPath === "/pricing" ||
+      realPath === "/objednat" ||
+      realPath.startsWith("/objednat/") ||
       realPath === "/documents" ||
       realPath === "/terms" ||
       realPath === "/privacy" ||

@@ -320,8 +320,21 @@ export async function FirmaPageContent({ icoSlug, lang }: { icoSlug: string; lan
           <div className="min-w-0 flex-1">
             <CompanyHeader
               company={{
-                ...company,
+                ico: company.ico,
+                name: company.name,
+                legalForm: company.legalForm,
+                city: company.city,
+                street: company.street,
+                zipCode: company.zipCode,
+                establishedAt: company.establishedAt,
+                naceText: company.naceText,
+                naceCode: company.naceCode,
+                kraj: company.kraj,
+                okres: company.okres,
                 shareCapital: company.shareCapital != null ? Number(company.shareCapital) : null,
+                legalStatus: company.legalStatus,
+                ruzDissolutionDate: company.ruzDissolutionDate,
+                ruzReportingStatus: company.ruzReportingStatus,
               }}
               latestYear={latest?.year}
               riskCount={riskCount}
