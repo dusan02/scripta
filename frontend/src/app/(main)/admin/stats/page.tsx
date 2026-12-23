@@ -353,9 +353,9 @@ function ExperimentsSection({ experiments }: { experiments: ExperimentsData }) {
         </div>
       </div>
 
-      {/* Track A table (EN/DE 19 €) */}
+      {/* Track A table (EN/DE 6,90 €) */}
       <div>
-        <h3 className="text-sm font-semibold mb-2">Track A — Cross-border EN / DE (19 €)</h3>
+        <h3 className="text-sm font-semibold mb-2">Track A — Cross-border EN / DE (6,90 €)</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>

@@ -505,7 +505,7 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
           >
             {buyingReport
               ? t("pricing.presmerovanie")
-              : `${t("form.buy1Report")} — ${lang === "en" ? "€19" : lang === "de" ? "19 €" : "6,90 €"}`}
+              : `${t("form.buy1Report")} — ${lang === "en" ? "€6.90" : "6,90 €"}`}
           </button>
         </div>
       )}

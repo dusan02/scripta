@@ -108,8 +108,8 @@ export default function PricingPage() {
       <div className="max-w-[440px] mx-auto mb-8">
         {PRICING_PLANS.map((pkg) => {
           const effectivePlanId = isIntl ? "intl1" : pkg.id;
-          const displayPrice = isIntl ? (lang === "en" ? "€19" : "19 €") : `${pkg.price} €`;
-          const displayUnitPrice = isIntl ? "19" : pkg.pricePerReport;
+          const displayPrice = lang === "en" ? "€6.90" : `${pkg.price} €`;
+          const displayUnitPrice = lang === "en" ? "6.90" : pkg.pricePerReport;
 
           return (
             <div

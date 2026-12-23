@@ -329,8 +329,7 @@ export function LiveRegistryCheck({
   const eur = (n: number) =>
     n.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-  const reportPriceLabel =
-    effectiveLang === "en" ? "€19" : effectiveLang === "de" ? "19 €" : "6,90 €";
+  const reportPriceLabel = effectiveLang === "en" ? "€6.90" : "6,90 €";
 
   return (
     <section

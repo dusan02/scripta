@@ -35,7 +35,7 @@ const en: Dict = {
   "home.overenieSubjektu": "Entity Verification",
   "home.zadajteIco": "Enter a company name or IČO and we'll verify it across all available registries",
   "home.welcomeTitle": "Welcome to Verifa.sk!",
-  "home.welcomeDesc": "Enter a company name or 8-digit IČO in the search box — we'll check 25 official Slovak registries and prepare a complete Business Risk Report for €19.",
+  "home.welcomeDesc": "Enter a company name or 8-digit IČO in the search box — we'll check 25 official Slovak registries and prepare a complete Business Risk Report for €6.90.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Enter company name or IČO...",
@@ -928,8 +928,8 @@ const en: Dict = {
   "home.heroTitle1": "Company verification",
   "home.heroTitle2": "in one report",
   "home.heroSubtitle": "Verify a Slovak company in minutes — enter the company name or 8-digit IČO and get a PDF report from 25 official Slovak registries: debts, executions, insolvency, financial analysis and Verifa Score.",
-  "home.heroCtaRegister": "Order PDF report — €19 · no account required",
-  "home.heroHintGuest": "No registration · One-time €19 payment for a complete PDF report",
+  "home.heroCtaRegister": "Order PDF report — €6.90 · no account required",
+  "home.heroHintGuest": "No registration · One-time €6.90 payment for a complete PDF report",
   "home.trustGdpr": "GDPR compliant",
   "home.trustNoCommitment": "No commitment",
   "home.trustFreeReport": "No account required",
@@ -994,8 +994,8 @@ const en: Dict = {
   "home.faq15a": "A company is in insolvency when it is listed in the Insolvency Register (bankruptcy or restructuring). A Verifa report checks both registers automatically and also predicts bankruptcy risk via the Insolvency Score — before the company formally enters insolvency.",
   "home.navFeatures": "Features",
   "home.navPricing": "Pricing",
-  "home.ctaStart": "Order report — €19 →",
-  "home.ctaStartNow": "Order PDF report — €19 →",
+  "home.ctaStart": "Order report — €6.90 →",
+  "home.ctaStartNow": "Order PDF report — €6.90 →",
   "checkout.loading": "Opening payment gateway...",
   "checkout.error": "Failed to load payment gateway",
   "checkout.back": "Back to dashboard",
@@ -1076,7 +1076,7 @@ const en: Dict = {
 
   // ── Landing page: CTA ──
   "home.ctaTitle": "Ready to verify a company?",
-  "home.ctaDesc": "Enter a company name or 8-digit IČO and get a complete English PDF report in 10–15 minutes for €19 — no subscription required.",
+  "home.ctaDesc": "Enter a company name or 8-digit IČO and get a complete English PDF report in 10–15 minutes for €6.90 — no subscription required.",
 
   // ── Landing page: Footer ──
   "home.footerContact": "Contact",
@@ -1349,7 +1349,7 @@ const en: Dict = {
   "liveCheck.colFinding": "Registry finding",
   "liveCheck.debtAmount": "Debt: {sum} €",
   "liveCheck.lockedDebt": "Recorded arrears in registry: €4,280.00",
-  "liveCheck.unlock": "🔓 Unlock exact amount & PDF report (€19)",
+  "liveCheck.unlock": "🔓 Unlock exact amount & PDF report (€6.90)",
   "liveCheck.modalRunning": "Live verification in official registries",
   "liveCheck.modalDone": "Check completed",
   "liveCheck.step1": "1. Request received ✓",

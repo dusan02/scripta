@@ -44,7 +44,7 @@ export function ReportCTA({ ico, name, lang: propLang }: { ico: string; name: st
     ? `/objednat?ico=${ico}&lang=${effectiveLang}&plan=intl1`
     : localizePath(`/objednat?ico=${ico}`, ctxLang);
   const dashboardHref = `/dashboard?ico=${ico}`;
-  const priceDisplay = isIntl ? (effectiveLang === "en" ? "€19" : "19 €") : "6,90 €";
+  const priceDisplay = effectiveLang === "en" ? "€6.90" : "6,90 €";
 
   const benefits = [
     t("firma.ctaBenefit1"),
@@ -147,7 +147,7 @@ export function CompactReportCTA({
   const effectiveLang = propLang ?? ctxLang ?? "sk";
   const isIntl = effectiveLang === "en" || effectiveLang === "de";
 
-  const priceDisplay = isIntl ? (effectiveLang === "en" ? "€19" : "19 €") : "6,90 €";
+  const priceDisplay = effectiveLang === "en" ? "€6.90" : "6,90 €";
 
   const ctaHref = isAuthenticated
     ? `/dashboard?ico=${ico}`

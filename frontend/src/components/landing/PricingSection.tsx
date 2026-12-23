@@ -52,8 +52,8 @@ export default function PricingSection() {
         <div className="max-w-[440px] mx-auto pricing-grid">
           {PRICING_PLANS.map((plan) => {
             const effectivePlanId = isIntl ? "intl1" : plan.id;
-            const displayPrice = isIntl ? (lang === "en" ? "€19" : "19 €") : `${plan.price} €`;
-            const displayUnitPrice = isIntl ? "19" : plan.pricePerReport;
+            const displayPrice = lang === "en" ? "€6.90" : `${plan.price} €`;
+            const displayUnitPrice = lang === "en" ? "6.90" : plan.pricePerReport;
             const guestOrderHref = isIntl
               ? `/objednat?lang=${lang}&plan=intl1`
               : localizePath(`/objednat?plan=${plan.id}`, lang);

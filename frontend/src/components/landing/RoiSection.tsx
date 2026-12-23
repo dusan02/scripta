@@ -11,8 +11,8 @@ export default function RoiSection() {
   const t = useT();
   const { lang } = useLang();
   const isIntl = lang === "en" || lang === "de";
-  const verifaPerReport = isIntl ? 19.0 : 6.9;
-  const formattedPrice = isIntl ? "19" : "6,90";
+  const verifaPerReport = 6.9;
+  const formattedPrice = lang === "en" ? "6.90" : "6,90";
   const [hours, setHours] = useState(2.5);
   const [rate, setRate] = useState(35);
 

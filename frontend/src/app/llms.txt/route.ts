@@ -24,7 +24,7 @@ function buildLlmsTxt(): string {
   lines.push("");
   lines.push(`- [Domov](${BASE_URL}): prehľad služby, okamžité vyhľadávanie firiem podľa názvu a IČO, Verifa Score, FAQ`);
   lines.push(`- [ORSR vyhľadávanie firiem](${BASE_URL}/slovnik/orsr): živé vyhľadávanie v Obchodnom registri SR (ORSR) a RÚZ podľa obchodného mena alebo IČO (alias ${BASE_URL}/orsr)`);
-  lines.push(`- [Cenník](${BASE_URL}/pricing): jednorazová cena 6,90 € za PDF report (19 € pre EN/DE), bez registrácie a predplatného (karta, Apple Pay, Google Pay, PayPal, SEPA cez Paddle)`);
+  lines.push(`- [Cenník](${BASE_URL}/pricing): jednotná jednorazová cena 6,90 € za PDF report vo všetkých jazykoch, bez registrácie a predplatného (karta, Apple Pay, Google Pay, PayPal, SEPA cez Paddle)`);
   lines.push(`- [Zoznam firiem](${BASE_URL}/firmy): huby firiem podľa odvetvia a regiónu`);
   lines.push(`- [Screener](${BASE_URL}/screener): filtrovanie firiem podľa financií, odvetvia a regiónu`);
   lines.push(`- [Dokumenty](${BASE_URL}/documents): vzorový report a podklady`);

@@ -142,7 +142,7 @@ const COPY: Record<
       {
         id: "intl1",
         name: "Complete Risk Report (PDF)",
-        price: "€19",
+        price: "€6.90",
         unit: "one-time · 1 PDF report",
         badge: "All-in-one",
         shortDesc: "25 official registries, 5-year financials, debts, executions & English AI Auditor Verdict",
@@ -173,7 +173,7 @@ const COPY: Record<
     comparisonRows: [
       {
         feature: "Price per report",
-        verifa: "€19 flat (one-time, all features included)",
+        verifa: "€6.90 flat (one-time, all features included)",
         brokers: "€40 – €100+ per company",
       },
       {
@@ -329,7 +329,7 @@ const COPY: Record<
       {
         id: "intl1",
         name: "Kompletter Risikobericht (PDF)",
-        price: "19 €",
+        price: "6,90 €",
         unit: "einmalig · 1 PDF-Bericht",
         badge: "Alles inklusive",
         shortDesc: "25 amtliche Register, 5-Jahres-Bilanzen, Schulden, Exekutionen & deutsches Prüfurteil",
@@ -360,7 +360,7 @@ const COPY: Record<
     comparisonRows: [
       {
         feature: "Preis pro Auskunft",
-        verifa: "19 € Festpreis (einmalig, alles inklusive)",
+        verifa: "6,90 € Festpreis (einmalig, alles inklusive)",
         brokers: "40 € – 100 €+ pro Firma",
       },
       {

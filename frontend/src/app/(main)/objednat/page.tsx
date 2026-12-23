@@ -27,7 +27,7 @@ const GUEST_PLANS_EN: PlanOption[] = [
   {
     id: "intl1",
     label: "Slovak Company Risk Report (1 PDF)",
-    price: "€19",
+    price: "€6.90",
     description: "25 official SK registries, 5-year financials, debts, executions & English AI Verdict",
   },
 ];
@@ -36,7 +36,7 @@ const GUEST_PLANS_DE: PlanOption[] = [
   {
     id: "intl1",
     label: "Firmenauskunft Slowakei (1 PDF)",
-    price: "19 €",
+    price: "6,90 €",
     description: "25 amtliche SK-Register, 5-Jahres-Bilanzen, Schulden, Exekutionen & deutsches Prüfurteil",
   },
 ];
@@ -102,7 +102,7 @@ const ORDER_COPY: Record<
     planLabel: "Order summary",
     multiCreditNote: "",
     genericError: "Could not create order. Please verify the IČO and try again.",
-    submitIdle: "Continue to secure payment — €19",
+    submitIdle: "Continue to secure payment — €6.90",
     submitLoading: "Redirecting to checkout…",
     paddleNote: "Secure one-time payment via Paddle · EU VAT / reverse-charge invoice included · No account required.",
     hasAccount: "Already have an account?",
@@ -124,7 +124,7 @@ const ORDER_COPY: Record<
     planLabel: "Bestellübersicht",
     multiCreditNote: "",
     genericError: "Bestellung konnte nicht erstellt werden. Bitte prüfen Sie die IČO und versuchen Sie es erneut.",
-    submitIdle: "Weiter zur sicheren Zahlung — 19 €",
+    submitIdle: "Weiter zur sicheren Zahlung — 6,90 €",
     submitLoading: "Weiterleitung zum Checkout…",
     paddleNote: "Sichere Einmalzahlung über Paddle · EU-MwSt.- / Reverse-Charge-Rechnung inklusive · Keine Registrierung nötig.",
     hasAccount: "Haben Sie bereits ein Konto?",

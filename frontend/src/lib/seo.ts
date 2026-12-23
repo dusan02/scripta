@@ -106,8 +106,8 @@ const SEO_DATA: Record<Lang, {
 const PAGE_SEO: Record<string, Record<Lang, { title: string; description: string }>> = {
   pricing: {
     sk: { title: "Cenník", description: "Cenník Verifa.sk — 1 kompletný PDF report za 6,90 € jednorazovo, bez registrácie a predplatného. Kredity neexpirujú." },
-    en: { title: "Pricing", description: "Verifa.sk pricing — 1 complete Slovak company PDF report for €19 one-time, no registration or subscription required. Credits never expire." },
-    de: { title: "Preise", description: "Verifa.sk Preise — 1 vollständiger PDF-Bericht für 19 € einmalig, ohne Registrierung und ohne Abo. Guthaben verfällt nicht." },
+    en: { title: "Pricing", description: "Verifa.sk pricing — 1 complete Slovak company PDF report for €6.90 one-time, no registration or subscription required." },
+    de: { title: "Preise", description: "Verifa.sk Preise — 1 vollständiger PDF-Bericht für 6,90 € einmalig, ohne Registrierung und ohne Abo." },
     cz: { title: "Ceník", description: "Ceník Verifa.sk — 1 kompletní PDF report za 6,90 € jednorázově, bez registrace a předplatného. Kredity neexpirují." },
     hu: { title: "Árazás", description: "Verifa.sk árazás — 1 teljes PDF jelentés 6,90 € egyszeri díjért, regisztráció és előfizetés nélkül. A kreditek nem járnak le." },
     pl: { title: "Cennik", description: "Cennik Verifa.sk — 1 pełny raport PDF za 6,90 € jednorazowo, bez rejestracji i abonamentu. Kredyty nie wygasają." },
@@ -541,7 +541,7 @@ export function getServiceJsonLd(lang: Lang) {
   };
 
   const services = serviceNames[lang] || serviceNames.sk;
-  const offerPrice = lang === "en" || lang === "de" ? "19.00" : "6.90";
+  const offerPrice = "6.90";
 
   return [
     {

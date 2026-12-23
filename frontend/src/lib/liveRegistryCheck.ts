@@ -89,7 +89,7 @@ export interface LiveCheckSummary {
  * - false (Phase 1 — habit & traffic growth): show all parsed registry results
  *   and debt amounts for free on the page.
  * - true (Phase 2 — conversion): keep CLEAN statuses visible, but blur exact
- *   debt amounts/details on DEBT findings behind the 6,90 € / €19 PDF report unlock.
+ *   debt amounts/details on DEBT findings behind the 6,90 € PDF report unlock.
  */
 export const LOCK_DEBT_DETAILS = true;
 

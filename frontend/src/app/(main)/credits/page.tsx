@@ -8,7 +8,7 @@ import { PRICING_PLANS } from "@/lib/pricing-plans";
 import toast from "react-hot-toast";
 
 // DISABLED_CREDITS_PAGE: The standalone /credits page is temporarily disabled in favor of
-// direct single-report pay-per-use (6,90 € SK/CZ/HU/PL · 19 € EN/DE).
+// direct single-report pay-per-use (6,90 € across all languages).
 // To re-enable in the future:
 //   1. Flip CREDITS_PAGE_ENABLED = true below.
 //   2. Search the codebase for `DISABLED_CREDITS_PAGE` and restore NavBar + checkout redirects.
@@ -387,8 +387,8 @@ function CreditsPageContent() {
           {PRICING_PLANS.filter((p) => !p.isSubscription).map((pkg) => {
             const isIntl = lang === "en" || lang === "de";
             const effectivePlanId = isIntl ? "intl1" : pkg.id;
-            const displayPrice = isIntl ? (lang === "en" ? "€19" : "19 €") : `${pkg.price} €`;
-            const displayUnitPrice = isIntl ? "19" : pkg.pricePerReport;
+            const displayPrice = lang === "en" ? "€6.90" : `${pkg.price} €`;
+            const displayUnitPrice = lang === "en" ? "6.90" : pkg.pricePerReport;
             return (
               <div
                 key={pkg.id}

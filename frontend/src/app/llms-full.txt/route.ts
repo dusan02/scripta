@@ -52,7 +52,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "Koľko stojí Business Risk Report?",
-    a: "Jeden kompletný PDF report z 25 štátnych registrov SR stojí 6,90 € jednorazovo bez registrácie a predplatného (anglická a nemecká cross-border verzia stojí 19 €).",
+    a: "Jeden kompletný PDF report z 25 štátnych registrov SR stojí jednotne 6,90 € vo všetkých jazykoch (SK, EN, DE, CZ, HU, PL) — jednorazovo bez registrácie a predplatného.",
   },
   {
     q: "Môžem si overiť nedoplatky firmy v Sociálnej poisťovni, VšZP, Dôvere, Unione a na Finančnej správe zadarmo?",
@@ -67,7 +67,7 @@ function buildLlmsFullTxt(): string {
   lines.push("");
   lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 25 verejných registrov SR.");
   lines.push("");
-  lines.push("Verifa.sk je platforma pre automatizované due diligence slovenských firiem. Zadáte IČO, systém do 10–15 minút preverí 25 štátnych registrov (ORSR, RÚZ, Obchodný vestník, register daňových dlžníkov, RPVS, insolvenčný register, exekúcie a ďalšie), vypočíta finančné ukazovatele a Verifa Score (0–100) a vygeneruje Business Risk Report v PDF za 6,90 € jednorazovo (19 € v EN/DE). Databáza pokrýva viac než pol milióna slovenských firiem s účtovnými závierkami.");
+  lines.push("Verifa.sk je platforma pre automatizované due diligence slovenských firiem. Zadáte IČO, systém do 10–15 minút preverí 25 štátnych registrov (ORSR, RÚZ, Obchodný vestník, register daňových dlžníkov, RPVS, insolvenčný register, exekúcie a ďalšie), vypočíta finančné ukazovatele a Verifa Score (0–100) a vygeneruje Business Risk Report v PDF za jednotnú cenu 6,90 € jednorazovo. Databáza pokrýva viac než pol milióna slovenských firiem s účtovnými závierkami.");
   lines.push("");
   lines.push("## Ako Verifa Score funguje");
   lines.push("");

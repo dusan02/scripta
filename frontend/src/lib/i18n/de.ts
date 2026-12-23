@@ -35,7 +35,7 @@ const de: Dict = {
   "home.overenieSubjektu": "Unternehmensprüfung",
   "home.zadajteIco": "Geben Sie den Firmennamen oder die IČO ein und wir prüfen das Unternehmen in allen verfügbaren Registern",
   "home.welcomeTitle": "Willkommen bei Verifa.sk!",
-  "home.welcomeDesc": "Geben Sie den Firmennamen oder die 8-stellige IČO ein — wir prüfen 25 amtliche slowakische Register und erstellen einen Business Risk Report für 19 €.",
+  "home.welcomeDesc": "Geben Sie den Firmennamen oder die 8-stellige IČO ein — wir prüfen 25 amtliche slowakische Register und erstellen einen Business Risk Report für 6,90 €.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Firmennamen oder IČO eingeben...",
@@ -928,8 +928,8 @@ const de: Dict = {
   "home.heroTitle1": "Unternehmensprüfung",
   "home.heroTitle2": "in einem Bericht",
   "home.heroSubtitle": "Prüfen Sie ein slowakisches Unternehmen in Minuten — Firmennamen oder 8-stellige IČO eingeben und PDF-Bericht aus 25 amtlichen Registern erhalten: Schulden, Exekutionen, Insolvenz, Finanzanalyse und Verifa Score.",
-  "home.heroCtaRegister": "PDF-Bericht für 19 € bestellen · ohne Registrierung",
-  "home.heroHintGuest": "Ohne Registrierung · Einmalzahlung 19 € für einen vollständigen PDF-Bericht",
+  "home.heroCtaRegister": "PDF-Bericht für 6,90 € bestellen · ohne Registrierung",
+  "home.heroHintGuest": "Ohne Registrierung · Einmalzahlung 6,90 € für einen vollständigen PDF-Bericht",
   "home.trustGdpr": "DSGVO-konform",
   "home.trustNoCommitment": "Ohne Verpflichtung",
   "home.trustFreeReport": "Ohne Registrierung",
@@ -994,8 +994,8 @@ const de: Dict = {
   "home.faq15a": "Ein Unternehmen ist insolvent, wenn es im Insolvenzregister eingetragen ist (Konkurs, Restrukturalisierung). Ein Verifa-Bericht prüft beide Register automatisch und prognostiziert das Insolvenzrisiko zusätzlich über den Insolvency Score — noch bevor das Unternehmen formal insolvent wird.",
   "home.navFeatures": "Funktionen",
   "home.navPricing": "Preise",
-  "home.ctaStart": "Bericht bestellen — 19 € →",
-  "home.ctaStartNow": "PDF-Bericht bestellen — 19 € →",
+  "home.ctaStart": "Bericht bestellen — 6,90 € →",
+  "home.ctaStartNow": "PDF-Bericht bestellen — 6,90 € →",
   "checkout.loading": "Zahlungsgateway wird geöffnet...",
   "checkout.error": "Fehler beim Laden des Zahlungsgateways",
   "checkout.back": "Zurück zur Übersicht",
@@ -1076,7 +1076,7 @@ const de: Dict = {
 
   // ── Landing page: CTA ──
   "home.ctaTitle": "Bereit, ein Unternehmen zu prüfen?",
-  "home.ctaDesc": "Geben Sie Firmennamen oder 8-stellige IČO ein und erhalten Sie in 10–15 Minuten den vollständigen PDF-Bericht für 19 € — ohne Abo.",
+  "home.ctaDesc": "Geben Sie Firmennamen oder 8-stellige IČO ein und erhalten Sie in 10–15 Minuten den vollständigen PDF-Bericht für 6,90 € — ohne Abo.",
 
   // ── Landing page: Footer ──
   "home.footerContact": "Kontakt",
@@ -1349,7 +1349,7 @@ const de: Dict = {
   "liveCheck.colFinding": "Registerbefund",
   "liveCheck.debtAmount": "Schuld: {sum} €",
   "liveCheck.lockedDebt": "Erfasster Rückstand im Register: 4.280,00 €",
-  "liveCheck.unlock": "🔓 Betrag & PDF-Bericht freischalten (19 €)",
+  "liveCheck.unlock": "🔓 Betrag & PDF-Bericht freischalten (6,90 €)",
   "liveCheck.modalRunning": "Live-Prüfung in staatlichen Registern",
   "liveCheck.modalDone": "Prüfung abgeschlossen",
   "liveCheck.step1": "1. Anfrage erhalten ✓",
