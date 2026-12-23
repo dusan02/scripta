@@ -60,7 +60,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
             Nárok na vrátenie peňazí vzniká ak:<br />
             (a) report nebol vygenerovaný a kredit bol spotrebovaný bez výsledku (technická chyba),<br />
             (b) používateľ odstúpil od zmluvy v 14-dňovej lehote a kredit nebol použitý,<br />
-            (c) bola uskutočnená duplicitná platba za rovnaký balík kreditov.<br /><br />
+            (c) bola uskutočnená duplicitná platba za ten istý report.<br /><br />
             Žiadosť o refund posielajte na <a href="mailto:info@verifa.sk" style={linkStyle}>info@verifa.sk</a> s uvedením:<br />
             — IČO účtu alebo e-mailovej adresy<br />
             — dátumu transakcie<br />
@@ -158,7 +158,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
             A refund is eligible if:<br />
             (a) the report was not generated and the credit was consumed without result (technical error),<br />
             (b) the user withdrew from the contract within the 14-day period and the credit was not used,<br />
-            (c) a duplicate payment was made for the same credit package.<br /><br />
+            (c) a duplicate payment was made for the same report.<br /><br />
             Send refund requests to <a href="mailto:info@verifa.sk" style={linkStyle}>info@verifa.sk</a> with:<br />
             — Account IČO or email address<br />
             — Transaction date<br />
@@ -256,7 +256,7 @@ const CONTENT: Record<Lang, { title: string; sections: Section[]; lastUpdated: s
             Ein Rückerstattungsanspruch besteht, wenn:<br />
             (a) der Bericht nicht erstellt wurde und der Credit ohne Ergebnis verbraucht wurde (technischer Fehler),<br />
             (b) der Nutzer innerhalb der 14-Tage-Frist zurückgetreten ist und der Credit nicht verwendet wurde,<br />
-            (c) eine doppelte Zahlung für dasselbe Credit-Paket erfolgte.<br /><br />
+            (c) eine doppelte Zahlung für denselben Bericht erfolgte.<br /><br />
             Rückerstattungsanfragen an <a href="mailto:info@verifa.sk" style={linkStyle}>info@verifa.sk</a> mit:<br />
             — Konto-IČO oder E-Mail-Adresse<br />
             — Transaktionsdatum<br />
@@ -547,7 +547,7 @@ export default async function RefundPage() {
 
         <section>
           <p style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 32 }}>
-            {content.lastUpdated}: 29. 8. 2026.
+            {content.lastUpdated}: 23. 12. 2026.
           </p>
         </section>
       </div>

@@ -28,7 +28,7 @@ const GUEST_PLANS_EN: PlanOption[] = [
     id: "intl1",
     label: "Slovak Company Risk Report (1 PDF)",
     price: "€19",
-    description: "27 official SK registries, 5-year financials, debts, executions & English AI Verdict",
+    description: "25 official SK registries, 5-year financials, debts, executions & English AI Verdict",
   },
 ];
 
@@ -37,7 +37,7 @@ const GUEST_PLANS_DE: PlanOption[] = [
     id: "intl1",
     label: "Firmenauskunft Slowakei (1 PDF)",
     price: "19 €",
-    description: "27 amtliche SK-Register, 5-Jahres-Bilanzen, Schulden, Exekutionen & deutsches Prüfurteil",
+    description: "25 amtliche SK-Register, 5-Jahres-Bilanzen, Schulden, Exekutionen & deutsches Prüfurteil",
   },
 ];
 

@@ -22,7 +22,7 @@ const REGISTRY_GROUPS_SK = [
   {
     icon: "⚖️",
     categoryKey: "landing.regGroup4",
-    items: ["Register diskvalifikácií"],
+    items: ["Register diskvalifikácií", "Súdne rozhodnutia"],
   },
   {
     icon: "🏛️",
@@ -55,7 +55,7 @@ const REGISTRY_GROUPS_CZ = [
   {
     icon: "⚖️",
     categoryKey: "landing.regGroup4",
-    items: ["Registr diskvalifikací"],
+    items: ["Registr diskvalifikací", "Soudní rozhodnutí"],
   },
   {
     icon: "🏛️",

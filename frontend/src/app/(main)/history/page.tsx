@@ -928,7 +928,8 @@ export default function HistoryPage() {
               <button
                 onClick={() => {
                   setShowCreditsModal(false);
-                  router.push("/credits");
+                  // DISABLED_CREDITS_PAGE: was router.push("/credits")
+                  router.push("/pricing");
                 }}
                 className="px-4 py-2 rounded-lg text-sm font-semibold text-white"
                 style={{ background: "var(--accent)" }}

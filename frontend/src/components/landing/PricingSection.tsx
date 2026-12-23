@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
+import toast from "react-hot-toast";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { localizePath } from "@/lib/i18n";
 import { PRICING_PLANS, REPORT_INCLUDES_KEYS } from "@/lib/pricing-plans";
@@ -9,8 +12,32 @@ import { PRICING_PLANS, REPORT_INCLUDES_KEYS } from "@/lib/pricing-plans";
 export default function PricingSection() {
   const t = useT();
   const { lang } = useLang();
+  const router = useRouter();
   const { data: session } = useSession();
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
   const isIntl = lang === "en" || lang === "de";
+
+  // DISABLED_CREDITS_PAGE: Logged-in users go straight to Paddle checkout instead of /credits
+  const handleDirectCheckout = async (planId: string) => {
+    setCheckoutLoading(true);
+    try {
+      const res = await fetch("/api/billing/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ planId }),
+      });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        router.push(data.url);
+      } else {
+        toast.error(t("pricing.checkoutChyba"));
+        setCheckoutLoading(false);
+      }
+    } catch {
+      toast.error(t("pricing.checkoutChyba"));
+      setCheckoutLoading(false);
+    }
+  };
 
   return (
     <section id="pricing" style={{ padding: "80px 24px", background: "var(--bg-subtle)", scrollMarginTop: 80 }} className="section-pad">
@@ -27,11 +54,9 @@ export default function PricingSection() {
             const effectivePlanId = isIntl ? "intl1" : plan.id;
             const displayPrice = isIntl ? (lang === "en" ? "€19" : "19 €") : `${plan.price} €`;
             const displayUnitPrice = isIntl ? "19" : plan.pricePerReport;
-            const orderHref = session
-              ? localizePath(`/credits?plan=${effectivePlanId}`, lang)
-              : isIntl
-                ? `/objednat?lang=${lang}&plan=intl1`
-                : localizePath(`/objednat?plan=${plan.id}`, lang);
+            const guestOrderHref = isIntl
+              ? `/objednat?lang=${lang}&plan=intl1`
+              : localizePath(`/objednat?plan=${plan.id}`, lang);
 
             return (
               <div key={plan.id} style={{ background: "var(--surface)", border: "2px solid var(--accent)", borderRadius: 16, padding: 28, position: "relative", boxShadow: "var(--shadow-lg)" }}>
@@ -43,9 +68,37 @@ export default function PricingSection() {
                 <p style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 20, textAlign: "center" }}>
                   {t("pricing.reportZaReport", { price: displayUnitPrice })}
                 </p>
-                <Link href={orderHref} style={{ textAlign: "center", background: "var(--accent)", color: "var(--accent-button-text)", border: "none", padding: "13px 16px", borderRadius: 12, textDecoration: "none", fontWeight: 700, fontSize: 14, marginBottom: 22, minHeight: 46, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  {t("home.startVerifying")}
-                </Link>
+                {session ? (
+                  <button
+                    type="button"
+                    disabled={checkoutLoading}
+                    onClick={() => handleDirectCheckout(effectivePlanId)}
+                    style={{
+                      width: "100%",
+                      textAlign: "center",
+                      background: "var(--accent)",
+                      color: "var(--accent-button-text)",
+                      border: "none",
+                      padding: "13px 16px",
+                      borderRadius: 12,
+                      fontWeight: 700,
+                      fontSize: 14,
+                      marginBottom: 22,
+                      minHeight: 46,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: checkoutLoading ? "not-allowed" : "pointer",
+                      opacity: checkoutLoading ? 0.65 : 1,
+                    }}
+                  >
+                    {checkoutLoading ? t("pricing.presmerovanie") : `${t("home.startVerifying").replace(/\s*→$/, "")} — ${displayPrice} →`}
+                  </button>
+                ) : (
+                  <Link href={guestOrderHref} style={{ textAlign: "center", background: "var(--accent)", color: "var(--accent-button-text)", border: "none", padding: "13px 16px", borderRadius: 12, textDecoration: "none", fontWeight: 700, fontSize: 14, marginBottom: 22, minHeight: 46, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    {`${t("home.startVerifying").replace(/\s*→$/, "")} — ${displayPrice} →`}
+                  </Link>
+                )}
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 9 }}>
                   {plan.featureKeys.map((featKey) => (
                     <li key={featKey} style={{ display: "flex", alignItems: "baseline", gap: 8, fontSize: 13, color: "var(--text-secondary)" }}>
@@ -59,7 +112,7 @@ export default function PricingSection() {
           })}
         </div>
 
-        {/* Čo obsahuje každý report — po cenových balíkoch */}
+        {/* Čo obsahuje každý report */}
         <div className="pricing-includes-card" style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 16, padding: "36px 28px", marginTop: 44 }}>
           <h3 style={{ fontSize: 18, fontWeight: 700, marginBottom: 28, textAlign: "center" }}>{t("pricing.coObsahuje")}</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 pricing-includes-grid" style={{ gap: "24px 20px" }}>
@@ -78,7 +131,7 @@ export default function PricingSection() {
             <b>{t("home.guaranteeLabel")}</b> {t("home.guaranteeText")}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ color: "var(--accent)", fontSize: 16 }}>⏱️</span>
+            <span style={{ color: "var(--accent)", fontSize: 16 }}>⚡</span>
             {t("home.creditsValid")} <b>{t("home.creditsValidPeriod")}</b> {t("home.creditsValidFrom")}
           </div>
         </div>

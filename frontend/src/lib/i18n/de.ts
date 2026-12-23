@@ -35,7 +35,7 @@ const de: Dict = {
   "home.overenieSubjektu": "Unternehmensprüfung",
   "home.zadajteIco": "Geben Sie den Firmennamen oder die IČO ein und wir prüfen das Unternehmen in allen verfügbaren Registern",
   "home.welcomeTitle": "Willkommen bei Verifa.sk!",
-  "home.welcomeDesc": "Geben Sie den Firmennamen oder die 8-stellige IČO ein — wir prüfen 25+ amtliche slowakische Register und erstellen einen Business Risk Report für 19 €.",
+  "home.welcomeDesc": "Geben Sie den Firmennamen oder die 8-stellige IČO ein — wir prüfen 25 amtliche slowakische Register und erstellen einen Business Risk Report für 19 €.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Firmennamen oder IČO eingeben...",
@@ -202,7 +202,7 @@ const de: Dict = {
   "firma.sidlo": "Sitz",
   "firma.zalozena": "Gegründet",
   "firma.predmetCinnosti": "Geschäftstätigkeit",
-  "company.desc": "{name} (IČO: {ico}) ist ein slowakisches Unternehmen{city}{legalForm}{established}{nace}. Verifa.sk bietet einen automatisierten Due-Diligence-Bericht aus 25+ öffentlichen slowakischen Registern — ORSR, RÚZ, Insolvenzregister, Vollstreckungsregister, RPVS und weitere.",
+  "company.desc": "{name} (IČO: {ico}) ist ein slowakisches Unternehmen{city}{legalForm}{established}{nace}. Verifa.sk bietet einen automatisierten Due-Diligence-Bericht aus 25 öffentlichen slowakischen Registern — ORSR, RÚZ, Insolvenzregister, Vollstreckungsregister, RPVS und weitere.",
   "company.descLegalForm": " in der Rechtsform {legalForm}",
   "company.descCity": " mit Sitz in {city}",
   "company.descEstablished": ", gegründet {year}",
@@ -264,7 +264,7 @@ const de: Dict = {
   "firma.ctaHeadline": "Unternehmen {name} prüfen",
   "firma.ctaSubheadline": "Finanzberichte sind erst der Anfang. Der vollständige Verifa-Bericht prüft das Unternehmen automatisch in allen öffentlichen Registern und bewertet Risiken.",
   "firma.ctaButton": "Dieses Unternehmen prüfen →",
-  "firma.ctaBenefit1": "25+ öffentliche Register der SR",
+  "firma.ctaBenefit1": "25 amtliche Register der SR",
   "firma.ctaBenefit2": "Rückstände, Zwangsvollstreckungen, Insolvenz",
   "firma.ctaBenefit3": "Eigentümerstruktur und RPVS",
   "firma.ctaBenefit4": "Finanzielle Red Flags und KI-Analyse",
@@ -446,9 +446,9 @@ const de: Dict = {
   "pricing.kupit": "Kaufen",
   "pricing.presmerovanie": "Weiterleitung…",
   "pricing.checkoutChyba": "Fehler beim Checkout.",
-  "pricing.platbaUspesna": "Zahlung erfolgreich! Credits wurden gutgeschrieben.",
+  "pricing.platbaUspesna": "Zahlung erfolgreich! Sie können die Prüfung jetzt starten.",
   "pricing.platbaZrusena": "Zahlung wurde abgebrochen.",
-  "pricing.reportZaReport": "1 Bericht · {price} € / Bericht",
+  "pricing.reportZaReport": "Einmalzahlung · ohne Registrierung · EU-MwSt.-Rechnung",
   "pricing.payg1": "Business Risk Report",
   "pricing.payg10": "10× Report",
   "pricing.payg50": "50× Report",
@@ -459,7 +459,7 @@ const de: Dict = {
   "pricing.potrebujeteViac": "Brauchen Sie mehr Berichte? Kontaktieren Sie uns unter",
   "pricing.coObsahuje": "Was enthält jeder Bericht?",
   // ── Report includes ──
-  "pricing.inc30Registre": "Prüfung von 24+ öffentlichen Registern (ORSR, RÚZ, RPVS, Handelsregister)",
+  "pricing.inc30Registre": "Prüfung von 25 amtlichen Registern (ORSR, RÚZ, RPVS, Handelsregister)",
   "pricing.incAiFinancna": "Finanzanalyse — Bilanz, GuV, Cashflow, Trends",
   "pricing.incAltman": "Altman Z-Score und Piotroski F-Score",
   "pricing.incBeneish": "Beneish M-Score — Erkennung von Buchmanipulation",
@@ -487,7 +487,7 @@ const de: Dict = {
   "pricing.firmaSubtitle": "Für Unternehmen mit regelmäßigem Risk Reporting",
   "pricing.korporatSubtitle": "Für Profis und größere Teams",
   // ── Feature keys ──
-  "pricing.feat30Registre": "24+ öffentliche Register",
+  "pricing.feat30Registre": "25 amtliche slowakische Register",
   "pricing.featAnalyzaFinancnychVykazov": "Analyse von Bilanz, GuV und Cashflow",
   "pricing.featRizikoveUpozornenia": "Risikowarnungen",
   "pricing.featInsolvencne": "Insolvenzregister",
@@ -588,7 +588,7 @@ const de: Dict = {
   "history.zrusitReportMsg": "Der laufende Bericht wird gestoppt und als abgebrochen markiert. Das Guthaben wird auf Ihr Konto erstattet. Der Eintrag bleibt im Verlauf.",
   "history.ano": "Ja",
   "history.nie": "Nein",
-  "history.kredity": "Credits kaufen",
+  "history.kredity": "1 Bericht kaufen",
 
   // ── Settings ──
   "settings.nastavenia": "Einstellungen",
@@ -927,7 +927,7 @@ const de: Dict = {
   "home.badge": "Business Risk Report in 10-15 Minuten",
   "home.heroTitle1": "Unternehmensprüfung",
   "home.heroTitle2": "in einem Bericht",
-  "home.heroSubtitle": "Verifizieren Sie ein slowakisches Unternehmen in Minuten — Firmen-ID eingeben und PDF-Bericht aus dem Handelsregister und 24+ Registern erhalten: Schulden, Insolvenz, Finanzanalyse und Verifa Score.",
+  "home.heroSubtitle": "Prüfen Sie ein slowakisches Unternehmen in Minuten — Firmennamen oder 8-stellige IČO eingeben und PDF-Bericht aus 25 amtlichen Registern erhalten: Schulden, Exekutionen, Insolvenz, Finanzanalyse und Verifa Score.",
   "home.heroCtaRegister": "PDF-Bericht für 19 € bestellen · ohne Registrierung",
   "home.heroHintGuest": "Ohne Registrierung · Einmalzahlung 19 € für einen vollständigen PDF-Bericht",
   "home.trustGdpr": "DSGVO-konform",
@@ -946,7 +946,7 @@ const de: Dict = {
   "home.roiPerReport": "pro Unternehmen",
   "home.roiRegistre": "Register gleichzeitig",
   "home.roiRegistreManual": "Manuell einzeln",
-  "home.roiRegistreVerifa": "24+ gleichzeitig",
+  "home.roiRegistreVerifa": "25 gleichzeitig",
   "home.roiAnalysis": "Finanzanalyse",
   "home.roiAnalysisManual": "Stunden über Abschlüssen",
   "home.roiAnalysisVerifa": "Automatisierte Analyse + Diagramme + Bewertungen",
@@ -998,7 +998,7 @@ const de: Dict = {
   "home.ctaStartNow": "PDF-Bericht bestellen — 19 € →",
   "checkout.loading": "Zahlungsgateway wird geöffnet...",
   "checkout.error": "Fehler beim Laden des Zahlungsgateways",
-  "checkout.back": "Zurück zu Credits",
+  "checkout.back": "Zurück zur Übersicht",
   "checkout.missingParams": "Fehlende Checkout-Parameter",
   "checkout.noToken": "Zahlungsgateway nicht konfiguriert",
   "home.whoIsItFor": "Für wen ist Verifa",
@@ -1013,7 +1013,7 @@ const de: Dict = {
   // ── Landing page: Features ──
   "home.featuresTitle": "Was der Bericht enthält",
   "home.featuresSubtitle": "Konkrete Prüfungen und Ergebnisse in einem Dokument.",
-  "home.feature1Title": "Daten aus 24+ Registern in einem PDF",
+  "home.feature1Title": "Daten aus 25 Registern in einem PDF",
   "home.feature1Desc": "ORSR, Register ÚZ, Handelsregister, Insolvenzregister, RPVS, Finanzverwaltung, Sozialversicherung, Krankenkassen, CRZ, UVO und mehr — alles an einem Ort.",
   "home.feature2Title": "Automatisierte Finanzanalyse",
   "home.feature2Desc": "5-jährige Historie aus Jahresabschlüssen, Altman Z-Score, Piotroski F-Score, Liquiditäts- und Verschuldungskennzahlen, Erkennung von Risikomustern und Briefkastenfirmen.",
@@ -1022,8 +1022,8 @@ const de: Dict = {
 
   // ── Landing page: How it works ──
   "home.stepLabel": "Schritt",
-  "home.step1Title": "IČO eingeben",
-  "home.step1Desc": "Geben Sie die Identifikationsnummer der Firma ein, die Sie prüfen möchten.",
+  "home.step1Title": "Firmennamen oder IČO eingeben",
+  "home.step1Desc": "Suchen Sie nach dem slowakischen Firmennamen oder geben Sie die 8-stellige IČO ein.",
   "home.step2Title": "Verifizierung und Gutachten",
   "home.step2Desc": "Das System verifiziert Daten in allen öffentlichen Registern und erstellt ein Hauptgutachten mit Verifa Score.",
   "home.step3Title": "Bericht herunterladen",
@@ -1033,7 +1033,7 @@ const de: Dict = {
   "home.navRegistries": "Register",
   "home.registriesTitle": "Abgedeckte Register",
   "home.registriesSubtitle": "Handelsregister, Jahresabschlussregister (RÚZ), Insolvenz- und Steuerregister — alle Quellen in einem Bericht, nach Bereich gruppiert.",
-  "home.registriesShow": "Vollständige Liste der 24+ durchsuchten Register anzeigen",
+  "home.registriesShow": "Vollständige Liste aller 25 durchsuchten Register anzeigen",
   "home.registriesHide": "Registerliste ausblenden",
 
   // ── Landing page: Target groups ──
@@ -1041,7 +1041,7 @@ const de: Dict = {
   "home.target1Title": "Für Unternehmen und Händler",
   "home.target1Desc": "Überprüfung von Geschäftspartnern, Lieferanten und Vertragsparteien vor Vertragsabschluss, Fusion oder Anteilsübernahme.",
   "home.target2Title": "Für Anwälte und Steuerberater",
-  "home.target2Desc": "Business Risk Report für Mandanten — finanzielle, rechtliche und forensische Risiken aus 24+ Registern in einem PDF.",
+  "home.target2Desc": "Business Risk Report für Mandanten — finanzielle, rechtliche und forensische Risiken aus 25 Registern in einem PDF.",
   "home.target3Title": "Für Investoren und den Finanzsektor",
   "home.target3Desc": "Tiefgehende Bonitätsanalyse, Konkursvorhersage und Risikoprofil vor Investition, Kredit oder Versicherungsvertrag.",
 
@@ -1070,9 +1070,9 @@ const de: Dict = {
   "home.startVerifying": "PDF-Bericht bestellen →",
   "home.guaranteeLabel": "Garantie:",
   "home.guaranteeText": "Wenn ein Bericht aufgrund eines Registerausfalls nicht generiert werden kann, erstatten wir den vollen Betrag oder schreiben ein Guthaben gut.",
-  "home.creditsValid": "Guthaben",
-  "home.creditsValidPeriod": "verfällt nicht",
-  "home.creditsValidFrom": "— nutzen Sie es jederzeit.",
+  "home.creditsValid": "Zustellung",
+  "home.creditsValidPeriod": "in 10–15 Min.",
+  "home.creditsValidFrom": "— PDF direkt per E-Mail, ohne Registrierung.",
 
   // ── Landing page: CTA ──
   "home.ctaTitle": "Bereit, ein Unternehmen zu prüfen?",
@@ -1130,7 +1130,7 @@ const de: Dict = {
   "docs.dpaTitle": "Datenverarbeitungsvereinbarung (DPA)",
   "docs.dpaDesc": "Datenverarbeitungsvereinbarung zwischen Verifa.sk und dem Kunden gemäß GDPR Art. 28.",
   "docs.refundTitle": "Rückerstattung",
-  "docs.refundDesc": "Rückerstattungsbedingungen für Credits — 14-Tage-Rücktritt, automatische Credit-Rückerstattung, Rückerstattung über Paddle.",
+  "docs.refundDesc": "Rückerstattungsbedingungen — 14-Tage-Widerruf, automatische Erstattung bei Systemfehlern, Abwicklung über Paddle.",
   "docs.zobrazit": "Anzeigen",
   "docs.spatDomov": "Zurück zur Startseite",
 

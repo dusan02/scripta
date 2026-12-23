@@ -35,7 +35,7 @@ const en: Dict = {
   "home.overenieSubjektu": "Entity Verification",
   "home.zadajteIco": "Enter a company name or IČO and we'll verify it across all available registries",
   "home.welcomeTitle": "Welcome to Verifa.sk!",
-  "home.welcomeDesc": "Enter a company name or 8-digit IČO in the search box — we'll check 25+ official Slovak registries and prepare a complete Business Risk Report for €19.",
+  "home.welcomeDesc": "Enter a company name or 8-digit IČO in the search box — we'll check 25 official Slovak registries and prepare a complete Business Risk Report for €19.",
 
   // ── ReportForm ──
   "form.zadajteIco": "Enter company name or IČO...",
@@ -202,7 +202,7 @@ const en: Dict = {
   "firma.sidlo": "Registered office",
   "firma.zalozena": "Established",
   "firma.predmetCinnosti": "Business activity",
-  "company.desc": "{name} (IČO: {ico}) is a Slovak company{city}{legalForm}{established}{nace}. Verifa.sk provides an automated due diligence report from 25+ public Slovak registries — ORSR, RÚZ, insolvency register, execution register, RPVS and more.",
+  "company.desc": "{name} (IČO: {ico}) is a Slovak company{city}{legalForm}{established}{nace}. Verifa.sk provides an automated due diligence report from 25 public Slovak registries — ORSR, RÚZ, insolvency register, execution register, RPVS and more.",
   "company.descLegalForm": " in the legal form of {legalForm}",
   "company.descCity": " based in {city}",
   "company.descEstablished": ", established in {year}",
@@ -264,7 +264,7 @@ const en: Dict = {
   "firma.ctaHeadline": "Verify {name}",
   "firma.ctaSubheadline": "Financial statements are just the beginning. The complete Verifa report automatically checks the company across all public registries and assesses risks.",
   "firma.ctaButton": "Verify this company →",
-  "firma.ctaBenefit1": "25+ public SR registries",
+  "firma.ctaBenefit1": "25 official Slovak registries",
   "firma.ctaBenefit2": "Arrears, executions, insolvency",
   "firma.ctaBenefit3": "Ownership structure and RPVS",
   "firma.ctaBenefit4": "Financial red flags and AI analysis",
@@ -446,9 +446,9 @@ const en: Dict = {
   "pricing.kupit": "Buy",
   "pricing.presmerovanie": "Redirecting…",
   "pricing.checkoutChyba": "Checkout error.",
-  "pricing.platbaUspesna": "Payment successful! Credits have been added.",
+  "pricing.platbaUspesna": "Payment successful! You can now generate your report.",
   "pricing.platbaZrusena": "Payment was canceled.",
-  "pricing.reportZaReport": "1 report · {price} € / report",
+  "pricing.reportZaReport": "One-time payment · no registration · EU VAT invoice",
   "pricing.payg1": "Business Risk Report",
   "pricing.payg10": "10× Report",
   "pricing.payg50": "50× Report",
@@ -459,7 +459,7 @@ const en: Dict = {
   "pricing.potrebujeteViac": "Need more reports? Contact us at",
   "pricing.coObsahuje": "What's included in each report?",
   // ── Report includes ──
-  "pricing.inc30Registre": "Check of 24+ public registries (ORSR, RÚZ, RPVS, bulletin)",
+  "pricing.inc30Registre": "Check of 25 public registries (ORSR, RÚZ, RPVS, bulletin)",
   "pricing.incAiFinancna": "Financial analysis — balance sheet, P&L, cashflow, trends",
   "pricing.incAltman": "Altman Z-Score and Piotroski F-Score",
   "pricing.incBeneish": "Beneish M-Score — accounting manipulation detection",
@@ -487,7 +487,7 @@ const en: Dict = {
   "pricing.firmaSubtitle": "For companies with regular risk reporting",
   "pricing.korporatSubtitle": "For professionals and larger teams",
   // ── Feature keys ──
-  "pricing.feat30Registre": "24+ public registries",
+  "pricing.feat30Registre": "25 official Slovak registries",
   "pricing.featAnalyzaFinancnychVykazov": "Analysis of balance sheet, P&L and cash flow",
   "pricing.featRizikoveUpozornenia": "Risk warnings",
   "pricing.featInsolvencne": "Insolvency registries",
@@ -588,7 +588,7 @@ const en: Dict = {
   "history.zrusitReportMsg": "The running report will be stopped and marked as cancelled. The credit will be refunded to your account. The record will remain in history.",
   "history.ano": "Yes",
   "history.nie": "No",
-  "history.kredity": "Buy credits",
+  "history.kredity": "Buy 1 report",
 
   // ── Settings ──
   "settings.nastavenia": "Settings",
@@ -927,7 +927,7 @@ const en: Dict = {
   "home.badge": "Business Risk Report in 10-15 minutes",
   "home.heroTitle1": "Company verification",
   "home.heroTitle2": "in one report",
-  "home.heroSubtitle": "Verify a Slovak company in minutes — enter the company ID and get a PDF report from the commercial register and 24+ registries: debts, insolvency, financial analysis and Verifa Score.",
+  "home.heroSubtitle": "Verify a Slovak company in minutes — enter the company name or 8-digit IČO and get a PDF report from 25 official Slovak registries: debts, executions, insolvency, financial analysis and Verifa Score.",
   "home.heroCtaRegister": "Order PDF report — €19 · no account required",
   "home.heroHintGuest": "No registration · One-time €19 payment for a complete PDF report",
   "home.trustGdpr": "GDPR compliant",
@@ -946,7 +946,7 @@ const en: Dict = {
   "home.roiPerReport": "per company",
   "home.roiRegistre": "Registries at once",
   "home.roiRegistreManual": "Manually one by one",
-  "home.roiRegistreVerifa": "24+ at once",
+  "home.roiRegistreVerifa": "25 at once",
   "home.roiAnalysis": "Financial analysis",
   "home.roiAnalysisManual": "Hours over statements",
   "home.roiAnalysisVerifa": "Automated analysis + charts + assessments",
@@ -998,7 +998,7 @@ const en: Dict = {
   "home.ctaStartNow": "Order PDF report — €19 →",
   "checkout.loading": "Opening payment gateway...",
   "checkout.error": "Failed to load payment gateway",
-  "checkout.back": "Back to credits",
+  "checkout.back": "Back to dashboard",
   "checkout.missingParams": "Missing checkout parameters",
   "checkout.noToken": "Payment gateway not configured",
   "home.whoIsItFor": "Who is Verifa for",
@@ -1013,7 +1013,7 @@ const en: Dict = {
   // ── Landing page: Features ──
   "home.featuresTitle": "What the report includes",
   "home.featuresSubtitle": "Specific checks and outputs in a single document.",
-  "home.feature1Title": "Data from 24+ registries in one PDF",
+  "home.feature1Title": "Data from 25 registries in one PDF",
   "home.feature1Desc": "ORSR, Register ÚZ, Commercial Bulletin, insolvency registry, RPVS, Financial Administration, Social Insurance, health insurers, CRZ, UVO and more — all in one place.",
   "home.feature2Title": "Automated financial analysis",
   "home.feature2Desc": "5-year history from financial statements, Altman Z-Score, Piotroski F-Score, liquidity and leverage ratios, detection of risk patterns and shell companies.",
@@ -1022,8 +1022,8 @@ const en: Dict = {
 
   // ── Landing page: How it works ──
   "home.stepLabel": "Step",
-  "home.step1Title": "Enter IČO",
-  "home.step1Desc": "Enter the company identification number you want to verify.",
+  "home.step1Title": "Enter company name or IČO",
+  "home.step1Desc": "Search by Slovak company name or enter its 8-digit IČO.",
   "home.step2Title": "Verification and assessment",
   "home.step2Desc": "The system verifies data across all public registries and produces a main assessment with a Verifa Score.",
   "home.step3Title": "Download the report",
@@ -1033,7 +1033,7 @@ const en: Dict = {
   "home.navRegistries": "Registries",
   "home.registriesTitle": "Covered registries",
   "home.registriesSubtitle": "Commercial Register, financial statements register (RÚZ), insolvency and tax registers — all sources in one report, grouped by area.",
-  "home.registriesShow": "View the full list of 24+ searched registries",
+  "home.registriesShow": "View the full list of all 25 searched registries",
   "home.registriesHide": "Hide registry list",
 
   // ── Landing page: Target groups ──
@@ -1041,7 +1041,7 @@ const en: Dict = {
   "home.target1Title": "For businesses and traders",
   "home.target1Desc": "Verification of business partners, suppliers and counterparties before signing contracts, mergers or acquiring shares.",
   "home.target2Title": "For lawyers and accountants",
-  "home.target2Desc": "Business Risk Report for clients — financial, legal and forensic risk from 24+ registries in one PDF.",
+  "home.target2Desc": "Business Risk Report for clients — financial, legal and forensic risk from 25 registries in one PDF.",
   "home.target3Title": "For investors and the financial sector",
   "home.target3Desc": "In-depth credit analysis, bankruptcy risk indicators and risk profile before investment, lending or insurance contracts.",
 
@@ -1070,9 +1070,9 @@ const en: Dict = {
   "home.startVerifying": "Order PDF report →",
   "home.guaranteeLabel": "Guarantee:",
   "home.guaranteeText": "If a report cannot be generated due to a registry outage, we will refund the full amount or credit your account.",
-  "home.creditsValid": "Credits",
-  "home.creditsValidPeriod": "never expire",
-  "home.creditsValidFrom": "— use them anytime.",
+  "home.creditsValid": "Delivery",
+  "home.creditsValidPeriod": "in 10–15 min",
+  "home.creditsValidFrom": "— PDF straight to your email, no account required.",
 
   // ── Landing page: CTA ──
   "home.ctaTitle": "Ready to verify a company?",
@@ -1130,7 +1130,7 @@ const en: Dict = {
   "docs.dpaTitle": "Data Processing Agreement (DPA)",
   "docs.dpaDesc": "Data processing agreement between Verifa.sk and the client under GDPR Art. 28.",
   "docs.refundTitle": "Refund Policy",
-  "docs.refundDesc": "Refund conditions for credits — 14-day withdrawal, automatic credit refunds, refunds via Paddle.",
+  "docs.refundDesc": "Refund conditions — 14-day withdrawal, automatic refund on technical errors, processed via Paddle.",
   "docs.zobrazit": "View",
   "docs.spatDomov": "Back home",
 

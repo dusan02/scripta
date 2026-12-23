@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import SearchSection from "@/components/SearchSection";
 import ReportsTable from "@/components/ReportsTable";
-import AddonCredits from "@/components/AddonCredits";
+// DISABLED_CREDITS_PAGE: Legacy 5-report addon upsell (49 €) disabled under single 6,90 € pricing.
+// import AddonCredits from "@/components/AddonCredits";
 import NewUserBanner from "@/components/NewUserBanner";
 import WatchedCompanies from "@/components/WatchedCompanies";
 import SavedSearches from "@/components/SavedSearches";
@@ -83,11 +84,9 @@ export default async function DashboardPage() {
   const _t2 = Date.now();
 
   let userBalance = 0;
-  let userPlanName: string | null = null;
 
   if (user) {
     const now = new Date();
-    userPlanName = user.planName;
 
     // Use CreditBatch SUM (non-expired) instead of Wallet.balance for consistency
     // with the report API. Wallet.balance can be stale if the expiration cron
@@ -103,6 +102,7 @@ export default async function DashboardPage() {
     });
     userBalance = validBatches._sum.remaining ?? 0;
   }
+  void userBalance;
   const _t3 = Date.now();
 
   if (process.env.NODE_ENV === "production") {
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6" style={{ minHeight: "calc(100vh - 56px)" }}>
-      <AddonCredits balance={userBalance} planName={userPlanName} />
+      {/* DISABLED_CREDITS_PAGE: <AddonCredits balance={userBalance} planName={userPlanName} /> */}
 
       {isNewUser && <NewUserBanner />}
 

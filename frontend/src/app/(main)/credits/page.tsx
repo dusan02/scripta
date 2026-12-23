@@ -7,6 +7,13 @@ import { useRouter } from "next/navigation";
 import { PRICING_PLANS } from "@/lib/pricing-plans";
 import toast from "react-hot-toast";
 
+// DISABLED_CREDITS_PAGE: The standalone /credits page is temporarily disabled in favor of
+// direct single-report pay-per-use (6,90 € SK/CZ/HU/PL · 19 € EN/DE).
+// To re-enable in the future:
+//   1. Flip CREDITS_PAGE_ENABLED = true below.
+//   2. Search the codebase for `DISABLED_CREDITS_PAGE` and restore NavBar + checkout redirects.
+const CREDITS_PAGE_ENABLED = false;
+
 interface CreditsData {
   totalReports: number;
   usedThisMonth: number;
@@ -35,7 +42,31 @@ function formatDate(iso: string | null, locale: string): string {
   }).format(d);
 }
 
+function CreditsDisabledRedirect() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("success") === "1") {
+      router.replace("/dashboard?payment=success");
+    } else if (params.get("canceled") === "1") {
+      router.replace("/dashboard?payment=canceled");
+    } else {
+      router.replace("/dashboard");
+    }
+  }, [router]);
+
+  return null;
+}
+
 export default function CreditsPage() {
+  if (!CREDITS_PAGE_ENABLED) {
+    return <CreditsDisabledRedirect />;
+  }
+  return <CreditsPageContent />;
+}
+
+function CreditsPageContent() {
   const t = useT();
   const { lang } = useLang();
   const locale = LOCALE_MAP[lang];

@@ -51,8 +51,12 @@ const FAQ: Array<{ q: string; a: string }> = [
     a: "Áno, report obsahuje alert na štátne pohľadávky — upozornenie na daňové dlhy, sociálnu a zdravotnú poisťovňu. Ak firma dlží štátu, je vysoké riziko nezaplatenia faktúry. Systém tiež kontroluje Register úpadcov a insolvenčný register.",
   },
   {
+    q: "Koľko stojí Business Risk Report?",
+    a: "Jeden kompletný PDF report z 25 štátnych registrov SR stojí 6,90 € jednorazovo bez registrácie a predplatného (anglická a nemecká cross-border verzia stojí 19 €).",
+  },
+  {
     q: "Môžem si overiť nedoplatky firmy v Sociálnej poisťovni, VšZP, Dôvere, Unione a na Finančnej správe zadarmo?",
-    a: "Áno. Na každom verejnom profile firmy (/firma/{ico}-{slug}) je dostupné tlačidlo 'Overiť firmu v registroch zadarmo', ktoré naživo preverí IČO v 7 oficiálnych štátnych registroch (Sociálna poisťovňa, VšZP, Dôvera, Union, Finančná správa SR — DPH a zoznam daňových dlžníkov, Register úpadcov SR) a výsledok uloží priamo na stránku firmy.",
+    a: "Áno. Na každom verejnom profile firmy (/firma/{ico}-{slug}) je dostupné tlačidlo 'Overiť firmu v registroch zadarmo', ktoré naživo preverí IČO v 7 oficiálnych štátnych registroch (Sociálna poisťovňa, VšZP, Dôvera, Union, Finančná správa SR — DPH a zoznam daňových dlžníkov, Register úpadcov SR) a zobrazí stav (čisté / nájdený dlh). Presná výška evidovaného dlhu, exekúcie a kompletný posudok z 25 registrov sú súčasťou PDF reportu za 6,90 €.",
   },
 ];
 
@@ -61,9 +65,9 @@ function buildLlmsFullTxt(): string {
 
   lines.push("# Verifa.sk");
   lines.push("");
-  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 24+ verejných registrov SR.");
+  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 25 verejných registrov SR.");
   lines.push("");
-  lines.push("Verifa.sk je platforma pre automatizované due diligence slovenských firiem. Zadáte IČO, systém do 10–15 minút preverí 24+ štátnych registrov (ORSR, RÚZ, Obchodný vestník, register daňových dlžníkov, RPVS, insolvenčný register, exekúcie a ďalšie), vypočíta finančné ukazovatele a Verifa Score (0–100) a vygeneruje Business Risk Report v PDF. Databáza pokrýva viac než pol milióna slovenských firiem s účtovnými závierkami.");
+  lines.push("Verifa.sk je platforma pre automatizované due diligence slovenských firiem. Zadáte IČO, systém do 10–15 minút preverí 25 štátnych registrov (ORSR, RÚZ, Obchodný vestník, register daňových dlžníkov, RPVS, insolvenčný register, exekúcie a ďalšie), vypočíta finančné ukazovatele a Verifa Score (0–100) a vygeneruje Business Risk Report v PDF za 6,90 € jednorazovo (19 € v EN/DE). Databáza pokrýva viac než pol milióna slovenských firiem s účtovnými závierkami.");
   lines.push("");
   lines.push("## Ako Verifa Score funguje");
   lines.push("");

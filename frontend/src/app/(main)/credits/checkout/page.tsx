@@ -139,14 +139,17 @@ function CheckoutContent() {
               }).catch((err) => {
                 console.error("[checkout] confirm failed:", err);
               }).finally(() => {
-                router.replace("/credits?success=1");
+                // DISABLED_CREDITS_PAGE: was /credits?success=1
+                router.replace("/dashboard?payment=success");
               });
             } else {
-              router.replace("/credits?success=1");
+              // DISABLED_CREDITS_PAGE: was /credits?success=1
+              router.replace("/dashboard?payment=success");
             }
           }
           if (eventName === "checkout.closed") {
-            router.replace(guestId ? guestBackPath : "/credits");
+            // DISABLED_CREDITS_PAGE: was /credits
+            router.replace(guestId ? guestBackPath : "/dashboard?payment=canceled");
           }
           if (eventName === "checkout.error") {
             console.error("[checkout] Paddle checkout error:", data);
@@ -170,7 +173,8 @@ function CheckoutContent() {
           });
         }
 
-        const successPath = guestId ? guestDonePath : "/credits?success=1";
+        // DISABLED_CREDITS_PAGE: was /credits?success=1
+        const successPath = guestId ? guestDonePath : "/dashboard?payment=success";
         window.Paddle.Checkout.open({
           items: [{ priceId, quantity: 1 }],
           customer: email ? { email } : undefined,
@@ -202,7 +206,8 @@ function CheckoutContent() {
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "60vh", gap: "1rem" }}>
         <p style={{ color: "var(--danger)", fontSize: "1.1rem" }}>{errorMsg}</p>
         <button
-          onClick={() => router.replace(isGuestParam ? "/objednat" : "/credits")}
+          // DISABLED_CREDITS_PAGE: was /credits
+          onClick={() => router.replace(isGuestParam ? "/objednat" : "/dashboard")}
           style={{ padding: "0.6rem 1.5rem", background: "var(--accent)", color: "var(--accent-button-text)", border: "none", borderRadius: "8px", cursor: "pointer" }}
         >
           {t("checkout.back")}

@@ -14,7 +14,7 @@ function buildLlmsTxt(): string {
 
   lines.push("# Verifa.sk");
   lines.push("");
-  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 24+ verejných registrov SR.");
+  lines.push("> Automatizované preverenie slovenských firiem — finančné, právne a forenzné riziko v jednom PDF reporte generovanom z 25 verejných registrov SR.");
   lines.push("");
   lines.push("Verifa.sk agreguje dáta z ORSR (obchodný register), RÚZ (register účtovných závierok), Obchodného vestníka, registra daňových dlžníkov, RPVS, insolvenčného registra, exekúcií a ďalších štátnych zdrojov. Nad dátami počíta finančné ukazovatele (Altman Z-Score, Piotroski F-Score, Beneish M-Score), 5-pilierové Verifa Score (0–100) a generuje Business Risk Report v PDF do 10–15 minút od zadania IČO. Databáza pokrýva viac než pol milióna slovenských firiem.");
   lines.push("");
@@ -24,7 +24,7 @@ function buildLlmsTxt(): string {
   lines.push("");
   lines.push(`- [Domov](${BASE_URL}): prehľad služby, okamžité vyhľadávanie firiem podľa názvu a IČO, Verifa Score, FAQ`);
   lines.push(`- [ORSR vyhľadávanie firiem](${BASE_URL}/slovnik/orsr): živé vyhľadávanie v Obchodnom registri SR (ORSR) a RÚZ podľa obchodného mena alebo IČO (alias ${BASE_URL}/orsr)`);
-  lines.push(`- [Cenník](${BASE_URL}/pricing): ceny reportov a platobné metódy (karta, Apple Pay, Google Pay, PayPal, SEPA cez Paddle)`);
+  lines.push(`- [Cenník](${BASE_URL}/pricing): jednorazová cena 6,90 € za PDF report (19 € pre EN/DE), bez registrácie a predplatného (karta, Apple Pay, Google Pay, PayPal, SEPA cez Paddle)`);
   lines.push(`- [Zoznam firiem](${BASE_URL}/firmy): huby firiem podľa odvetvia a regiónu`);
   lines.push(`- [Screener](${BASE_URL}/screener): filtrovanie firiem podľa financií, odvetvia a regiónu`);
   lines.push(`- [Dokumenty](${BASE_URL}/documents): vzorový report a podklady`);

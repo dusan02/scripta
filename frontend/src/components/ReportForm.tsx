@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import toast from "react-hot-toast";
 import { DEFAULT_SELECTED_SOURCES } from "@/lib/sources";
 import { useT, useLang } from "@/components/LanguageProvider";
 import { CheckIcon, SearchIcon, XIcon, ArrowRightIcon, SpinnerIcon, InfoIcon } from "@/components/icons";
@@ -32,6 +33,7 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
   const [ico, setIco] = useState("");
   const [internalSelected] = useState<string[]>(DEFAULT_SELECTED_SOURCES);
   const [loading, setLoading] = useState(false);
+  const [buyingReport, setBuyingReport] = useState(false);
   const [noCredits, setNoCredits] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [icoError, setIcoError] = useState<string | null>(null);
@@ -48,6 +50,23 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
     query,
     shouldSearch
   );
+
+  // Show toast when returning from Paddle checkout (?payment=success|canceled)
+  // DISABLED_CREDITS_PAGE: Checkout returns directly to /dashboard instead of /credits
+  useEffect(() => {
+    const payment = searchParams.get("payment");
+    if (!payment) return;
+    if (payment === "success") {
+      toast.success(t("pricing.platbaUspesna"));
+      setNoCredits(false);
+    } else if (payment === "canceled") {
+      toast.error(t("pricing.platbaZrusena"));
+    }
+    const nextParams = new URLSearchParams(searchParams.toString());
+    nextParams.delete("payment");
+    const qs = nextParams.toString();
+    router.replace(qs ? `/dashboard?${qs}` : "/dashboard");
+  }, [router, searchParams, t]);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -442,7 +461,8 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
         </div>
       )}
 
-      {/* ── No credits — buy credit CTA ─────────── */}
+      {/* ── No credits — buy 1 report directly via Paddle checkout ─────────── */}
+      {/* DISABLED_CREDITS_PAGE: Direct checkout instead of navigating to /credits?plan=... */}
       {noCredits && (
         <div className="mt-4 p-5 rounded-xl fade-in" style={{ background: "var(--surface)", border: "1px solid var(--border)" }}>
           <p className="text-sm font-semibold mb-1" style={{ color: "var(--text)" }}>
@@ -453,11 +473,39 @@ export default function SearchForm({ selected: extSelected, onSelectedChange }: 
           </p>
           <button
             type="button"
-            onClick={() => router.push(lang === "en" || lang === "de" ? "/credits?plan=intl1" : "/credits?plan=payg1")}
+            disabled={buyingReport}
+            onClick={async () => {
+              const planId = lang === "en" || lang === "de" ? "intl1" : "payg1";
+              setBuyingReport(true);
+              try {
+                const res = await fetch("/api/billing/checkout", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ planId }),
+                });
+                const data = await res.json();
+                if (res.ok && data.url) {
+                  router.push(data.url);
+                } else {
+                  toast.error(t("pricing.checkoutChyba"));
+                  setBuyingReport(false);
+                }
+              } catch {
+                toast.error(t("pricing.checkoutChyba"));
+                setBuyingReport(false);
+              }
+            }}
             className="px-5 py-2.5 rounded-lg font-bold text-sm transition-all hover:scale-105"
-            style={{ background: "var(--accent)", color: "var(--accent-button-text)" }}
+            style={{
+              background: "var(--accent)",
+              color: "var(--accent-button-text)",
+              opacity: buyingReport ? 0.65 : 1,
+              cursor: buyingReport ? "not-allowed" : "pointer",
+            }}
           >
-            {t("form.buy1Report")} — {lang === "en" ? "€19" : lang === "de" ? "19 €" : "6,90 €"}
+            {buyingReport
+              ? t("pricing.presmerovanie")
+              : `${t("form.buy1Report")} — ${lang === "en" ? "€19" : lang === "de" ? "19 €" : "6,90 €"}`}
           </button>
         </div>
       )}

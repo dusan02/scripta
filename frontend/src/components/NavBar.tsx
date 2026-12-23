@@ -24,7 +24,8 @@ const NAV_ITEMS = [
   { href: "/dashboard", key: "nav.overenie", icon: PlayIcon },
   { href: "/screener", key: "nav.screener", icon: SearchIcon },
   { href: "/history", key: "nav.historia", icon: ClockIcon },
-  { href: "/credits", key: "nav.kredity", icon: CreditCardIcon },
+  // DISABLED_CREDITS_PAGE: Re-enable when /credits page is restored.
+  // { href: "/credits", key: "nav.kredity", icon: CreditCardIcon },
   { href: "/settings", key: "nav.nastavenia", icon: SettingsIcon },
   { href: "/messages", key: "nav.spravy", icon: MailIcon },
 ];
@@ -153,8 +154,9 @@ export default function NavBar() {
           {/* Right: Unified action cluster */}
           <div className="flex items-center gap-2 flex-1 justify-end">
             {/* Credits pill — hidden on mobile, shown in menu */}
+            {/* DISABLED_CREDITS_PAGE: was href="/credits" */}
             <Link
-              href="/credits"
+              href="/pricing"
               className="hidden sm:flex items-center gap-1.5 px-2.5 h-9 rounded-lg text-xs font-semibold no-underline transition-colors hover:border-[var(--accent)]"
               style={{
                 background: "var(--bg-muted)",
@@ -251,8 +253,9 @@ export default function NavBar() {
             >
               {/* Credits + user info */}
               <div className="flex items-center justify-between mb-3 px-1 gap-2">
+                {/* DISABLED_CREDITS_PAGE: was href="/credits" */}
                 <Link
-                  href="/credits"
+                  href="/pricing"
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold flex-shrink-0 no-underline"
                   style={{
